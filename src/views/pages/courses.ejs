@@ -18,7 +18,7 @@
       <div class="catalog__toolbar toolbar">
         <div class="toolbar__summary">
           <p class="toolbar__count" role="status" aria-live="polite" <%- i18n('courses.count') %> data-i18n-args='{"from":1,"to":<%= courses.length %>,"total":48}'><%= t('courses.count').replace('{from}', 1).replace('{to}', courses.length).replace('{total}', 48) %></p>
-          <p class="toolbar__hint" <%- i18n('courses.filtered') %>><%= t('courses.filtered') %></p>
+          <p class="toolbar__hint u-hidden-lg-down" <%- i18n('courses.filtered') %>><%= t('courses.filtered') %></p>
         </div>
 
         <form class="toolbar__form" role="search" action="./courses.html" method="get">
@@ -137,7 +137,7 @@
 <% }) %>
         </ul>
 
-        <nav class="results__pagination pagination" aria-label="<%= t('pagination.label') %>" data-i18n-attr="aria-label:pagination.label">
+        <nav class="results__pagination pagination u-pt-md" aria-label="<%= t('pagination.label') %>" data-i18n-attr="aria-label:pagination.label">
           <ul class="pagination__list">
             <li class="pagination__item">
               <span class="pagination__link pagination__link--arrow pagination__link--disabled" aria-disabled="true">

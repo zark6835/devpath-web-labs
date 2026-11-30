@@ -104,10 +104,6 @@
     .stars .icon {
       @include size(20);
     }
-
-    @include respond-below("md") {
-      display: none;
-    }
   }
 
   &--center {

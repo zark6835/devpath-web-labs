@@ -4,7 +4,6 @@
 @use "sass:math";
 @use "sass:map";
 @use "sass:meta";
-@use "sass:color";
 @use "sass:list";
 @use "variables" as v;
 
@@ -74,15 +73,6 @@
   @return blend(color($key), transparent, $amount);
 }
 
-/// Compile-time tint / shade (Sass colour module) for static values (print, gradients).
-@function tint($color, $weight) {
-  @return color.mix(#fff, $color, $weight);
-}
-
-@function shade($color, $weight) {
-  @return color.mix(#000, $color, $weight);
-}
-
 /// Shadow token
 @function shadow($key) {
   @return token(v.$shadows, $key, "shadow");
@@ -101,13 +91,6 @@
 /// Motion duration
 @function duration($key) {
   @return token(v.$durations, $key, "duration");
-}
-
-/// Fluid value between two viewport widths: fluid(34px, 64px)
-@function fluid($min, $max, $from: bp("sm"), $to: bp("lg")) {
-  $slope: math.div($max - $min, $to - $from);
-  $intercept: $min - $slope * $from;
-  @return clamp(#{rem($min)}, #{rem($intercept)} + #{$slope * 100vw}, #{rem($max)});
 }
 
 /// Percentage width of $span columns out of $columns: col-width(4) -> 33.3333%

@@ -44,13 +44,6 @@
     &__search {
       margin-bottom: calc(-1 * #{space("md")});
     }
-
-    // chips are hidden on phones in the mockup
-    &__popular {
-      @include respond-below("md") {
-        display: none;
-      }
-    }
   }
 }
 
@@ -134,7 +127,7 @@
       top: rem(-120);
       right: rem(-80);
       @include circle(280);
-      background-color: rgb(255 255 255 / 0.08);
+      background-color: blend(color("bg-surface"), transparent, 8%);
       pointer-events: none;
 
       @include respond("lg") {
@@ -168,9 +161,4 @@
     }
   }
 
-  &__button--signup {
-    @include respond-below("md") {
-      display: none;
-    }
-  }
 }

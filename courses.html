@@ -144,7 +144,7 @@
       <div class="catalog__toolbar toolbar">
         <div class="toolbar__summary">
           <p class="toolbar__count" role="status" aria-live="polite" data-i18n="courses.count" data-i18n-args='{"from":1,"to":6,"total":48}'>Showing 1–6 of 48 courses</p>
-          <p class="toolbar__hint" data-i18n="courses.filtered">Filtered by your selection</p>
+          <p class="toolbar__hint u-hidden-lg-down" data-i18n="courses.filtered">Filtered by your selection</p>
         </div>
 
         <form class="toolbar__form" role="search" action="./courses.html" method="get">
@@ -596,7 +596,7 @@
 
         </ul>
 
-        <nav class="results__pagination pagination" aria-label="Pagination" data-i18n-attr="aria-label:pagination.label">
+        <nav class="results__pagination pagination u-pt-md" aria-label="Pagination" data-i18n-attr="aria-label:pagination.label">
           <ul class="pagination__list">
             <li class="pagination__item">
               <span class="pagination__link pagination__link--arrow pagination__link--disabled" aria-disabled="true">
@@ -712,7 +712,7 @@
     </div>
   </footer>
 
-  <dialog class="dialog" id="signin-dialog" aria-labelledby="signin-title">
+  <dialog class="dialog u-print-hidden" id="signin-dialog" aria-labelledby="signin-title">
     <form class="dialog__form" method="dialog">
       <button class="dialog__close icon-button" type="submit" value="cancel" formnovalidate aria-label="Close" data-i18n-attr="aria-label:signin.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
       <h2 class="dialog__title" id="signin-title" data-i18n="signin.title">Welcome back</h2>
