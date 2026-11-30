@@ -1,0 +1,110 @@
+// =============================================================================
+// Base: element defaults on top of normalize
+// =============================================================================
+@use "../abstracts" as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: space("lg");
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: color("bg-page");
+  color: color("text-primary");
+  font-family: $font-family;
+  @include typography("body");
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  @include focus-ring;
+}
+
+button,
+summary,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  @include focus-ring(0);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+hr {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: color("border-default");
+}
+
+blockquote,
+figure,
+dd,
+dl {
+  margin: 0;
+}
+
+::selection {
+  background-color: color("brand-tint-strong");
+  color: color("text-primary");
+}
+
+[hidden] {
+  display: none !important;
+}
+
+// Icon sprite container + icon defaults (icons come from the Figma "Icon/*" set)
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  @include size(20);
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

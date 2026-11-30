@@ -1,0 +1,66 @@
+// =============================================================================
+// Badge (Type: Category / Level / Success / Highlight) and Chip (Default / Selected)
+// =============================================================================
+@use "sass:list";
+@use "../abstracts" as *;
+
+// variant: (background, text, border)
+$badge-variants: (
+  "outline": ("bg-surface", "brand-primary", "brand-primary"),
+  "tint": ("brand-tint", "brand-primary", "brand-tint"),
+  "success": ("success-tint", "success", "success-tint"),
+  "warning": ("warning-tint", "warning", "warning-tint")
+);
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space("2xs");
+  width: fit-content;
+  padding: space("2xs") rem(10);
+  border: 1px solid transparent;
+  border-radius: radius("full");
+  @include typography("caption");
+  white-space: nowrap;
+
+  @each $name, $c in $badge-variants {
+    &--#{$name} {
+      background-color: color(list.nth($c, 1));
+      color: color(list.nth($c, 2));
+      border-color: color(list.nth($c, 3));
+    }
+  }
+}
+
+.chip {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: rem(6);
+  min-height: rem(34);
+  padding: rem(6) rem(14);
+  border: 1px solid color("border-default");
+  border-radius: radius("full");
+  background-color: color("bg-surface");
+  color: color("text-secondary");
+  @include typography("body-sm-strong");
+  white-space: nowrap;
+  @include transition(border-color, color, background-color);
+  @include focus-ring;
+
+  @include hover {
+    border-color: color("border-brand");
+    color: color("brand-primary");
+  }
+
+  &--selected {
+    padding-right: rem(10);
+    border-color: color("border-brand");
+    background-color: color("brand-tint");
+    color: color("brand-primary");
+  }
+
+  &__icon {
+    @include size(14);
+  }
+}

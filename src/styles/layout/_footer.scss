@@ -1,0 +1,111 @@
+// =============================================================================
+// Footer (Footer / Desktop, Footer / Mobile)
+// =============================================================================
+@use "../abstracts" as *;
+
+.footer {
+  padding-block: rem(40) rem(28);
+  background: var(--gradient-soft);
+
+  @include respond("lg") {
+    padding-block: rem(56) space("xl");
+  }
+
+  &__inner {
+    @include flex-column("xl");
+  }
+
+  &__top {
+    @include flex-column("xl");
+
+    @include respond("md") {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: space("2xl");
+    }
+  }
+
+  &__brand {
+    @include flex-column("md");
+    max-width: rem(298);
+  }
+
+  &__text {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__nav {
+    @include grid(2, "lg");
+
+    @include respond("md") {
+      @include flex(row, flex-start, flex-start, "2xl");
+    }
+
+    @include respond("lg") {
+      gap: rem(72);
+    }
+  }
+
+  &__col {
+    @include flex-column("sm");
+  }
+
+  &__title {
+    @include typography("body-strong");
+    color: color("text-primary");
+  }
+
+  &__list {
+    @include reset-list;
+    @include flex-column("sm");
+  }
+
+  &__link,
+  &__email {
+    @include typography("body-sm");
+    color: color("text-secondary");
+    @include transition(color);
+
+    @include hover {
+      color: color("brand-primary");
+    }
+  }
+
+  &__email {
+    font-weight: 500;
+    color: color("text-primary");
+  }
+
+  &__bottom {
+    @include flex-column("sm");
+    padding-top: space("xl");
+    border-top: 1px solid color("border-default");
+    @include typography("body-sm");
+    color: color("text-secondary");
+
+    @include respond("md") {
+      @include flex(row, center, space-between, "lg", wrap);
+    }
+  }
+
+  &__locale {
+    @include flex(row, center, flex-start, "xs");
+  }
+}
+
+.socials {
+  @include reset-list;
+  @include flex(row, center, flex-start, "md", wrap);
+
+  &__link {
+    display: block;
+    color: color("text-secondary");
+    @include transition(color, transform);
+
+    @include hover {
+      color: color("brand-primary");
+      transform: translateY(-2px);
+    }
+  }
+}

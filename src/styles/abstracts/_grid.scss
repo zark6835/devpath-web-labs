@@ -1,0 +1,88 @@
+// =============================================================================
+// Custom grid system (bonus): container / row / col with gutters.
+// Gutters are stored in --gutter so one row can change them per breakpoint;
+// columns read the row's gutter, so nested rows work too.
+//
+//   .layout   { @include make-row(); }
+//   .sidebar  { @include make-col(12); @include respond("lg") { @include make-col(3); } }
+//   .content  { @include make-col(12); @include respond("lg") { @include make-col(9); } }
+// =============================================================================
+@use "sass:map";
+@use "sass:meta";
+@use "variables" as v;
+@use "functions" as f;
+@use "mixins" as m;
+
+/// Container: max width + side padding
+@mixin make-container($max: v.$container-max) {
+  @include m.container($max);
+}
+
+/// Row: flex wrapper with negative margins that compensate column gutters.
+/// $gutters — one value or a map per breakpoint ("base", "md", "lg").
+@mixin make-row($gutters: v.$grid-gutters, $row-gap: true) {
+  @if meta.type-of($gutters) == "map" {
+    --gutter: #{f.rem(map.get($gutters, "base"))};
+    @each $bp, $value in $gutters {
+      @if $bp != "base" {
+        @include m.respond($bp) {
+          --gutter: #{f.rem($value)};
+        }
+      }
+    }
+  } @else {
+    --gutter: #{f.rem($gutters)};
+  }
+
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(var(--gutter) / -2);
+  @if $row-gap {
+    row-gap: var(--gutter);
+  }
+}
+
+/// Column base: padding = half a gutter on each side
+@mixin make-col-base {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: calc(var(--gutter) / 2);
+}
+
+/// Column width: $span of $columns (null = fill the remaining space)
+@mixin make-col-span($span: null, $columns: v.$grid-columns) {
+  @if $span {
+    flex: 0 0 f.col-width($span, $columns);
+    max-width: f.col-width($span, $columns);
+  } @else {
+    flex: 1 0 0%;
+    max-width: 100%;
+  }
+}
+
+/// Column = base + width
+@mixin make-col($span: null, $columns: v.$grid-columns) {
+  @include make-col-base;
+  @include make-col-span($span, $columns);
+}
+
+/// Offset a column by $span columns
+@mixin make-col-offset($span, $columns: v.$grid-columns) {
+  @if $span == 0 {
+    margin-left: 0;
+  } @else {
+    margin-left: f.col-width($span, $columns);
+  }
+}
+
+/// Column spans per breakpoint: @include make-col-responsive(("base": 12, "md": 6, "lg": 4))
+@mixin make-col-responsive($spans) {
+  @include make-col(map.get($spans, "base"));
+  @each $bp, $span in $spans {
+    @if $bp != "base" {
+      @include m.respond($bp) {
+        @include make-col-span($span);
+      }
+    }
+  }
+}

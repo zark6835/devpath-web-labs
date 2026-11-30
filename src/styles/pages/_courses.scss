@@ -1,0 +1,234 @@
+// =============================================================================
+// Page: Courses (catalog) — toolbar, filters sidebar (bottom sheet on mobile),
+// results grid. Layout uses the custom grid mixins: 3 + 9 columns on desktop.
+// =============================================================================
+@use "../abstracts" as *;
+
+.catalog {
+  padding-block: space("lg") rem(40);
+
+  @include respond("md") {
+    padding-block: rem(40) space("4xl");
+  }
+
+  // custom grid system: toolbar 12 columns, filters 3 + results 9 on desktop
+  &__layout {
+    @include make-row;
+
+    > * {
+      @include make-col(12);
+    }
+  }
+
+  @include respond("lg") {
+    &__filters {
+      @include make-col-span(3);
+    }
+
+    &__results {
+      @include make-col-span(9);
+    }
+  }
+}
+
+// --- Toolbar ---------------------------------------------------------------------------
+.toolbar {
+  display: grid;
+  gap: space("sm");
+
+  @include respond("lg") {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: space("md") space("lg");
+  }
+
+  &__summary {
+    order: 3;
+
+    @include respond("lg") {
+      order: 0;
+    }
+  }
+
+  &__count {
+    @include typography("body-sm-strong");
+    color: color("text-secondary");
+
+    @include respond("lg") {
+      @include typography("h4");
+      color: color("text-primary");
+    }
+  }
+
+  &__hint {
+    @include typography("body-sm");
+    color: color("text-secondary");
+
+    @include respond-below("lg") {
+      display: none;
+    }
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: space("sm");
+
+    @include respond("md") {
+      grid-template-columns: 1fr auto rem(220);
+    }
+
+    @include respond("lg") {
+      grid-template-columns: rem(340) rem(220);
+    }
+  }
+
+  &__search {
+    grid-column: 1 / -1;
+
+    @include respond("md") {
+      grid-column: auto;
+    }
+  }
+
+  &__filters-toggle {
+    @include respond("lg") {
+      display: none;
+    }
+  }
+
+  &__chips {
+    @include reset-list;
+    @include flex(row, center, flex-start, "xs", wrap);
+
+    @include respond("lg") {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__clear {
+    margin-left: space("2xs");
+  }
+}
+
+// --- Filters ----------------------------------------------------------------------------
+.filters {
+  &__form {
+    @include flex-column;
+    gap: rem(22);
+    padding: space("lg");
+    @include surface("xl", "border-default", "sm");
+  }
+
+  &__head {
+    @include flex-between("sm");
+  }
+
+  &__title {
+    @include typography("h4");
+    margin-right: auto;
+  }
+
+  &__grabber,
+  &__close {
+    display: none;
+  }
+
+  &__group {
+    @include flex-column("sm");
+    padding-top: rem(22);
+    border-top: 1px solid color("border-default");
+  }
+
+  &__legend {
+    float: left; // lets the legend sit inside the flex column
+    width: 100%;
+    margin-bottom: space("2xs");
+    @include typography("body-strong");
+  }
+
+  &__option {
+    @include flex-between;
+  }
+
+  &__count {
+    @include typography("xs");
+    color: color("text-muted");
+  }
+
+  &__actions {
+    @include grid(2, "sm");
+  }
+
+  // Desktop: actions are not needed — filters apply instantly (Lab 4)
+  @include respond("lg") {
+    &__actions {
+      display: none;
+    }
+  }
+
+  // Mobile / tablet: bottom sheet (Courses — Mobile · Filters sheet)
+  @include respond-below("lg") {
+    position: fixed;
+    inset: 0;
+    z-index: z("sheet");
+    display: none;
+    align-items: flex-end;
+    background-color: rgb(15 23 42 / 0.55);
+
+    &--open {
+      display: flex;
+      animation: fade-in duration("base") $ease-out both;
+    }
+
+    &__form {
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding-top: space("xs");
+      border: 0;
+      border-radius: radius("2xl") radius("2xl") 0 0;
+      animation: slide-in-up duration("slow") $ease-out both;
+    }
+
+    &__head {
+      flex-wrap: wrap;
+    }
+
+    &__grabber {
+      display: block;
+      flex-basis: 100%;
+      height: rem(4);
+      max-width: rem(40);
+      margin: 0 auto space("xs");
+      border-radius: rem(2);
+      background-color: color("border-strong");
+    }
+
+    &__reset {
+      display: none;
+    }
+
+    &__close {
+      display: flex;
+    }
+
+    &__actions {
+      position: sticky;
+      bottom: calc(-1 * #{space("lg")});
+      margin: 0 calc(-1 * #{space("lg")}) calc(-1 * #{space("lg")});
+      padding: space("md") space("lg") space("lg");
+      border-top: 1px solid color("border-default");
+      background-color: color("bg-surface");
+    }
+  }
+}
+
+// --- Results ----------------------------------------------------------------------------
+.results {
+  @include flex-column("lg");
+
+  &__pagination {
+    padding-top: space("md");
+  }
+}
