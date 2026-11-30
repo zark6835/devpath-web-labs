@@ -23,6 +23,7 @@
   @include respond("lg") {
     right: auto;
     left: 50%;
+    width: max-content; // left: 50% would otherwise cap the shrink-to-fit width at half the viewport
     transform: translateX(-50%);
   }
 
