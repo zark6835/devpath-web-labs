@@ -18,8 +18,8 @@ directly from the Figma variables / text styles / effect styles.
 main.scss                 entry point, compiled by Vite (linked from every page)
 abstracts/                no CSS output
   _variables.scss         Figma tokens: $colors, $spacers, $radii, $breakpoints, $type-scale, $shadows, grid
-  _functions.scss         rem(), em(), space(), radius(), color(), blend()/fade() (CSS color-mix),
-                          tint()/shade(), shadow(), bp(), z(), duration(), fluid() (clamp), col-width()
+  _functions.scss         rem(), em(), space(), radius(), color(), blend()/fade() (CSS color-mix()),
+                          shadow(), bp(), z(), duration(), col-width()
   _mixins.scss            respond()/respond-below(), container(), flex()/flex-center()/flex-between()/flex-column(),
                           grid()/grid-responsive()/grid-auto(), typography()/typography-responsive(), overline,
                           line-clamp(), focus-ring(), visually-hidden, surface(), card-hover(), transition(),
@@ -30,7 +30,7 @@ vendors/_normalize.scss   trimmed modern-normalize
 themes/_light.scss        tokens -> CSS custom properties (--color-*, --gradient-*, --container-padding)
 base/                     reset, typography, accessibility (skip link, sr-only), animations, utilities, print
 layout/                   grid classes (.row/.col-*/.col-md-*/.col-lg-*), header, hero shell + sections, footer
-components/               BEM blocks: button, badge/chip, form (input/select/checkbox/radio/field), search,
+components/               BEM blocks: button, badge/chip, form (input/select/checkbox/radio/field), search, dialog,
                           cards (category, review, author, feature, help), course-card, misc (logo, breadcrumbs,
                           section-head, meta, price, checklist, pagination, tabs, stats)
 pages/                    home, courses (catalog), course (details), enroll
@@ -50,15 +50,15 @@ matched to the layout. Covers are generated from the Figma "Course Cover" compon
 ### Checklist
 
 - [x] **7-1 architecture** (`abstracts`, `base`, `components`, `layout`, `pages`, `themes`, `vendors` + `main.scss`) and **BEM** naming
-- [x] **Mixins** for grid, flex, container and typography; **functions** — `rem()` converter, `color-mix()` helpers (`blend()`, `fade()`), `fluid()`
+- [x] **Mixins** for grid, flex, container and typography; **functions** — `rem()` converter and `color-mix()` helpers: `fade("text-primary", 55%)` for the modal/sheet backdrop, `blend()` for the category icon border and CTA decor
 - [x] **3 breakpoints**: 360…390, 768, 1280+; **WebP + srcset**
-- [x] **Extra:** utility classes — spacing (`.u-mt-lg`, `.u-px-md`, `.u-gap-xs` …) and visibility (`.u-hidden-md-up`, `.u-hidden-lg-down`, `.u-sr-only`, `.u-print-only` …); **print styles** (`base/_print.scss`)
+- [x] **Extra:** utility classes — spacing (`.u-mt-lg`, `.u-px-md`, `.u-gap-xs` …) and visibility (`.u-hidden-md-up`, `.u-hidden-lg-down`, `.u-sr-only`, `.u-print-only` …), used in the markup (e.g. `u-hidden-md-down` on the hero tags, `u-pt-md` on pagination); **print styles** (`base/_print.scss`)
 - [x] **Extra:** animation system — `@keyframes appear / fade-in / fade-out / slide-in-{up,down,left,right}`, `.appear` with staggered delays, scroll `.reveal`, transitions on every interactive state; respects `prefers-reduced-motion`
 - [x] **Bonus:** custom grid mixins (container / row / col with gutters) — used for the catalog (3 + 9) and enrollment (8 + 4) layouts, plus generated `.row`/`.col-*` classes
 - [x] A11y: visible `:focus-visible` ring (Figma "Focus Ring"), skip link, `aria-expanded` on burger / filters toggle, Esc closes menus, contrast from the design tokens
 
 Small JS for the responsive UI (ES modules, classes): `src/js/ui/disclosure.js` (burger menu, filters sheet),
-`src/js/ui/reveal.js` (scroll reveal).
+`src/js/ui/reveal.js` (scroll reveal); "Sign in" opens a demo sign-in `<dialog>`.
 
 ## Pages
 

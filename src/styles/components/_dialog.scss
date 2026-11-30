@@ -14,7 +14,7 @@
   box-shadow: shadow("lg");
 
   &::backdrop {
-    background-color: rgb(15 23 42 / 0.55);
+    background-color: fade("text-primary", 55%);
   }
 
   &[open] {

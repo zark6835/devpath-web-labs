@@ -21,7 +21,7 @@
           </button>
         </form>
 
-        <div class="hero__popular popular-tags appear appear--delay-3">
+        <div class="hero__popular popular-tags u-hidden-md-down appear appear--delay-3">
           <p class="popular-tags__label" id="popular-tags-label" <%- i18n('home.hero.popular') %>><%= t('home.hero.popular') %></p>
           <ul class="popular-tags__list" role="list" aria-labelledby="popular-tags-label">
 <% ['Python', 'JavaScript', 'Figma', 'Machine Learning'].forEach((tag) => { %>
@@ -123,7 +123,7 @@
             <p class="section-head__overline" <%- i18n('home.reviews.overline') %>><%= t('home.reviews.overline') %></p>
             <h2 class="section-head__title" id="testimonials-title" <%- i18n('home.reviews.title') %>><%= t('home.reviews.title') %></h2>
           </div>
-          <p class="section-head__rating">
+          <p class="section-head__rating u-hidden-md-down">
             <%- stars() %>
             <span <%- i18n('home.reviews.summary') %>><%= t('home.reviews.summary') %></span>
           </p>
@@ -149,7 +149,7 @@
             <a class="cta__button button button--secondary" href="./courses.html">
               <span <%- i18n('home.cta.browse') %>><%= t('home.cta.browse') %></span> <%- icon('arrow-right', 'button__icon') %>
             </a>
-            <a class="cta__button cta__button--signup button button--secondary" href="./enroll.html">
+            <a class="cta__button button button--secondary u-hidden-md-down" href="./enroll.html">
               <span <%- i18n('home.cta.signup') %>><%= t('home.cta.signup') %></span> <%- icon('arrow-right', 'button__icon') %>
             </a>
           </div>

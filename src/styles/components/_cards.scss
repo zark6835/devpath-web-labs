@@ -28,7 +28,7 @@
   @include card-hover(false);
 
   &__icon {
-    border: 1px solid color("border-brand");
+    border: 1px solid blend(color("brand-primary"), color("bg-surface"), 25%);
     @include transition(background, color);
   }
 

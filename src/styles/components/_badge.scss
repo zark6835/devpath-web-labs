@@ -50,6 +50,7 @@ $badge-variants: (
 
   @include hover {
     border-color: color("border-brand");
+    background-color: fade("brand-tint", 60%);
     color: color("brand-primary");
   }
 

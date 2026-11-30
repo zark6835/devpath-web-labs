@@ -169,7 +169,6 @@
   &__guarantee {
     @include typography("xs");
     color: color("text-secondary");
-    text-align: center;
   }
 
   &__includes-title {

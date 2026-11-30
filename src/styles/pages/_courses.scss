@@ -63,10 +63,6 @@
   &__hint {
     @include typography("body-sm");
     color: color("text-secondary");
-
-    @include respond-below("lg") {
-      display: none;
-    }
   }
 
   &__form {
@@ -174,7 +170,7 @@
     z-index: z("sheet");
     display: none;
     align-items: flex-end;
-    background-color: rgb(15 23 42 / 0.55);
+    background-color: fade("text-primary", 55%);
 
     &--open {
       display: flex;
@@ -227,8 +223,4 @@
 // --- Results ----------------------------------------------------------------------------
 .results {
   @include flex-column("lg");
-
-  &__pagination {
-    padding-top: space("md");
-  }
 }
