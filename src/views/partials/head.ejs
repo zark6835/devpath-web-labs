@@ -6,7 +6,12 @@
   <title><%= title %></title>
   <meta name="description" content="<%= description %>" />
   <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="./src/styles/main.scss" />
 </head>
 <body class="page page--<%= page %>">
+<%- include('icons') %>
   <a class="skip-link" href="#main" <%- i18n('a11y.skip') %>><%= t('a11y.skip') %></a>
 <%- include('header') %>

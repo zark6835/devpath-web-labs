@@ -6,49 +6,104 @@
   <title>All courses — DevPath</title>
   <meta name="description" content="Browse 120+ hands-on IT courses taught by industry practitioners." />
   <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="./src/styles/main.scss" />
 </head>
 <body class="page page--courses">
+  <!-- Icon sprite: icons exported from the Figma design system (Icon/*), stroke = currentColor -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6964F1" /><stop offset="1" stop-color="#4B95F5" />
+      </linearGradient>
+    </defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM20 20l-3.5-3.5" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 18l6-6-6-6" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" /></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4L4 5Z" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M8 3v4M16 3v4" /></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path d="M18 9A6 6 0 1 1 6 9a6 6 0 0 1 12 0ZM8.5 14 7 22l5-3 5 3-1.5-8" /></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.3 6-4Zm0 0c2 2.7 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.3-6 4Z" /></symbol>
+    <symbol id="i-play-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM10 8.5v7l5.5-3.5L10 8.5Z" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.3 1.1 4.2 2.4C11.9 6.1 13.2 5 15.2 5c3.3 0 5.2 3.3 3.8 6.4C19 15.6 12 20 12 20Z" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 6 9-6" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2ZM8 11V7a4 4 0 1 1 8 0v4" /></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" /></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><path d="M20 5c0 1.7-3.6 3-8 3S4 6.7 4 5s3.6-3 8-3 8 1.3 8 3ZM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM8 10l2.5 2.5L8 15M13 15h3.5" /></symbol>
+    <symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3ZM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5ZM2 2l7.5 7.5M13 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4" /></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a5 5 0 0 1 5-5ZM7 10.5v4M5 12.5h4M15.5 11.5h.01M18 14h.01" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17.5 6.5h.01" /></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="m14.2 16.5 1 1.7c1.8-.5 3.4-1.4 4.8-2.7-.2-3.4-1.2-6.4-3-9-1.5-.7-3.2-1-5-1s-3.5.3-5 1c-1.8 2.6-2.8 5.6-3 9 1.4 1.3 3 2.2 4.8 2.7l1-1.7M9.5 12h.01M14.5 12h.01" /></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.4 4.5 5 4.6" /></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4ZM10 9v6l5-3-5-3Z" /></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17" /></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2L11 20l3.3-4 4.7 3.5L21 4ZM9 13.2 17 8" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" /></symbol>
+    <symbol id="i-logo" viewBox="0 0 34 34"><path d="M15 4 4 15.5l9.5 9.5M19.5 9.5 29 19 18 30" stroke="url(#g-brand)" stroke-width="4.4" /></symbol>
+  </svg>
+
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
   <header class="header">
-    <div class="header__inner container">
+    <div class="header__bar">
       <a class="header__logo logo" href="./index.html" aria-label="DevPath — home page" data-i18n-attr="aria-label:header.logoLabel">
-        <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+        <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
         <span class="logo__text">DevPath</span>
       </a>
 
       <button class="header__burger burger" type="button"
               aria-controls="main-nav" aria-expanded="false"
               aria-label="Open menu" data-i18n-attr="aria-label:header.menuOpen">
-        <span class="burger__line" aria-hidden="true"></span>
-        <span class="burger__line" aria-hidden="true"></span>
-        <span class="burger__line" aria-hidden="true"></span>
+        <svg class="icon burger__icon burger__icon--open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+        <svg class="icon burger__icon burger__icon--close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
       </button>
 
-      <nav class="header__nav nav" id="main-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
-        <ul class="nav__list">
+      <div class="header__menu" id="main-nav">
+        <nav class="header__nav nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+          <ul class="nav__list">
 
-          <li class="nav__item">
-            <a class="nav__link" href="./index.html" data-i18n="nav.home">Home</a>
-          </li>
+            <li class="nav__item">
+              <a class="nav__link" href="./index.html" data-i18n="nav.home">Home</a>
+            </li>
 
-          <li class="nav__item">
-            <a class="nav__link nav__link--active" href="./courses.html" aria-current="page" data-i18n="nav.courses">Courses</a>
-          </li>
+            <li class="nav__item">
+              <a class="nav__link nav__link--active" href="./courses.html" aria-current="page" data-i18n="nav.courses">Courses</a>
+            </li>
 
-          <li class="nav__item">
-            <a class="nav__link" href="./course.html?id=1#instructor" data-i18n="nav.instructors">Instructors</a>
-          </li>
+            <li class="nav__item">
+              <a class="nav__link" href="./course.html?id=1" data-i18n="nav.course">Course details</a>
+            </li>
 
-          <li class="nav__item">
-            <a class="nav__link" href="#about" data-i18n="nav.about">About</a>
-          </li>
+            <li class="nav__item">
+              <a class="nav__link" href="./enroll.html" data-i18n="nav.enroll">Enrollment</a>
+            </li>
 
-        </ul>
-      </nav>
+          </ul>
+        </nav>
 
-      <div class="header__actions">
-        <button class="button button--secondary header__login" type="button" data-i18n="header.login">Log in</button>
-        <a class="button button--primary header__signup" href="./enroll.html" data-i18n="header.signup">Sign up</a>
+        <div class="header__actions">
+          <button class="button button--secondary button--small header__login" type="button">
+            <span data-i18n="header.login">Sign in</span> <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+          </button>
+          <a class="button button--primary header__signup" href="./enroll.html">
+            <span data-i18n="header.signup">Start learning</span> <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -56,7 +111,7 @@
 
   <main class="main" id="main" tabindex="-1">
 
-    <header class="page-head">
+    <header class="page-head hero">
       <div class="page-head__inner container">
         <nav class="breadcrumbs " aria-label="Breadcrumbs" data-i18n-attr="aria-label:a11y.breadcrumbs">
   <ol class="breadcrumbs__list">
@@ -64,7 +119,7 @@
     <li class="breadcrumbs__item">
 
       <a class="breadcrumbs__link" href="./index.html" data-i18n="nav.home">Home</a>
-      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      <svg class="icon breadcrumbs__sep" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
 
     </li>
 
@@ -77,66 +132,159 @@
   </ol>
 </nav>
 
-        <h1 class="page-head__title" data-i18n="courses.title">All courses</h1>
-        <p class="page-head__lead" data-i18n="courses.lead">Choose from 120+ hands-on courses taught by industry practitioners.</p>
+        <h1 class="page-head__title" data-i18n="courses.title">Explore All Courses</h1>
+        <p class="page-head__lead" data-i18n="courses.lead">120+ expert-led courses in programming, design, data and security. Filter by level, price and duration.</p>
       </div>
     </header>
 
     <div class="catalog container">
+     <div class="catalog__layout">
+
+      <div class="catalog__toolbar toolbar">
+        <div class="toolbar__summary">
+          <p class="toolbar__count" role="status" aria-live="polite" data-i18n="courses.count" data-i18n-args='{"from":1,"to":6,"total":48}'>Showing 1–6 of 48 courses</p>
+          <p class="toolbar__hint" data-i18n="courses.filtered">Filtered by your selection</p>
+        </div>
+
+        <form class="toolbar__form" role="search" action="./courses.html" method="get">
+          <div class="toolbar__search field field--icon">
+            <label class="visually-hidden" for="catalog-search" data-i18n="search.label">Search courses</label>
+            <svg class="icon field__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+            <input class="input" id="catalog-search" name="q" type="search"
+                   placeholder="Search courses, skills or instructors" data-i18n-attr="placeholder:search.placeholder" />
+          </div>
+          <button class="toolbar__filters-toggle button button--field" type="button"
+                  aria-controls="filters" aria-expanded="false">
+            <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg> <span data-i18n="filters.toggle">Filters</span>
+          </button>
+          <div class="toolbar__sort field">
+            <label class="visually-hidden" for="catalog-sort" data-i18n="sort.label">Sort by</label>
+            <select class="select" id="catalog-sort" name="sort">
+
+              <option value="popular" selected data-i18n="sort.popular">Most popular</option>
+
+              <option value="rating" data-i18n="sort.rating">Highest rated</option>
+
+              <option value="newest" data-i18n="sort.newest">Newest</option>
+
+              <option value="price-asc" data-i18n="sort.price-asc">Price: low to high</option>
+
+              <option value="price-desc" data-i18n="sort.price-desc">Price: high to low</option>
+
+            </select>
+          </div>
+          <button class="toolbar__submit button button--primary visually-hidden" type="submit" data-i18n="search.short">Search</button>
+        </form>
+
+        <ul class="toolbar__chips" role="list" aria-label="Active filters" data-i18n-attr="aria-label:filters.active">
+
+          <li>
+            <button class="chip chip--selected" type="button">
+              Data Science <span class="visually-hidden" data-i18n="filters.remove">(remove filter)</span><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+            </button>
+          </li>
+
+          <li>
+            <button class="chip chip--selected" type="button">
+              Beginner <span class="visually-hidden" data-i18n="filters.remove">(remove filter)</span><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+            </button>
+          </li>
+
+          <li>
+            <button class="chip chip--selected" type="button">
+              ★ 4.5+ <span class="visually-hidden" data-i18n="filters.remove">(remove filter)</span><svg class="icon chip__icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+            </button>
+          </li>
+
+          <li><button class="toolbar__clear link-button" type="button" data-i18n="filters.clear">Clear all</button></li>
+        </ul>
+      </div>
 
       <aside class="catalog__filters filters" id="filters" aria-labelledby="filters-title">
-        <h2 class="filters__title" id="filters-title" data-i18n="filters.title">Filters</h2>
         <form class="filters__form" action="./courses.html" method="get">
+          <div class="filters__head">
+            <span class="filters__grabber" aria-hidden="true"></span>
+            <h2 class="filters__title" id="filters-title" data-i18n="filters.title">Filters</h2>
+            <button class="filters__reset link-button" type="reset" data-i18n="filters.reset">Reset all</button>
+            <button class="filters__close icon-button" type="button" aria-controls="filters" aria-label="Close filters" data-i18n-attr="aria-label:filters.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
+          </div>
+
           <fieldset class="filters__group">
             <legend class="filters__legend" data-i18n="filters.category">Category</legend>
 
-            <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="category-web-development" name="category" value="web-development" checked />
-              <label class="checkbox__label" for="category-web-development">Web Development</label>
+            <div class="filters__option">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="category-web-development" name="category" value="web-development" />
+                <label class="checkbox__label" for="category-web-development">Web Development</label>
+              </div>
+              <span class="filters__count">32</span>
             </div>
 
-            <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="category-data-science" name="category" value="data-science" />
-              <label class="checkbox__label" for="category-data-science">Data Science</label>
+            <div class="filters__option">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="category-data-science" name="category" value="data-science" checked />
+                <label class="checkbox__label" for="category-data-science">Data Science</label>
+              </div>
+              <span class="filters__count">24</span>
             </div>
 
-            <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="category-devops-cloud" name="category" value="devops-cloud" />
-              <label class="checkbox__label" for="category-devops-cloud">DevOps &amp; Cloud</label>
+            <div class="filters__option">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="category-devops-cloud" name="category" value="devops-cloud" />
+                <label class="checkbox__label" for="category-devops-cloud">DevOps &amp; Cloud</label>
+              </div>
+              <span class="filters__count">18</span>
             </div>
 
-            <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="category-ui-ux-design" name="category" value="ui-ux-design" />
-              <label class="checkbox__label" for="category-ui-ux-design">UI/UX Design</label>
+            <div class="filters__option">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="category-ui-ux-design" name="category" value="ui-ux-design" />
+                <label class="checkbox__label" for="category-ui-ux-design">UI/UX Design</label>
+              </div>
+              <span class="filters__count">15</span>
             </div>
 
-            <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="category-cybersecurity" name="category" value="cybersecurity" />
-              <label class="checkbox__label" for="category-cybersecurity">Cybersecurity</label>
+            <div class="filters__option">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="category-cybersecurity" name="category" value="cybersecurity" />
+                <label class="checkbox__label" for="category-cybersecurity">Cybersecurity</label>
+              </div>
+              <span class="filters__count">9</span>
+            </div>
+
+            <div class="filters__option">
+              <div class="checkbox">
+                <input class="checkbox__input" type="checkbox" id="category-game-development" name="category" value="game-development" />
+                <label class="checkbox__label" for="category-game-development">Game Development</label>
+              </div>
+              <span class="filters__count">18</span>
             </div>
 
           </fieldset>
 
           <fieldset class="filters__group">
             <legend class="filters__legend" data-i18n="filters.level">Level</legend>
-            <div class="filters__chips">
 
-              <div class="chip">
-                <input class="chip__input" type="checkbox" id="level-beginner" name="level" value="beginner" checked />
-                <label class="chip__label" for="level-beginner" data-i18n="level.beginner">Beginner</label>
-              </div>
-
-              <div class="chip">
-                <input class="chip__input" type="checkbox" id="level-intermediate" name="level" value="intermediate" />
-                <label class="chip__label" for="level-intermediate" data-i18n="level.intermediate">Intermediate</label>
-              </div>
-
-              <div class="chip">
-                <input class="chip__input" type="checkbox" id="level-advanced" name="level" value="advanced" />
-                <label class="chip__label" for="level-advanced" data-i18n="level.advanced">Advanced</label>
-              </div>
-
+            <div class="radio">
+              <input class="radio__input" type="radio" id="level-all" name="level" value="all" />
+              <label class="radio__label" for="level-all" data-i18n="level.all">All levels</label>
             </div>
+
+            <div class="radio">
+              <input class="radio__input" type="radio" id="level-beginner" name="level" value="beginner" checked />
+              <label class="radio__label" for="level-beginner" data-i18n="level.beginner">Beginner</label>
+            </div>
+
+            <div class="radio">
+              <input class="radio__input" type="radio" id="level-intermediate" name="level" value="intermediate" />
+              <label class="radio__label" for="level-intermediate" data-i18n="level.intermediate">Intermediate</label>
+            </div>
+
+            <div class="radio">
+              <input class="radio__input" type="radio" id="level-advanced" name="level" value="advanced" />
+              <label class="radio__label" for="level-advanced" data-i18n="level.advanced">Advanced</label>
+            </div>
+
           </fieldset>
 
           <fieldset class="filters__group">
@@ -160,22 +308,42 @@
             <div class="radio">
               <input class="radio__input" type="radio" id="rating-45" name="rating" value="4.5" checked />
               <label class="radio__label" for="rating-45">
-                <span aria-hidden="true">★</span> 4.5 <span data-i18n="filters.andUp">&amp; up</span>
+                <svg class="icon radio__star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> 4.5 <span data-i18n="filters.andUp">&amp; up</span>
               </label>
             </div>
 
             <div class="radio">
               <input class="radio__input" type="radio" id="rating-40" name="rating" value="4.0" />
               <label class="radio__label" for="rating-40">
-                <span aria-hidden="true">★</span> 4.0 <span data-i18n="filters.andUp">&amp; up</span>
+                <svg class="icon radio__star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> 4.0 <span data-i18n="filters.andUp">&amp; up</span>
               </label>
             </div>
 
           </fieldset>
 
+          <fieldset class="filters__group">
+            <legend class="filters__legend" data-i18n="filters.duration">Duration</legend>
+
+            <div class="checkbox">
+              <input class="checkbox__input" type="checkbox" id="duration-short" name="duration" value="short" />
+              <label class="checkbox__label" for="duration-short" data-i18n="filters.durations.short">Under 10 hours</label>
+            </div>
+
+            <div class="checkbox">
+              <input class="checkbox__input" type="checkbox" id="duration-medium" name="duration" value="medium" checked />
+              <label class="checkbox__label" for="duration-medium" data-i18n="filters.durations.medium">10–40 hours</label>
+            </div>
+
+            <div class="checkbox">
+              <input class="checkbox__input" type="checkbox" id="duration-long" name="duration" value="long" />
+              <label class="checkbox__label" for="duration-long" data-i18n="filters.durations.long">40+ hours</label>
+            </div>
+
+          </fieldset>
+
           <div class="filters__actions">
-            <button class="filters__apply button button--primary" type="submit" data-i18n="filters.apply">Apply filters</button>
-            <button class="filters__reset button button--secondary" type="reset" data-i18n="filters.reset">Reset filters</button>
+            <button class="filters__clear button button--secondary" type="reset" data-i18n="filters.resetShort">Reset</button>
+            <button class="filters__apply button button--primary" type="submit" data-i18n="filters.apply">Show results</button>
           </div>
         </form>
       </aside>
@@ -183,69 +351,42 @@
       <section class="catalog__results results" aria-labelledby="results-title">
         <h2 class="results__title visually-hidden" id="results-title" data-i18n="courses.resultsTitle">Search results</h2>
 
-        <form class="results__toolbar toolbar" role="search" action="./courses.html" method="get">
-          <div class="toolbar__search">
-            <label class="toolbar__label visually-hidden" for="catalog-search" data-i18n="search.label">Search courses</label>
-            <input class="toolbar__input input" id="catalog-search" name="q" type="search"
-                   placeholder="Search courses" data-i18n-attr="placeholder:search.placeholder" />
-          </div>
-          <button class="toolbar__filters-toggle button button--secondary" type="button"
-                  aria-controls="filters" aria-expanded="false" data-i18n="filters.toggle">Filters</button>
-          <div class="toolbar__sort">
-            <label class="toolbar__label" for="catalog-sort" data-i18n="sort.label">Sort:</label>
-            <select class="toolbar__select select" id="catalog-sort" name="sort">
-
-              <option value="popular" selected data-i18n="sort.popular">Most popular</option>
-
-              <option value="rating" data-i18n="sort.rating">Highest rated</option>
-
-              <option value="newest" data-i18n="sort.newest">Newest</option>
-
-              <option value="price-asc" data-i18n="sort.price-asc">Price: low to high</option>
-
-              <option value="price-desc" data-i18n="sort.price-desc">Price: high to low</option>
-
-            </select>
-          </div>
-          <button class="toolbar__submit button button--primary" type="submit" data-i18n="search.short">Search</button>
-        </form>
-
-        <p class="results__count" role="status" aria-live="polite" data-i18n="courses.count" data-i18n-args='{"from":1,"to":6,"total":48}'>
-          Showing 1–6 of 48 courses
-        </p>
-
-        <ul class="results__list course-list course-list--grid" role="list">
+        <ul class="results__list course-list course-list--catalog" role="list">
 
           <li class="course-list__item">
             
 <article class="course-card" data-course-id="1" aria-labelledby="course-card-title-1">
   
 <picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/modern-javascript-400.webp 400w, ./src/assets/images/courses/modern-javascript-800.webp 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/modern-javascript-400.jpg" srcset="./src/assets/images/courses/modern-javascript-400.jpg 400w, ./src/assets/images/courses/modern-javascript-800.jpg 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw"
-       width="400" height="185" alt="JS course cover" loading="lazy" decoding="async" />
+  <source type="image/webp" srcset="./src/assets/images/courses/modern-javascript-400.webp 400w, ./src/assets/images/courses/modern-javascript-800.webp 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
+  <img class="course-card__thumb-img" src="./src/assets/images/courses/modern-javascript-400.jpg" srcset="./src/assets/images/courses/modern-javascript-400.jpg 400w, ./src/assets/images/courses/modern-javascript-800.jpg 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+       width="400" height="214" alt="JS course cover" loading="lazy" decoding="async" />
 </picture>
 
   <div class="course-card__body">
-    <p class="course-card__tag tag">Web Development</p>
-    <h3 class="course-card__title" id="course-card-title-1">Modern JavaScript: From Basics to ES2025</h3>
-    <p class="course-card__meta">
-      <span class="course-card__author">Anna Kovalenko</span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons">64 <span data-i18n="card.lessons">lessons</span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT42H">42h</time>
+    <p class="course-card__tag badge badge--outline">Web Development</p>
+    <h3 class="course-card__title" id="course-card-title-1">
+      <a class="course-card__title-link" href="./course.html?id=1">Modern JavaScript: From Basics to ES2025</a>
+    </h3>
+    <p class="course-card__desc">Master the language of the web: from variables and functions to async code, modules and real-world APIs. Build 8 projects for your portfolio.</p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true">AK</span>
+      <span class="author__name">Anna Kovalenko</span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</span>
-      <strong class="rating__value">4.8</strong>
-      <span class="rating__count">(1,240<span class="visually-hidden"> reviews</span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+        <span class="visually-hidden">Rated 4.8 out of 5</span>
+        <span aria-hidden="true">4.8</span>
+      </li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 64 <span data-i18n="card.lessons">lessons</span></li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT42H">42 <span data-i18n="card.hours">hours</span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span data-i18n="card.details">View course details</span> →
+      </span>
       <p class="course-card__price price"><data value="49">$49</data></p>
-      <a class="course-card__link link-arrow" href="./course.html?id=1" aria-describedby="course-card-title-1">
-        <span data-i18n="card.details">View details</span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>
@@ -257,31 +398,35 @@
 <article class="course-card" data-course-id="2" aria-labelledby="course-card-title-2">
   
 <picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/react-nextjs-400.webp 400w, ./src/assets/images/courses/react-nextjs-800.webp 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/react-nextjs-400.jpg" srcset="./src/assets/images/courses/react-nextjs-400.jpg 400w, ./src/assets/images/courses/react-nextjs-800.jpg 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw"
-       width="400" height="185" alt="React course cover" loading="lazy" decoding="async" />
+  <source type="image/webp" srcset="./src/assets/images/courses/react-nextjs-400.webp 400w, ./src/assets/images/courses/react-nextjs-800.webp 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
+  <img class="course-card__thumb-img" src="./src/assets/images/courses/react-nextjs-400.jpg" srcset="./src/assets/images/courses/react-nextjs-400.jpg 400w, ./src/assets/images/courses/react-nextjs-800.jpg 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+       width="400" height="214" alt="React course cover" loading="lazy" decoding="async" />
 </picture>
 
   <div class="course-card__body">
-    <p class="course-card__tag tag">Web Development</p>
-    <h3 class="course-card__title" id="course-card-title-2">React &amp; Next.js: Build Production Apps</h3>
-    <p class="course-card__meta">
-      <span class="course-card__author">Dmytro Shevchenko</span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons">78 <span data-i18n="card.lessons">lessons</span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT51H">51h</time>
+    <p class="course-card__tag badge badge--outline">Web Development</p>
+    <h3 class="course-card__title" id="course-card-title-2">
+      <a class="course-card__title-link" href="./course.html?id=2">React &amp; Next.js: Build Production Apps</a>
+    </h3>
+    <p class="course-card__desc">Build fast, production-ready apps with React, hooks, routing and server components in Next.js.</p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true">DS</span>
+      <span class="author__name">Dmytro Shevchenko</span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="Rated 4.9 out of 5">★★★★★</span>
-      <strong class="rating__value">4.9</strong>
-      <span class="rating__count">(980<span class="visually-hidden"> reviews</span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+        <span class="visually-hidden">Rated 4.9 out of 5</span>
+        <span aria-hidden="true">4.9</span>
+      </li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 78 <span data-i18n="card.lessons">lessons</span></li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT51H">51 <span data-i18n="card.hours">hours</span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span data-i18n="card.details">View course details</span> →
+      </span>
       <p class="course-card__price price"><data value="69">$69</data></p>
-      <a class="course-card__link link-arrow" href="./course.html?id=2" aria-describedby="course-card-title-2">
-        <span data-i18n="card.details">View details</span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>
@@ -293,31 +438,35 @@
 <article class="course-card" data-course-id="3" aria-labelledby="course-card-title-3">
   
 <picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/python-pandas-400.webp 400w, ./src/assets/images/courses/python-pandas-800.webp 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/python-pandas-400.jpg" srcset="./src/assets/images/courses/python-pandas-400.jpg 400w, ./src/assets/images/courses/python-pandas-800.jpg 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw"
-       width="400" height="185" alt="Py course cover" loading="lazy" decoding="async" />
+  <source type="image/webp" srcset="./src/assets/images/courses/python-pandas-400.webp 400w, ./src/assets/images/courses/python-pandas-800.webp 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
+  <img class="course-card__thumb-img" src="./src/assets/images/courses/python-pandas-400.jpg" srcset="./src/assets/images/courses/python-pandas-400.jpg 400w, ./src/assets/images/courses/python-pandas-800.jpg 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+       width="400" height="214" alt="Py course cover" loading="lazy" decoding="async" />
 </picture>
 
   <div class="course-card__body">
-    <p class="course-card__tag tag">Data Science</p>
-    <h3 class="course-card__title" id="course-card-title-3">Python for Data Analysis with Pandas</h3>
-    <p class="course-card__meta">
-      <span class="course-card__author">Olena Bondar</span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons">52 <span data-i18n="card.lessons">lessons</span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT36H">36h</time>
+    <p class="course-card__tag badge badge--outline">Data Science</p>
+    <h3 class="course-card__title" id="course-card-title-3">
+      <a class="course-card__title-link" href="./course.html?id=3">Python for Data Analysis with Pandas</a>
+    </h3>
+    <p class="course-card__desc">Clean, analyse and visualise real datasets with Python, pandas and Jupyter notebooks.</p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true">OB</span>
+      <span class="author__name">Olena Bondar</span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span>
-      <strong class="rating__value">4.7</strong>
-      <span class="rating__count">(2,110<span class="visually-hidden"> reviews</span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+        <span class="visually-hidden">Rated 4.7 out of 5</span>
+        <span aria-hidden="true">4.7</span>
+      </li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 52 <span data-i18n="card.lessons">lessons</span></li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT36H">36 <span data-i18n="card.hours">hours</span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span data-i18n="card.details">View course details</span> →
+      </span>
       <p class="course-card__price price"><data value="59">$59</data></p>
-      <a class="course-card__link link-arrow" href="./course.html?id=3" aria-describedby="course-card-title-3">
-        <span data-i18n="card.details">View details</span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>
@@ -329,31 +478,35 @@
 <article class="course-card" data-course-id="4" aria-labelledby="course-card-title-4">
   
 <picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/docker-kubernetes-400.webp 400w, ./src/assets/images/courses/docker-kubernetes-800.webp 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/docker-kubernetes-400.jpg" srcset="./src/assets/images/courses/docker-kubernetes-400.jpg 400w, ./src/assets/images/courses/docker-kubernetes-800.jpg 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw"
-       width="400" height="185" alt="K8s course cover" loading="lazy" decoding="async" />
+  <source type="image/webp" srcset="./src/assets/images/courses/docker-kubernetes-400.webp 400w, ./src/assets/images/courses/docker-kubernetes-800.webp 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
+  <img class="course-card__thumb-img" src="./src/assets/images/courses/docker-kubernetes-400.jpg" srcset="./src/assets/images/courses/docker-kubernetes-400.jpg 400w, ./src/assets/images/courses/docker-kubernetes-800.jpg 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+       width="400" height="214" alt="K8s course cover" loading="lazy" decoding="async" />
 </picture>
 
   <div class="course-card__body">
-    <p class="course-card__tag tag">DevOps &amp; Cloud</p>
-    <h3 class="course-card__title" id="course-card-title-4">Docker &amp; Kubernetes for Developers</h3>
-    <p class="course-card__meta">
-      <span class="course-card__author">Taras Melnyk</span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons">40 <span data-i18n="card.lessons">lessons</span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT28H">28h</time>
+    <p class="course-card__tag badge badge--outline">DevOps &amp; Cloud</p>
+    <h3 class="course-card__title" id="course-card-title-4">
+      <a class="course-card__title-link" href="./course.html?id=4">Docker &amp; Kubernetes for Developers</a>
+    </h3>
+    <p class="course-card__desc">Package apps into containers, deploy them to Kubernetes and automate releases with CI/CD.</p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true">TM</span>
+      <span class="author__name">Taras Melnyk</span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</span>
-      <strong class="rating__value">4.8</strong>
-      <span class="rating__count">(640<span class="visually-hidden"> reviews</span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+        <span class="visually-hidden">Rated 4.8 out of 5</span>
+        <span aria-hidden="true">4.8</span>
+      </li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 40 <span data-i18n="card.lessons">lessons</span></li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT28H">28 <span data-i18n="card.hours">hours</span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span data-i18n="card.details">View course details</span> →
+      </span>
       <p class="course-card__price price"><data value="79">$79</data></p>
-      <a class="course-card__link link-arrow" href="./course.html?id=4" aria-describedby="course-card-title-4">
-        <span data-i18n="card.details">View details</span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>
@@ -365,31 +518,35 @@
 <article class="course-card" data-course-id="5" aria-labelledby="course-card-title-5">
   
 <picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/uiux-figma-400.webp 400w, ./src/assets/images/courses/uiux-figma-800.webp 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/uiux-figma-400.jpg" srcset="./src/assets/images/courses/uiux-figma-400.jpg 400w, ./src/assets/images/courses/uiux-figma-800.jpg 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw"
-       width="400" height="185" alt="UX course cover" loading="lazy" decoding="async" />
+  <source type="image/webp" srcset="./src/assets/images/courses/uiux-figma-400.webp 400w, ./src/assets/images/courses/uiux-figma-800.webp 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
+  <img class="course-card__thumb-img" src="./src/assets/images/courses/uiux-figma-400.jpg" srcset="./src/assets/images/courses/uiux-figma-400.jpg 400w, ./src/assets/images/courses/uiux-figma-800.jpg 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+       width="400" height="214" alt="UX course cover" loading="lazy" decoding="async" />
 </picture>
 
   <div class="course-card__body">
-    <p class="course-card__tag tag">UI/UX Design</p>
-    <h3 class="course-card__title" id="course-card-title-5">UI/UX Design in Figma: Zero to Portfolio</h3>
-    <p class="course-card__meta">
-      <span class="course-card__author">Iryna Kravets</span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons">46 <span data-i18n="card.lessons">lessons</span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT30H">30h</time>
+    <p class="course-card__tag badge badge--outline">UI/UX Design</p>
+    <h3 class="course-card__title" id="course-card-title-5">
+      <a class="course-card__title-link" href="./course.html?id=5">UI/UX Design in Figma: Zero to Portfolio</a>
+    </h3>
+    <p class="course-card__desc">Go from wireframes to polished prototypes in Figma and build a UX case study for your portfolio.</p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true">IK</span>
+      <span class="author__name">Iryna Kravets</span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="Rated 4.9 out of 5">★★★★★</span>
-      <strong class="rating__value">4.9</strong>
-      <span class="rating__count">(1,530<span class="visually-hidden"> reviews</span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+        <span class="visually-hidden">Rated 4.9 out of 5</span>
+        <span aria-hidden="true">4.9</span>
+      </li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 46 <span data-i18n="card.lessons">lessons</span></li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT30H">30 <span data-i18n="card.hours">hours</span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span data-i18n="card.details">View course details</span> →
+      </span>
       <p class="course-card__price price"><data value="45">$45</data></p>
-      <a class="course-card__link link-arrow" href="./course.html?id=5" aria-describedby="course-card-title-5">
-        <span data-i18n="card.details">View details</span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>
@@ -401,31 +558,35 @@
 <article class="course-card" data-course-id="6" aria-labelledby="course-card-title-6">
   
 <picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/sql-postgresql-400.webp 400w, ./src/assets/images/courses/sql-postgresql-800.webp 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/sql-postgresql-400.jpg" srcset="./src/assets/images/courses/sql-postgresql-400.jpg 400w, ./src/assets/images/courses/sql-postgresql-800.jpg 800w" sizes="(min-width: 1280px) 270px, (min-width: 768px) 50vw, 100vw"
-       width="400" height="185" alt="SQL course cover" loading="lazy" decoding="async" />
+  <source type="image/webp" srcset="./src/assets/images/courses/sql-postgresql-400.webp 400w, ./src/assets/images/courses/sql-postgresql-800.webp 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
+  <img class="course-card__thumb-img" src="./src/assets/images/courses/sql-postgresql-400.jpg" srcset="./src/assets/images/courses/sql-postgresql-400.jpg 400w, ./src/assets/images/courses/sql-postgresql-800.jpg 800w" sizes="(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+       width="400" height="214" alt="SQL course cover" loading="lazy" decoding="async" />
 </picture>
 
   <div class="course-card__body">
-    <p class="course-card__tag tag">Data Science</p>
-    <h3 class="course-card__title" id="course-card-title-6">SQL &amp; Databases: PostgreSQL in Practice</h3>
-    <p class="course-card__meta">
-      <span class="course-card__author">Andrii Lysenko</span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons">38 <span data-i18n="card.lessons">lessons</span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT24H">24h</time>
+    <p class="course-card__tag badge badge--outline">Data Science</p>
+    <h3 class="course-card__title" id="course-card-title-6">
+      <a class="course-card__title-link" href="./course.html?id=6">SQL &amp; Databases: PostgreSQL in Practice</a>
+    </h3>
+    <p class="course-card__desc">Write confident SQL: joins, aggregations, indexes and transactions in PostgreSQL.</p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true">AL</span>
+      <span class="author__name">Andrii Lysenko</span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span>
-      <strong class="rating__value">4.6</strong>
-      <span class="rating__count">(870<span class="visually-hidden"> reviews</span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
+        <span class="visually-hidden">Rated 4.6 out of 5</span>
+        <span aria-hidden="true">4.6</span>
+      </li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 38 <span data-i18n="card.lessons">lessons</span></li>
+      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT24H">24 <span data-i18n="card.hours">hours</span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span data-i18n="card.details">View course details</span> →
+      </span>
       <p class="course-card__price price"><data value="0">Free</data></p>
-      <a class="course-card__link link-arrow" href="./course.html?id=6" aria-describedby="course-card-title-6">
-        <span data-i18n="card.details">View details</span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>
@@ -437,8 +598,8 @@
         <nav class="results__pagination pagination" aria-label="Pagination" data-i18n-attr="aria-label:pagination.label">
           <ul class="pagination__list">
             <li class="pagination__item">
-              <span class="pagination__link pagination__link--prev pagination__link--disabled" aria-disabled="true">
-                <span aria-hidden="true">‹</span> <span data-i18n="pagination.prev">Prev</span>
+              <span class="pagination__link pagination__link--arrow pagination__link--disabled" aria-disabled="true">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span class="visually-hidden" data-i18n="pagination.prev">Prev</span>
               </span>
             </li>
             <li class="pagination__item"><a class="pagination__link pagination__link--active" href="./courses.html?page=1" aria-current="page" aria-label="Page 1">1</a></li>
@@ -447,16 +608,19 @@
 
             <li class="pagination__item"><a class="pagination__link" href="./courses.html?page=3" aria-label="Page 3">3</a></li>
 
+            <li class="pagination__item"><a class="pagination__link" href="./courses.html?page=4" aria-label="Page 4">4</a></li>
+
             <li class="pagination__item pagination__item--gap" aria-hidden="true">…</li>
             <li class="pagination__item"><a class="pagination__link" href="./courses.html?page=8" aria-label="Page 8">8</a></li>
             <li class="pagination__item">
-              <a class="pagination__link pagination__link--next" href="./courses.html?page=2" rel="next">
-                <span data-i18n="pagination.next">Next</span> <span aria-hidden="true">›</span>
+              <a class="pagination__link pagination__link--arrow" href="./courses.html?page=2" rel="next">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg><span class="visually-hidden" data-i18n="pagination.next">Next</span>
               </a>
             </li>
           </ul>
         </nav>
       </section>
+     </div>
     </div>
 
   </main>
@@ -464,12 +628,39 @@
     <div class="footer__inner container">
       <div class="footer__top">
         <section class="footer__brand" aria-labelledby="footer-about-title">
-          <a class="footer__logo logo logo--inverse" href="./index.html" aria-label="DevPath — home page" data-i18n-attr="aria-label:header.logoLabel">
-            <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+          <a class="footer__logo logo" href="./index.html" aria-label="DevPath — home page" data-i18n-attr="aria-label:header.logoLabel">
+            <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
             <span class="logo__text">DevPath</span>
           </a>
           <h2 class="footer__about-title visually-hidden" id="footer-about-title" data-i18n="footer.aboutTitle">About DevPath</h2>
           <p class="footer__text" data-i18n="footer.about">Practical IT courses from industry practitioners. Learn at your own pace, build real projects, get hired.</p>
+          <ul class="footer__socials socials" role="list">
+
+            <li class="socials__item">
+              <a class="socials__link" href="https://instagram.com/" rel="noopener" aria-label="DevPath on Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg></a>
+            </li>
+
+            <li class="socials__item">
+              <a class="socials__link" href="https://discord.com/" rel="noopener" aria-label="DevPath on Discord"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-discord"></use></svg></a>
+            </li>
+
+            <li class="socials__item">
+              <a class="socials__link" href="https://tiktok.com/" rel="noopener" aria-label="DevPath on Tiktok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tiktok"></use></svg></a>
+            </li>
+
+            <li class="socials__item">
+              <a class="socials__link" href="https://youtube.com/" rel="noopener" aria-label="DevPath on Youtube"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-youtube"></use></svg></a>
+            </li>
+
+            <li class="socials__item">
+              <a class="socials__link" href="https://linkedin.com/" rel="noopener" aria-label="DevPath on Linkedin"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg></a>
+            </li>
+
+            <li class="socials__item">
+              <a class="socials__link" href="https://telegram.com/" rel="noopener" aria-label="DevPath on Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"></use></svg></a>
+            </li>
+
+          </ul>
         </section>
 
         <nav class="footer__nav" aria-label="Footer navigation" data-i18n-attr="aria-label:footer.navLabel">
@@ -510,6 +701,7 @@
 
       <div class="footer__bottom">
         <p class="footer__copyright"><small>© 2026 DevPath. All rights reserved.</small></p>
+        <a class="footer__email" href="mailto:info@devpath.example">info@devpath.example</a>
         <p class="footer__locale">
           <span class="footer__lang" data-i18n="footer.language">English</span>
           <span aria-hidden="true">·</span>

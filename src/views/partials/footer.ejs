@@ -2,12 +2,19 @@
     <div class="footer__inner container">
       <div class="footer__top">
         <section class="footer__brand" aria-labelledby="footer-about-title">
-          <a class="footer__logo logo logo--inverse" href="./index.html" aria-label="<%= t('header.logoLabel') %>" data-i18n-attr="aria-label:header.logoLabel">
-            <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+          <a class="footer__logo logo" href="./index.html" aria-label="<%= t('header.logoLabel') %>" data-i18n-attr="aria-label:header.logoLabel">
+            <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
             <span class="logo__text">DevPath</span>
           </a>
           <h2 class="footer__about-title visually-hidden" id="footer-about-title" <%- i18n('footer.aboutTitle') %>><%= t('footer.aboutTitle') %></h2>
           <p class="footer__text" <%- i18n('footer.about') %>><%= t('footer.about') %></p>
+          <ul class="footer__socials socials" role="list">
+<% ['instagram', 'discord', 'tiktok', 'youtube', 'linkedin', 'telegram'].forEach((name) => { %>
+            <li class="socials__item">
+              <a class="socials__link" href="https://<%= name %>.com/" rel="noopener" aria-label="DevPath on <%= name[0].toUpperCase() + name.slice(1) %>"><%- icon(name) %></a>
+            </li>
+<% }) %>
+          </ul>
         </section>
 
         <nav class="footer__nav" aria-label="<%= t('footer.navLabel') %>" data-i18n-attr="aria-label:footer.navLabel">
@@ -43,6 +50,7 @@
 
       <div class="footer__bottom">
         <p class="footer__copyright"><small><%= t('footer.copyright') %></small></p>
+        <a class="footer__email" href="mailto:info@devpath.example">info@devpath.example</a>
         <p class="footer__locale">
           <span class="footer__lang" <%- i18n('footer.language') %>><%= t('footer.language') %></span>
           <span aria-hidden="true">·</span>
