@@ -1,6 +1,116 @@
-// _functions.scss
+// =============================================================================
+// Functions
+// =============================================================================
 @use "sass:math";
+@use "sass:map";
+@use "sass:meta";
+@use "sass:color";
+@use "sass:list";
+@use "variables" as v;
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+/// px -> rem converter. rem(24) / rem(24px) -> 1.5rem
+@function rem($value, $base: v.$font-size-root) {
+  @if meta.type-of($value) == "list" {
+    $result: ();
+    @each $item in $value {
+      $result: list.append($result, rem($item, $base));
+    }
+    @return $result;
+  }
+  @if $value == 0 or $value == auto {
+    @return $value;
+  }
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+  @return math.div($value, $base) * 1rem;
+}
+
+/// px -> em (relative to the element's own font-size), used for media queries
+@function em($value, $base: v.$font-size-root) {
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+  @return math.div($value, $base) * 1em;
+}
+
+/// Safe map lookup with a readable compile error.
+@function token($map, $key, $name: "token") {
+  @if not map.has-key($map, $key) {
+    @error "Unknown #{$name} `#{$key}`. Available: #{map.keys($map)}";
+  }
+  @return map.get($map, $key);
+}
+
+/// Spacing token in rem: space("lg") -> 1.5rem
+@function space($key) {
+  @return rem(token(v.$spacers, $key, "space"));
+}
+
+/// Radius token: radius("lg") -> 1rem
+@function radius($key) {
+  @return rem(token(v.$radii, $key, "radius"));
+}
+
+/// Theme colour as a CSS custom property: color("brand-primary") -> var(--color-brand-primary)
+@function color($key) {
+  $_: token(v.$colors, $key, "color");
+  @return var(--color-#{$key});
+}
+
+/// Static (compile-time) colour value, for places where var() is not allowed.
+@function color-value($key) {
+  @return token(v.$colors, $key, "color");
+}
+
+/// CSS color-mix() helper — mixes a theme colour with another colour at runtime.
+///   blend(color("brand-primary"), white, 20%)  ->  color-mix(in srgb, var(--…) 20%, white)
+@function blend($color, $with: transparent, $amount: 50%) {
+  @return color-mix(in srgb, #{$color} $amount, #{$with});
+}
+
+/// Theme colour with alpha via color-mix(): fade("brand-primary", 35%)
+@function fade($key, $amount) {
+  @return blend(color($key), transparent, $amount);
+}
+
+/// Compile-time tint / shade (Sass colour module) for static values (print, gradients).
+@function tint($color, $weight) {
+  @return color.mix(#fff, $color, $weight);
+}
+
+@function shade($color, $weight) {
+  @return color.mix(#000, $color, $weight);
+}
+
+/// Shadow token
+@function shadow($key) {
+  @return token(v.$shadows, $key, "shadow");
+}
+
+/// Breakpoint value
+@function bp($key) {
+  @return token(v.$breakpoints, $key, "breakpoint");
+}
+
+/// z-index layer
+@function z($layer) {
+  @return token(v.$z-layers, $layer, "z-layer");
+}
+
+/// Motion duration
+@function duration($key) {
+  @return token(v.$durations, $key, "duration");
+}
+
+/// Fluid value between two viewport widths: fluid(34px, 64px)
+@function fluid($min, $max, $from: bp("sm"), $to: bp("lg")) {
+  $slope: math.div($max - $min, $to - $from);
+  $intercept: $min - $slope * $from;
+  @return clamp(#{rem($min)}, #{rem($intercept)} + #{$slope * 100vw}, #{rem($max)});
+}
+
+/// Percentage width of $span columns out of $columns: col-width(4) -> 33.3333%
+@function col-width($span, $columns: v.$grid-columns) {
+  @return math.percentage(math.div($span, $columns));
 }

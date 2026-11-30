@@ -1,0 +1,118 @@
+// =============================================================================
+// Print styles: black on white, no navigation/decoration, links show their URL,
+// cards are not split between pages.
+// =============================================================================
+@use "../abstracts" as *;
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .skip-link,
+  .header,
+  .footer__nav,
+  .footer__socials,
+  .search-form,
+  .popular-tags,
+  .filters,
+  .toolbar,
+  .pagination,
+  .tabs,
+  .preview__caption,
+  .purchase__wishlist,
+  .enroll-form__actions,
+  .cta,
+  .u-print-hidden {
+    display: none !important;
+  }
+
+  .u-print-only {
+    display: block !important;
+  }
+
+  .hero,
+  .section {
+    margin: 0 !important;
+    padding: 0 0 1cm !important;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  a[href^="http"]::after,
+  a[href^="mailto"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555 !important;
+  }
+
+  .course-card__title-link::after {
+    content: none;
+  }
+
+  .card,
+  .course-card,
+  .category-card,
+  .review-card,
+  .module,
+  .plan-option,
+  tr,
+  img {
+    break-inside: avoid;
+  }
+
+  .card,
+  .course-card,
+  .review-card,
+  .category-card {
+    border: 1px solid #999 !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  // keep all curriculum modules readable on paper
+  .module__topics {
+    display: block !important;
+  }
+
+  .course-list,
+  .categories__list {
+    display: block !important;
+  }
+
+  .course-list__item,
+  .categories__item {
+    margin-bottom: 0.5cm;
+  }
+
+  .course-card__thumb,
+  .preview {
+    max-width: 6cm;
+  }
+}

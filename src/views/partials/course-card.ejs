@@ -1,31 +1,36 @@
 <% const h = locals.headingLevel || 3;
-   const url = `./course.html?id=${course.id}`; %>
-<article class="course-card" data-course-id="<%= course.id %>" aria-labelledby="course-card-title-<%= course.id %><%= locals.idSuffix || '' %>">
+   const url = `./course.html?id=${course.id}`;
+   const titleId = `course-card-title-${course.id}${locals.idSuffix || ''}`; %>
+<article class="course-card" data-course-id="<%= course.id %>" aria-labelledby="<%= titleId %>">
   <%- include('picture', {
-    name: `courses/${course.slug}`, widths: [400, 800], size: [400, 185], sizes,
+    name: `courses/${course.slug}`, widths: [400, 800], size: [400, 214], sizes,
     alt: t('card.coverAlt').replace('{label}', course.thumbLabel),
     className: 'course-card__thumb'
   }) %>
   <div class="course-card__body">
-    <p class="course-card__tag tag"><%= course.category.name %></p>
-    <h<%= h %> class="course-card__title" id="course-card-title-<%= course.id %><%= locals.idSuffix || '' %>"><%= course.title %></h<%= h %>>
-    <p class="course-card__meta">
-      <span class="course-card__author"><%= course.instructor.name %></span>
-      <span aria-hidden="true">·</span>
-      <span class="course-card__lessons"><%= course.lessons %> <span <%- i18n('card.lessons') %>><%= t('card.lessons') %></span></span>
-      <span aria-hidden="true">·</span>
-      <time class="course-card__duration" datetime="PT<%= course.hours %>H"><%= course.hours %>h</time>
+    <p class="course-card__tag badge badge--outline"><%= course.category.name %></p>
+    <h<%= h %> class="course-card__title" id="<%= titleId %>">
+      <a class="course-card__title-link" href="<%= url %>"><%= course.title %></a>
+    </h<%= h %>>
+    <p class="course-card__desc"><%= course.description %></p>
+    <p class="course-card__author author author--small">
+      <span class="author__avatar" aria-hidden="true"><%= course.instructor.initials %></span>
+      <span class="author__name"><%= course.instructor.name %></span>
     </p>
-    <p class="course-card__rating rating">
-      <span class="rating__stars" role="img" aria-label="<%= t('card.ratingLabel').replace('{value}', course.rating) %>">★★★★★</span>
-      <strong class="rating__value"><%= course.rating %></strong>
-      <span class="rating__count">(<%= number(course.reviewsCount) %><span class="visually-hidden"> <%= t('card.reviews') %></span>)</span>
-    </p>
+    <ul class="course-card__meta meta" role="list">
+      <li class="meta__item meta__item--strong">
+        <%- icon('star', 'meta__icon meta__icon--star') %>
+        <span class="visually-hidden"><%= t('card.ratingLabel').replace('{value}', course.rating) %></span>
+        <span aria-hidden="true"><%= course.rating %></span>
+      </li>
+      <li class="meta__item"><%- icon('book', 'meta__icon') %> <%= course.lessons %> <span <%- i18n('card.lessons') %>><%= t('card.lessons') %></span></li>
+      <li class="meta__item"><%- icon('clock', 'meta__icon') %> <time datetime="PT<%= course.hours %>H"><%= course.hours %> <span <%- i18n('card.hours') %>><%= t('card.hours') %></span></time></li>
+    </ul>
     <div class="course-card__footer">
+      <span class="course-card__link link-arrow" aria-hidden="true">
+        <span <%- i18n('card.details') %>><%= t('card.details') %></span> →
+      </span>
       <p class="course-card__price price"><data value="<%= course.price %>"><%= money(course.price) %></data></p>
-      <a class="course-card__link link-arrow" href="<%= url %>" aria-describedby="course-card-title-<%= course.id %><%= locals.idSuffix || '' %>">
-        <span <%- i18n('card.details') %>><%= t('card.details') %></span> <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </article>

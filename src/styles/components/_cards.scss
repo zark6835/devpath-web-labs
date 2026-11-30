@@ -1,0 +1,257 @@
+// =============================================================================
+// Generic card surface, Category Card, Review Card, Feature, Help card
+// =============================================================================
+@use "../abstracts" as *;
+
+// --- Generic card -----------------------------------------------------------------------
+.card {
+  padding: space("lg");
+  @include surface("xl", "border-default", "sm");
+
+  &--large {
+    @include respond("md") {
+      padding: space("xl");
+      border-radius: radius("2xl");
+    }
+  }
+}
+
+// --- Category Card ------------------------------------------------------------------------
+.category-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: space("md");
+  height: 100%;
+  padding: rem(18) rem(20);
+  @include surface("lg", "border-brand", null);
+  @include card-hover(false);
+
+  &__icon {
+    border: 1px solid color("border-brand");
+    @include transition(background, color);
+  }
+
+  &__text {
+    @include flex-column("2xs");
+  }
+
+  &__name {
+    @include typography("body-strong");
+  }
+
+  &__desc {
+    @include typography("xs");
+    @include line-clamp(2);
+    color: color("text-secondary");
+  }
+
+  &__count {
+    grid-column: 2;
+    width: fit-content;
+    padding: space("2xs") rem(10);
+    border-radius: radius("full");
+    background-color: color("bg-page");
+    @include typography("caption");
+    color: color("text-secondary");
+    @include transition(background-color, color);
+
+    @include respond("lg") {
+      grid-column: auto;
+    }
+  }
+
+  &__arrow {
+    grid-row: 1;
+    grid-column: 3;
+    color: color("text-muted");
+    @include transition(transform, color);
+
+    @include respond("lg") {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  @include respond("lg") {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  @include hover {
+    .category-card__icon {
+      border-color: transparent;
+      background: var(--gradient-brand);
+      color: color("text-on-brand");
+    }
+
+    .category-card__count {
+      background-color: color("brand-tint");
+      color: color("brand-primary");
+    }
+
+    .category-card__arrow {
+      color: color("brand-primary");
+      transform: translateX(3px);
+    }
+  }
+}
+
+// --- Review Card ------------------------------------------------------------------------
+.review-card {
+  @include flex-column("md");
+  height: 100%;
+  padding: space("lg");
+  @include surface("lg", "border-default", "sm");
+
+  &__rating {
+    display: flex;
+  }
+
+  &__quote {
+    flex-grow: 1;
+    @include typography("body");
+    color: color("text-primary");
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+.stars {
+  display: inline-flex;
+  gap: rem(2);
+  color: color("star");
+
+  .icon {
+    @include size(16);
+  }
+
+  &--large .icon {
+    @include size(18);
+  }
+}
+
+// --- Author (avatar + name + caption) ---------------------------------------------------
+.author {
+  @include flex(row, center, flex-start, "sm");
+
+  &__avatar {
+    @include flex-center;
+    @include circle(40);
+    background: var(--gradient-brand);
+    color: color("text-on-brand");
+    @include typography("body-sm");
+    font-weight: 600;
+
+    &--xl {
+      @include size(44);
+    }
+  }
+
+  &__text {
+    @include flex-column;
+    margin: 0;
+  }
+
+  &__name {
+    @include typography("body-sm-strong");
+    color: color("text-primary");
+  }
+
+  &__link {
+    color: color("brand-primary");
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__caption {
+    @include typography("xs");
+    color: color("text-secondary");
+  }
+
+  &--small {
+    gap: space("xs");
+
+    .author__avatar {
+      @include size(24);
+      @include typography("caption");
+      font-weight: 600;
+    }
+
+    .author__name {
+      @include typography("caption");
+    }
+  }
+}
+
+// --- Feature (Why DevPath) ------------------------------------------------------------------
+.feature {
+  display: flex;
+  gap: rem(14);
+  padding: space("md");
+  border-radius: radius("lg");
+  background-color: color("bg-page");
+  @include transition(transform, box-shadow);
+
+  @include respond("lg") {
+    flex-direction: column;
+    padding: space("lg");
+    border-radius: radius("xl");
+  }
+
+  @include hover {
+    transform: translateY(-3px);
+    box-shadow: shadow("md");
+  }
+
+  &__text {
+    @include flex-column("2xs");
+
+    @include respond("lg") {
+      gap: rem(14);
+    }
+  }
+
+  &__title {
+    @include typography("body-strong");
+
+    @include respond("lg") {
+      @include typography("h4");
+    }
+  }
+
+  &__desc {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+}
+
+// --- Help card ------------------------------------------------------------------------------
+.help-card {
+  @include flex-column("xs");
+  padding: rem(20);
+  border-radius: radius("lg");
+  background-color: color("brand-tint");
+
+  &__title {
+    @include flex(row, center, flex-start, "xs");
+    @include typography("body-sm-strong");
+
+    .icon {
+      @include size(18);
+      color: color("brand-primary");
+    }
+  }
+
+  &__text {
+    @include typography("xs");
+    color: color("text-secondary");
+  }
+
+  &__link {
+    color: color("brand-primary");
+    font-weight: 500;
+  }
+}

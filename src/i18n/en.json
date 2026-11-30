@@ -24,15 +24,18 @@
   "header": {
     "logoLabel": "DevPath — home page",
     "menuOpen": "Open menu",
-    "login": "Log in",
-    "signup": "Sign up"
+    "login": "Sign in",
+    "signup": "Start learning",
+    "menuClose": "Close menu"
   },
   "nav": {
     "label": "Main navigation",
     "home": "Home",
     "courses": "Courses",
     "instructors": "Instructors",
-    "about": "About"
+    "about": "About",
+    "course": "Course details",
+    "enroll": "Enrollment"
   },
   "footer": {
     "aboutTitle": "About DevPath",
@@ -61,51 +64,80 @@
     "lessons": "lessons",
     "ratingLabel": "Rated {value} out of 5",
     "reviews": "reviews",
-    "details": "View details"
+    "details": "View course details",
+    "hours": "hours"
   },
   "home": {
     "hero": {
-      "badge": "4.8 average rating from 18,000+ students",
-      "title": "Learn in-demand IT skills from industry experts",
-      "lead": "Hands-on courses in web development, data science, DevOps and design. Learn at your own pace and build a portfolio that gets you hired.",
-      "imageAlt": "Abstract illustration with code symbols on a purple gradient"
+      "badge": "New: AI & LLM Applications track",
+      "title": "Learn Tech Skills. Build Your Future.",
+      "lead": "Explore expert-led online courses in programming, design, data science and cybersecurity. Learn at your own pace and build a portfolio that gets you hired.",
+      "popular": "Popular:"
     },
     "stats": {
-      "courses": "Courses",
-      "instructors": "Instructors",
-      "students": "Students"
-    },
-    "progress": {
-      "eyebrow": "Continue learning",
-      "complete": "{value}% complete",
-      "left": "{value} min left"
+      "courses": "Expert-led courses",
+      "students": "Students learning",
+      "label": "DevPath in numbers",
+      "graduates": "Graduates hired",
+      "rating": "Average student rating"
     },
     "categories": {
-      "title": "Browse by category",
-      "all": "View all categories"
+      "title": "Explore Our Categories",
+      "all": "All categories",
+      "overline": "Curated pathways"
     },
     "popular": {
-      "title": "Popular courses",
-      "all": "View all courses"
+      "title": "Popular Courses",
+      "all": "View all courses",
+      "overline": "Student favorites"
     },
     "cta": {
-      "title": "Not sure where to start?",
-      "lead": "Take a 2-minute quiz and get a personal learning path.",
-      "button": "Take the quiz"
+      "title": "Ready to build your next chapter?",
+      "lead": "Join 12,000+ learners and start your first course today.",
+      "button": "Take the quiz",
+      "browse": "Browse courses",
+      "signup": "Sign up free"
+    },
+    "features": {
+      "overline": "Why DevPath",
+      "title": "Learn the way that works for you",
+      "lead": "Practical lessons, real projects and people who help you along the way.",
+      "pace": {
+        "title": "Learn at your pace",
+        "text": "Short video lessons you can take anytime, on any device."
+      },
+      "projects": {
+        "title": "Real-world projects",
+        "text": "Build a portfolio with projects reviewed by mentors."
+      },
+      "mentor": {
+        "title": "Mentor support",
+        "text": "Get answers from industry experts within 24 hours."
+      },
+      "certificate": {
+        "title": "Certificate",
+        "text": "Earn a verified certificate to share with employers."
+      }
+    },
+    "reviews": {
+      "overline": "Success stories",
+      "title": "What our students say",
+      "summary": "4.9 · 3,400+ reviews"
     }
   },
   "search": {
     "label": "Search courses",
-    "placeholderHome": "Search courses, e.g. JavaScript",
-    "placeholder": "Search courses",
+    "placeholderHome": "What do you want to learn today?",
+    "placeholder": "Search courses, skills or instructors",
     "submit": "Find a course",
     "short": "Search"
   },
   "courses": {
-    "title": "All courses",
-    "lead": "Choose from 120+ hands-on courses taught by industry practitioners.",
+    "title": "Explore All Courses",
+    "lead": "120+ expert-led courses in programming, design, data and security. Filter by level, price and duration.",
     "resultsTitle": "Search results",
-    "count": "Showing {from}–{to} of {total} courses"
+    "count": "Showing {from}–{to} of {total} courses",
+    "filtered": "Filtered by your selection"
   },
   "filters": {
     "title": "Filters",
@@ -116,17 +148,29 @@
     "free": "Free",
     "paid": "Paid",
     "andUp": "& up",
-    "apply": "Apply filters",
-    "reset": "Reset filters",
-    "toggle": "Filters"
+    "apply": "Show results",
+    "reset": "Reset all",
+    "toggle": "Filters",
+    "active": "Active filters",
+    "remove": "(remove filter)",
+    "clear": "Clear all",
+    "resetShort": "Reset",
+    "close": "Close filters",
+    "duration": "Duration",
+    "durations": {
+      "short": "Under 10 hours",
+      "medium": "10–40 hours",
+      "long": "40+ hours"
+    }
   },
   "level": {
     "beginner": "Beginner",
     "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "advanced": "Advanced",
+    "all": "All levels"
   },
   "sort": {
-    "label": "Sort:",
+    "label": "Sort by",
     "popular": "Most popular",
     "rating": "Highest rated",
     "newest": "Newest",
@@ -157,27 +201,43 @@
       "video": "hours of on-demand video",
       "exercises": "coding exercises",
       "projects": "real-world projects",
-      "certificate": "Certificate of completion"
+      "certificate": "Certificate of completion",
+      "lifetime": "Lifetime access"
     },
-    "learnTitle": "What you'll learn",
-    "contentTitle": "Course content",
+    "learnTitle": "What you’ll learn",
+    "contentTitle": "Course curriculum",
     "sections": "sections",
     "totalLength": "total length",
     "instructorTitle": "Your instructor",
     "instructorPhotoAlt": "Photo of {name}",
     "yearsExp": "years of experience",
     "reviewsTitle": "Student reviews",
-    "relatedTitle": "Related courses"
+    "relatedTitle": "Related courses",
+    "bestseller": "Bestseller",
+    "preview": "Preview this course",
+    "earlyBird": "Early-bird price ends in 2 days",
+    "tabsLabel": "Course sections",
+    "tabs": {
+      "overview": "Overview",
+      "curriculum": "Curriculum",
+      "instructor": "Instructor",
+      "reviews": "Reviews"
+    },
+    "module": "Module",
+    "rating": "rating",
+    "stars": "stars",
+    "relatedOverline": "Keep learning"
   },
   "enroll": {
     "crumb": "Enroll",
-    "title": "Enroll in the course",
-    "lead": "Fill in your details and we will email you access to the course. No real payment is required.",
+    "title": "Enroll in Modern JavaScript",
+    "lead": "Three quick steps — it takes less than 2 minutes. No real payment is processed.",
     "stepsLabel": "Enrollment progress",
     "steps": {
       "details": "Your details",
       "plan": "Plan",
-      "confirmation": "Confirmation"
+      "confirmation": "Confirmation",
+      "course": "Course"
     },
     "formTitle": "Enrollment form",
     "personal": "Personal information",
@@ -204,6 +264,41 @@
     "plan": "Plan",
     "discount": "Promo discount",
     "total": "Total",
-    "note": "Demo checkout: no real payment will be processed."
+    "note": "No real payment — demo checkout",
+    "stepHints": {
+      "course": "Modern JavaScript",
+      "details": "Contact & plan",
+      "confirmation": "Check & enroll"
+    },
+    "phoneError": "Please enter a valid phone number",
+    "planFeatures": {
+      "allLessons": "All 64 lessons & projects",
+      "certificate": "Certificate of completion",
+      "everything": "Everything in Self-paced",
+      "mentor": "1:1 mentor reviews · Q&A in 24 h"
+    },
+    "preferences": "Learning preferences",
+    "experience": "Your experience level",
+    "exp": {
+      "newbie": "Complete beginner",
+      "some": "Some experience",
+      "pro": "Professional"
+    },
+    "start": "Preferred start date",
+    "schedule": "Study schedule",
+    "schedules": {
+      "evenings": "Weekday evenings",
+      "mornings": "Weekday mornings",
+      "weekends": "Weekends"
+    },
+    "goals": "What do you want to achieve? (optional)",
+    "goalsPlaceholder": "E.g. switch to frontend development and build a portfolio",
+    "news": "Send me course updates and tips",
+    "demo": "Demo only — no payment",
+    "apply": "Apply"
+  },
+  "help": {
+    "title": "Questions about enrollment?",
+    "text": "Write to us — we reply within 24 hours:"
   }
 }

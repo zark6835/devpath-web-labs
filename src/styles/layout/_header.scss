@@ -1,6 +1,198 @@
-// _header.scss
-@use "../abstracts/mixins" as *;
+// =============================================================================
+// Header — floating white pill on top of the page hero (Header / Desktop,
+// Header / Mobile and "Menu open" frames). Below 1280px the navigation
+// collapses into a full-screen menu toggled by the burger (main.js).
+// =============================================================================
+@use "../abstracts" as *;
 
-.u-header { border-bottom: 1px solid rgba(255,255,255,.1); }
-.u-nav { @include container(); @include flex-center(16px); justify-content: space-between; padding-block: 12px; }
-.u-menu { @include flex-center(12px); list-style: none; margin: 0; padding: 0; }
+.header {
+  position: absolute;
+  top: space("md");
+  right: space("md");
+  left: space("md");
+  z-index: z("header");
+
+  @include respond("md") {
+    top: rem(40);
+    right: rem(40);
+    left: rem(40);
+  }
+
+  // desktop: pill sized by its content and centred
+  // (no transform below 1280px — it would trap the fixed mobile menu)
+  @include respond("lg") {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &__bar {
+    position: relative;
+    z-index: 2;
+    @include flex-between("md");
+    min-height: var(--header-height);
+    padding: rem(6) rem(6) rem(6) space("md");
+    border-radius: radius("full");
+    background-color: color("bg-surface");
+    box-shadow: shadow("md");
+
+    @include respond("lg") {
+      gap: rem(40);
+      padding: space("xs") space("xs") space("xs") rem(20);
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+  }
+
+  // --- collapsible menu (mobile / tablet) ---
+  &__menu {
+    @include respond-below("lg") {
+      @include flex-column("lg");
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      padding: calc(var(--header-height) + #{space("lg")}) space("xs") space("lg");
+      overflow-y: auto;
+      background-color: color("bg-surface");
+    }
+
+    @include respond("lg") {
+      @include flex(row, center, flex-start, "xl");
+    }
+  }
+
+  &__actions {
+    @include flex(row, center, flex-start, "sm");
+
+    @include respond-below("lg") {
+      flex-direction: column;
+      align-items: stretch;
+      margin-top: auto;
+      padding-inline: space("xs");
+    }
+  }
+
+  // only in the mobile menu (desktop header has "Sign in" only)
+  & &__signup {
+    @include respond("lg") {
+      display: none;
+    }
+  }
+
+  // Menu open (class set by main.js): fixed full-screen panel, bar stays on top
+  &--menu-open {
+    position: fixed;
+    top: space("xs");
+    right: space("xs");
+    left: space("xs");
+
+    .header__bar {
+      box-shadow: none;
+    }
+
+    .header__menu {
+      display: flex;
+      animation: fade-in duration("base") $ease-out both;
+    }
+
+    // logo + close button stay above the full-screen panel
+    .header__logo,
+    .header__burger {
+      position: relative;
+      z-index: 2;
+    }
+
+    // grey pill behind them (Figma: Header on #f8fafc)
+    .header__menu::before {
+      content: "";
+      position: absolute;
+      top: space("xs");
+      right: space("xs");
+      left: space("xs");
+      height: var(--header-height);
+      border-radius: radius("full");
+      background-color: color("bg-page");
+    }
+  }
+}
+
+// --- Navigation ----------------------------------------------------------------------
+.nav {
+  &__list {
+    @include reset-list;
+    @include flex-column("2xs");
+
+    @include respond("lg") {
+      flex-direction: row;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    border-radius: radius("lg");
+    color: color("text-primary");
+    white-space: nowrap;
+    @include transition(background-color, color);
+
+    // mobile menu: big rows (Menu · Home …)
+    min-height: rem(56);
+    padding-inline: rem(20);
+    @include typography("h4");
+
+    @include respond("lg") {
+      min-height: rem(40);
+      border-radius: radius("full");
+      @include typography("nav");
+    }
+
+    @include hover {
+      background-color: color("brand-tint");
+      color: color("brand-primary");
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--gradient-brand);
+      color: color("text-on-brand");
+    }
+  }
+}
+
+// --- Burger ----------------------------------------------------------------------------
+.burger {
+  @include reset-button;
+  @include flex-center;
+  @include circle(44);
+  background-color: color("brand-tint");
+  color: color("text-primary");
+  @include transition(background-color);
+
+  @include hover {
+    background-color: color("brand-tint-strong");
+  }
+
+  @include respond("lg") {
+    display: none;
+  }
+
+  &__icon {
+    @include size(22);
+  }
+
+  &__icon--close,
+  &[aria-expanded="true"] &__icon--open {
+    display: none;
+  }
+
+  &[aria-expanded="true"] &__icon--close {
+    display: block;
+  }
+}
+
+body.is-locked {
+  overflow: hidden;
+}

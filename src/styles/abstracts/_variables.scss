@@ -1,14 +1,134 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+// =============================================================================
+// Design tokens — exported from the Figma design system (Lab 1):
+// Variables "bg/*", "text/*", "brand/*", "border/*", "state/*", "space/*", "radius/*",
+// text styles "Heading/*", "Body/*", "Label/*" and effect styles "Shadow/*".
+// Colours are published as CSS custom properties in themes/_light.scss;
+// components read them through color() from _functions.scss.
+// =============================================================================
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+// --- Colours -----------------------------------------------------------------
+$colors: (
+  "bg-page": #f8fafc,
+  "bg-surface": #ffffff,
+  "text-primary": #0f172a,
+  "text-secondary": #525f72,
+  "text-muted": #94a3b8,
+  "text-on-brand": #ffffff,
+  "brand-primary": #6964f1,
+  "brand-secondary": #4b95f5,
+  "brand-primary-hover": #5650e6,
+  "brand-secondary-hover": #3a84ec,
+  "brand-tint": #eef0fe,
+  "brand-tint-strong": #dcdffd,
+  "border-default": #e2e8f0,
+  "border-strong": #cbd5e1,
+  "border-brand": #cfd2fb,
+  "success": #16a34a,
+  "success-tint": #e8f7ee,
+  "warning": #b45309,
+  "star": #f59e0b,
+  "warning-tint": #fef3dd,
+  "error": #e11d48,
+  "error-tint": #fde8ee
+);
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+// --- Spacing (space/*) ---------------------------------------------------------
+$spacers: (
+  "0": 0,
+  "2xs": 4px,
+  "xs": 8px,
+  "sm": 12px,
+  "md": 16px,
+  "lg": 24px,
+  "xl": 32px,
+  "2xl": 48px,
+  "3xl": 64px,
+  "4xl": 80px
+);
+
+// --- Radius (radius/*) ---------------------------------------------------------
+$radii: (
+  "sm": 8px,
+  "md": 12px,
+  "lg": 16px,
+  "xl": 20px,
+  "2xl": 24px,
+  "full": 999px
+);
+
+// --- Breakpoints: 360…390 (base, mobile-first), 768 (tablet), 1280+ (desktop) ---
+$breakpoints: (
+  "sm": 360px,
+  "md": 768px,
+  "lg": 1280px
+);
+
+// --- Typography ----------------------------------------------------------------
+$font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-size-root: 16px;
+
+// name: (font-size, line-height, weight, letter-spacing)
+$type-scale: (
+  "h1": (64px, 72px, 700, -0.025em),
+  "h1-mobile": (34px, 42px, 700, -0.02em),
+  "page-title": (48px, 56px, 700, -0.02em),
+  "h2": (36px, 44px, 700, -0.015em),
+  "h2-mobile": (26px, 34px, 700, -0.01em),
+  "h3": (24px, 32px, 600, -0.01em),
+  "h4": (20px, 28px, 600, -0.005em),
+  "stat": (32px, 40px, 600, -0.015em),
+  "body-lg": (18px, 28px, 400, 0),
+  "body": (16px, 24px, 400, 0),
+  "body-strong": (16px, 24px, 600, 0),
+  "body-sm": (14px, 20px, 400, 0),
+  "body-sm-strong": (14px, 20px, 500, 0),
+  "caption": (12px, 16px, 500, 0),
+  "xs": (12px, 16px, 400, 0),
+  "nav": (16px, 24px, 500, 0),
+  "overline": (13px, 16px, 600, 0.06em),
+  "button": (16px, 24px, 600, 0),
+  "button-sm": (14px, 20px, 600, 0)
+);
+
+// --- Elevation (Shadow/*) --------------------------------------------------------
+$shadows: (
+  "sm": 0 2px 6px rgba(15, 23, 42, 0.05),
+  "md": 0 8px 24px -4px rgba(105, 100, 241, 0.1),
+  "lg": 0 16px 40px -6px rgba(105, 100, 241, 0.2),
+  "focus": 0 0 0 4px rgba(105, 100, 241, 0.22)
+);
+
+// --- Layout --------------------------------------------------------------------
+$container-max: 1120px;
+$container-padding: (
+  "base": 16px,
+  "md": 32px,
+  "lg": 80px
+);
+
+// Grid system (bonus): 12 columns, gutters per breakpoint
+$grid-columns: 12;
+$grid-gutters: (
+  "base": 16px,
+  "md": 20px,
+  "lg": 24px
+);
+
+// --- Motion --------------------------------------------------------------------
+$durations: (
+  "fast": 150ms,
+  "base": 250ms,
+  "slow": 500ms
+);
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+// --- Layers --------------------------------------------------------------------
+$z-layers: (
+  "base": 1,
+  "sticky": 10,
+  "header": 50,
+  "overlay": 90,
+  "sheet": 100,
+  "skip-link": 1000
+);

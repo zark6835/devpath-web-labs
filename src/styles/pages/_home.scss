@@ -1,23 +1,176 @@
-// _home.scss
-@use "../abstracts/mixins" as *;
+// =============================================================================
+// Page: Home
+// =============================================================================
+@use "../abstracts" as *;
 
-.home {
-  @include container();
-  padding-block: 24px;
+.page--home {
+  // Hero: centred text + search
+  .hero {
+    padding-bottom: rem(40);
 
-  &__title { margin-bottom: 16px; }
-  &__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    @include respond(md) { grid-template-columns: repeat(2, 1fr); }
-    @include respond(lg) { grid-template-columns: repeat(3, 1fr); }
+    @include respond("md") {
+      padding-bottom: rem(96);
+    }
+
+    &__inner {
+      @include flex-column("xl", center);
+      text-align: center;
+
+      @include respond("md") {
+        gap: space("3xl");
+      }
+    }
+
+    &__content {
+      @include flex-column("md", center);
+      max-width: rem(620);
+      padding-inline: space("xs");
+
+      @include respond("md") {
+        gap: space("lg");
+      }
+    }
+
+    &__title {
+      max-width: rem(560);
+      @include typography-responsive("h1-mobile", "h1");
+    }
+
+    &__lead {
+      color: color("text-secondary");
+      @include typography-responsive("body", "body-lg");
+    }
+
+    &__search {
+      margin-bottom: calc(-1 * #{space("md")});
+    }
+
+    // chips are hidden on phones in the mockup
+    &__popular {
+      @include respond-below("md") {
+        display: none;
+      }
+    }
   }
 }
 
-.card {
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 8px;
-  background: rgba(255,255,255,.02);
+.stats-section {
+  padding: rem(28) 0 space("xs");
+
+  @include respond("md") {
+    padding: space("2xl") 0 space("lg");
+  }
+}
+
+.categories {
+  &__list {
+    @include reset-list;
+    @include grid-responsive(("base": 1, "md": 2), "sm");
+
+    @include respond("md") {
+      gap: space("md") space("lg");
+    }
+  }
+}
+
+.features__list {
+  @include reset-list;
+  @include grid-responsive(("base": 1, "md": 2, "lg": 4), "sm");
+
+  @include respond("md") {
+    gap: space("lg");
+  }
+}
+
+.testimonials__list {
+  @include reset-list;
+  @include grid-responsive(("base": 1, "md": 2, "lg": 3), "lg");
+
+  // phones: one review (carousel in the mockup), tablet: two
+  .testimonials__item:nth-child(n + 2) {
+    @include respond-below("md") {
+      display: none;
+    }
+  }
+
+  .testimonials__item:nth-child(n + 3) {
+    @include respond-below("lg") {
+      display: none;
+    }
+  }
+}
+
+// CTA banner
+.cta {
+  padding-top: space("xs");
+
+  @include respond("md") {
+    padding-top: space("lg");
+    padding-bottom: space("4xl");
+  }
+
+  &__banner {
+    position: relative;
+    @include flex-column("md");
+    overflow: hidden;
+    padding: space("xl") space("lg");
+    border-radius: radius("2xl");
+    background: var(--gradient-brand);
+    color: color("text-on-brand");
+
+    @include respond("md") {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: space("xl");
+      padding: rem(56) space("3xl");
+      border-radius: rem(28);
+    }
+
+    // decorative circle (Figma "Decor" ellipse)
+    &::after {
+      content: "";
+      position: absolute;
+      top: rem(-120);
+      right: rem(-80);
+      @include circle(280);
+      background-color: rgb(255 255 255 / 0.08);
+      pointer-events: none;
+
+      @include respond("lg") {
+        right: rem(80);
+      }
+    }
+  }
+
+  &__text {
+    @include flex-column("sm");
+    max-width: rem(540);
+  }
+
+  &__title {
+    @include typography-responsive("h2-mobile", "h2");
+  }
+
+  &__lead {
+    opacity: 0.85;
+    @include typography-responsive("body", "body-lg");
+  }
+
+  &__actions {
+    position: relative;
+    z-index: 1;
+    @include flex-column("sm");
+
+    @include respond("md") {
+      flex-direction: row;
+      flex-shrink: 0;
+    }
+  }
+
+  &__button--signup {
+    @include respond-below("md") {
+      display: none;
+    }
+  }
 }

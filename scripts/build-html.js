@@ -37,16 +37,22 @@ const money = (value) => (value === 0 ? t("common.free") : `$${value}`);
 const number = (value) => value.toLocaleString("en-US");
 const img = (path) => `./src/assets/images/${path}`;
 
-const helpers = { t, i18n, money, number, img };
+const icon = (name, className = "") =>
+  `<svg class="icon${className ? ` ${className}` : ""}" aria-hidden="true" focusable="false"><use href="#i-${name}"></use></svg>`;
+const stars = (className = "") =>
+  `<span class="stars${className ? ` ${className}` : ""}" aria-hidden="true">${icon("star").repeat(5)}</span>`;
+
+const helpers = { t, i18n, money, number, img, icon, stars };
 
 const pages = {
   index: { page: "home", title: t("meta.home.title"), description: t("meta.home.description"),
-    categories: categories.slice(0, 4), popular: [byId(1), byId(2), byId(3)] },
+    categories, popular: [byId(1), byId(2), byId(3)],
+    reviews: db.t5_reviews.slice(0, 3).map((r) => ({ ...r, course: byId(r.courseId) })) },
   courses: { page: "courses", title: t("meta.courses.title"), description: t("meta.courses.description"),
     categories, courses },
   course: { page: "course", title: t("meta.course.title"), description: t("meta.course.description"),
     course: byId(1), modules: db.t5_modules.filter((m) => m.courseId === 1),
-    reviews: db.t5_reviews.filter((r) => r.courseId === 1), related: [byId(2), byId(5)] },
+    reviews: db.t5_reviews.filter((r) => r.courseId === 1), related: [byId(2), byId(5), byId(3)] },
   enroll: { page: "enroll", title: t("meta.enroll.title"), description: t("meta.enroll.description"),
     course: byId(1), plans: db.t5_plans }
 };

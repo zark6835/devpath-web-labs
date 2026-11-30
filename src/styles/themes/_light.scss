@@ -1,0 +1,38 @@
+// =============================================================================
+// Theme: light (default). Publishes the Figma tokens as CSS custom properties.
+// A different theme only has to override these variables.
+// =============================================================================
+@use "sass:map";
+@use "../abstracts" as *;
+
+:root {
+  color-scheme: light;
+
+  // colour tokens: --color-bg-page, --color-brand-primary, …
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // gradients (Gradient/* styles in Figma)
+  --gradient-brand: linear-gradient(135deg, #{color("brand-primary")} 0%, #{color("brand-secondary")} 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #{color("brand-primary-hover")} 0%, #{color("brand-secondary-hover")} 100%);
+  --gradient-hero:
+    radial-gradient(110% 160% at 50% 0%, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(90deg, rgb(139 133 245 / 0.55) 0%, rgb(139 133 245 / 0) 50%, rgb(95 162 246 / 0.5) 100%),
+    linear-gradient(180deg, #f8fafc 0%, #e6ebfd 45%, #93a6f7 100%);
+  --gradient-soft:
+    linear-gradient(90deg, rgb(139 133 245 / 0.28) 0%, rgb(139 133 245 / 0) 50%, rgb(95 162 246 / 0.28) 100%),
+    linear-gradient(180deg, #f8fafc 0%, #dde4fc 100%);
+
+  // layout
+  --container-padding: #{rem(map.get($container-padding, "base"))};
+  --header-height: #{rem(56)};
+
+  @include respond("md") {
+    --container-padding: #{rem(map.get($container-padding, "md"))};
+  }
+
+  @include respond("lg") {
+    --container-padding: #{rem(map.get($container-padding, "lg"))};
+  }
+}

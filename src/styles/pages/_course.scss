@@ -1,0 +1,420 @@
+// =============================================================================
+// Page: Course details — hero with preview, 8 + 4 columns (main + sticky aside),
+// curriculum accordion, reviews summary, related courses
+// =============================================================================
+@use "../abstracts" as *;
+
+// --- Hero --------------------------------------------------------------------------------
+.course-hero {
+  padding-bottom: space("lg");
+
+  @include respond("md") {
+    padding-bottom: rem(56);
+  }
+
+  &__inner {
+    @include flex-column("lg");
+
+    @include respond("lg") {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: space("2xl");
+    }
+  }
+
+  &__info {
+    @include flex-column("sm");
+    max-width: rem(560);
+
+    @include respond("md") {
+      gap: space("md");
+    }
+  }
+
+  &__badges {
+    @include reset-list;
+    @include flex(row, center, flex-start, "xs", wrap);
+  }
+
+  &__title {
+    @include typography-responsive("h1-mobile", "page-title");
+  }
+
+  &__lead {
+    color: color("text-secondary");
+    @include typography-responsive("body", "body-lg");
+  }
+
+  &__meta {
+    gap: space("xs") rem(20);
+    @include typography("body-sm");
+
+    .meta__icon {
+      @include size(16);
+    }
+  }
+
+  &__author {
+    padding-top: space("xs");
+  }
+}
+
+.preview {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: rem(482);
+  overflow: hidden;
+  border-radius: radius("xl");
+  box-shadow: shadow("md");
+
+  &__image-img {
+    width: 100%;
+  }
+
+  &__caption {
+    position: absolute;
+    inset: 0;
+    @include flex-center;
+  }
+
+  &__play {
+    @include flex(row, center);
+    gap: rem(10);
+    padding: rem(10) rem(18) rem(10) rem(10);
+    border-radius: radius("full");
+    background-color: color("bg-surface");
+    box-shadow: shadow("md");
+    @include typography("body-sm-strong");
+    @include transition(transform, box-shadow);
+
+    @include hover {
+      transform: scale(1.04);
+      box-shadow: shadow("lg");
+    }
+  }
+
+  &__play-icon {
+    @include flex-center;
+    @include circle(36);
+    background: var(--gradient-brand);
+    color: color("text-on-brand");
+  }
+}
+
+// --- Body: 8 + 4 columns with the custom grid ---------------------------------------------
+.course__body {
+  padding-block: space("lg") rem(40);
+
+  @include respond("lg") {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-areas: "main aside";
+    align-items: start;
+    gap: space("lg");
+    padding-block: space("2xl") space("3xl");
+  }
+}
+
+.course__main {
+  @include flex-column("xl");
+  grid-area: main;
+
+  @include respond("lg") {
+    gap: rem(40);
+  }
+}
+
+.course__aside {
+  @include flex-column("md");
+  grid-area: aside;
+  margin-bottom: space("lg");
+
+  @include respond("md") {
+    max-width: rem(420);
+  }
+
+  @include respond("lg") {
+    position: sticky;
+    top: space("lg");
+    max-width: none;
+    margin-bottom: 0;
+  }
+}
+
+.course__section {
+  scroll-margin-top: space("lg");
+}
+
+// --- Purchase card -------------------------------------------------------------------------
+.purchase {
+  @include flex-column;
+  gap: rem(18);
+
+  &__price {
+    gap: space("sm");
+  }
+
+  &__deadline {
+    @include flex(row, center, flex-start, "xs");
+    @include typography("body-sm-strong");
+    color: color("warning");
+
+    .icon {
+      @include size(16);
+    }
+  }
+
+  &__guarantee {
+    @include typography("xs");
+    color: color("text-secondary");
+    text-align: center;
+  }
+
+  &__includes-title {
+    @include typography("body-strong");
+  }
+}
+
+// --- Outcomes ------------------------------------------------------------------------------
+.outcomes {
+  @include flex-column("md");
+
+  @include respond("md") {
+    gap: rem(20);
+  }
+
+  &__title {
+    @include typography-responsive("h4", "h3");
+  }
+
+  &__list {
+    @include respond("md") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(14) space("lg");
+    }
+  }
+}
+
+// --- Curriculum (accordion of <details>) ----------------------------------------------------
+.curriculum {
+  @include flex-column("sm");
+
+  @include respond("md") {
+    gap: space("md");
+  }
+
+  &__head {
+    @include flex(row, baseline, space-between, "xs", wrap);
+  }
+
+  &__title {
+    @include typography("h3");
+  }
+
+  &__summary {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__list {
+    @include reset-list;
+    @include flex-column("sm");
+  }
+}
+
+.module {
+  @include surface("lg", "border-default", null);
+  border-radius: rem(14);
+  @include transition(border-color);
+
+  &[open] {
+    border-color: color("border-brand");
+  }
+
+  &__summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: space("2xs") space("sm");
+    padding: rem(14) space("md");
+    list-style: none;
+    border-radius: inherit;
+    @include focus-ring(-2px);
+
+    @include respond("md") {
+      grid-template-columns: auto 1fr auto;
+      padding: rem(18) rem(20);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__chevron {
+    color: color("text-secondary");
+    @include transition(transform, color);
+  }
+
+  &[open] &__chevron {
+    transform: rotate(180deg);
+    color: color("brand-primary");
+  }
+
+  &__title {
+    @include typography("body-strong");
+    @include transition(color);
+  }
+
+  &[open] &__title,
+  &__summary:hover &__title {
+    color: color("brand-primary");
+  }
+
+  &__info {
+    grid-column: 2;
+    @include typography("body-sm");
+    color: color("text-secondary");
+
+    @include respond("md") {
+      grid-column: auto;
+    }
+  }
+
+  &__topics {
+    @include reset-list;
+    padding: space("2xs") space("md") space("sm") rem(48);
+
+    @include respond("md") {
+      padding: space("2xs") rem(20) space("md") rem(52);
+    }
+  }
+
+  &__topic {
+    @include flex(row, center, flex-start, "sm");
+    padding-block: rem(10);
+    @include typography("body-sm");
+
+    + .module__topic {
+      border-top: 1px solid color("border-default");
+    }
+  }
+
+  &__topic-icon {
+    @include size(18);
+    color: color("brand-primary");
+  }
+
+  &[open] &__topics {
+    @include motion-safe {
+      animation: slide-in-down duration("base") $ease-out both;
+    }
+  }
+}
+
+// --- Instructor ------------------------------------------------------------------------------
+.instructor {
+  @include flex-column("md");
+
+  &__card {
+    @include flex(row, center, flex-start, "md");
+  }
+
+  &__avatar-img {
+    @include circle(72);
+    object-fit: cover;
+  }
+
+  &__name {
+    @include typography("h4");
+  }
+
+  &__role {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__stats {
+    gap: space("xs") space("lg");
+    @include typography("body-sm");
+
+    .meta__icon {
+      @include size(16);
+    }
+  }
+
+  &__text {
+    color: color("text-secondary");
+  }
+}
+
+// --- Reviews ---------------------------------------------------------------------------------
+.reviews {
+  @include flex-column("md");
+
+  @include respond("md") {
+    gap: rem(20);
+  }
+
+  &__title {
+    @include typography("h3");
+  }
+
+  &__summary {
+    @include flex(row, center, flex-start, "md");
+
+    @include respond("md") {
+      gap: space("xl");
+    }
+  }
+
+  &__score {
+    @include flex-column("2xs", center);
+    flex-shrink: 0;
+  }
+
+  &__score-value {
+    @include typography-responsive("h2", "page-title");
+  }
+
+  &__score-count {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__list {
+    @include reset-list;
+    @include grid-responsive(("base": 1, "md": 2), "lg");
+  }
+}
+
+.rating-bars {
+  @include reset-list;
+  @include flex-column("xs");
+  flex-grow: 1;
+
+  &__row {
+    display: grid;
+    grid-template-columns: rem(8) 1fr rem(32);
+    align-items: center;
+    gap: rem(10);
+    @include typography("xs");
+    color: color("text-secondary");
+  }
+
+  &__bar {
+    @include progress-bar(8px);
+  }
+}
+
+// --- Related ---------------------------------------------------------------------------------
+.related {
+  padding-top: space("xs");
+
+  @include respond("md") {
+    padding-top: space("md");
+    padding-bottom: space("4xl");
+  }
+}

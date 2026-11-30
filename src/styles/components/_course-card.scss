@@ -1,0 +1,106 @@
+// =============================================================================
+// Course Card (State: Default / Hover) + course-list grids
+// =============================================================================
+@use "../abstracts" as *;
+
+.course-card {
+  position: relative;
+  @include flex-column;
+  height: 100%;
+  padding: space("xs");
+  @include surface("lg", "border-brand", "sm");
+  @include card-hover;
+
+  &__thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: radius("md");
+    aspect-ratio: 344 / 184;
+  }
+
+  &__thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    @include transition(transform);
+  }
+
+  &__body {
+    @include flex-column("sm");
+    flex-grow: 1;
+    padding: space("md") space("xs") space("xs");
+    gap: rem(10);
+  }
+
+  &__title {
+    @include typography("h4");
+    @include transition(color);
+  }
+
+  &__title-link {
+    @include stretched-link;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  // keyboard focus is shown on the whole card
+  &:focus-within {
+    border-color: color("brand-primary");
+    box-shadow: shadow("lg"), shadow("focus");
+  }
+
+  &__desc {
+    @include typography("body-sm");
+    @include line-clamp(2);
+    color: color("text-secondary");
+  }
+
+  &__footer {
+    @include flex-between("sm");
+    margin-top: auto;
+    padding-top: rem(6);
+  }
+
+  &__link {
+    @include typography("body-sm-strong");
+    color: color("brand-primary");
+    @include transition(color);
+  }
+
+  @include hover {
+    .course-card__title {
+      color: color("brand-primary");
+    }
+
+    .course-card__link {
+      color: color("brand-primary-hover");
+    }
+
+    .course-card__thumb-img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+// --- Lists of cards ---------------------------------------------------------------------
+.course-list {
+  @include reset-list;
+  @include grid-responsive(("base": 1, "md": 2, "lg": 3), "md");
+
+  @include respond("md") {
+    gap: space("lg");
+  }
+
+  // tablet: 3rd card spans the full row when there are three
+  &__item:nth-child(3):last-child {
+    @include respond("md") {
+      @include respond-below("lg") {
+        grid-column: 1 / -1;
+        max-width: calc(50% - #{space("lg")} / 2);
+      }
+    }
+  }
+}

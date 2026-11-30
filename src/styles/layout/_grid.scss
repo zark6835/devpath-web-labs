@@ -1,4 +1,53 @@
-// _grid.scss
-@use "../abstracts/mixins" as *;
+// =============================================================================
+// Layout grid: .container + generated .row / .col-* classes from the custom
+// grid mixins (abstracts/_grid.scss). Page layouts use the mixins directly.
+//
+//   <div class="row row--gutter-xl">
+//     <div class="col-12 col-md-6 col-lg-4">…</div>
+//   </div>
+// =============================================================================
+@use "sass:map";
+@use "../abstracts" as *;
 
-.container { @include container(); }
+.container {
+  @include make-container;
+}
+
+.row {
+  @include make-row;
+
+  // custom gutters: .row--gutter-0, .row--gutter-sm, .row--gutter-xl
+  @each $key in ("0", "sm", "xl") {
+    &--gutter-#{$key} {
+      --gutter: #{space($key)};
+    }
+  }
+}
+
+%grid-col {
+  @include make-col-base;
+}
+
+.col {
+  @extend %grid-col;
+  @include make-col-span;
+}
+
+@for $i from 1 through $grid-columns {
+  .col-#{$i} {
+    @extend %grid-col;
+    @include make-col-span($i);
+  }
+}
+
+@each $bp, $_ in $breakpoints {
+  @if $bp != "sm" {
+    @include respond($bp) {
+      @for $i from 1 through $grid-columns {
+        .col-#{$bp}-#{$i} {
+          @include make-col-span($i);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+// =============================================================================
+// Accessibility helpers: skip link, screen-reader-only text, focus target
+// =============================================================================
+@use "../abstracts" as *;
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: space("xs");
+  left: space("xs");
+  z-index: z("skip-link");
+  padding: space("xs") space("md");
+  border-radius: radius("full");
+  background: var(--gradient-brand);
+  color: color("text-on-brand");
+  @include typography("button-sm");
+  transform: translateY(-200%);
+  @include transition(transform);
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+// main#main gets focus from the skip link — no visible outline needed
+.main:focus {
+  outline: none;
+}

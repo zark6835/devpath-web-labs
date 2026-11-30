@@ -1,0 +1,57 @@
+// =============================================================================
+// Page hero shell: rounded gradient block the header floats on.
+// Used by the home hero, the catalog / enrollment page head and the course hero.
+// =============================================================================
+@use "../abstracts" as *;
+
+.hero {
+  @include hero-shell;
+  padding-bottom: space("2xl");
+
+  @include respond("md") {
+    padding-bottom: space("2xl");
+  }
+}
+
+// Inner page heading (Courses, Enrollment)
+.page-head {
+  padding-bottom: rem(28);
+
+  @include respond("md") {
+    padding-bottom: space("2xl");
+  }
+
+  &__inner {
+    @include flex-column("sm");
+
+    @include respond("lg") {
+      gap: rem(14);
+    }
+  }
+
+  &__title {
+    @include typography-responsive("h1-mobile", "page-title");
+  }
+
+  &__lead {
+    max-width: rem(640);
+    color: color("text-secondary");
+    @include typography-responsive("body", "body-lg");
+  }
+}
+
+.section {
+  padding-block: space("xl") rem(40);
+
+  @include respond("md") {
+    padding-block: space("3xl");
+  }
+
+  &--surface {
+    background-color: color("bg-surface");
+
+    @include respond("md") {
+      padding-block: space("4xl");
+    }
+  }
+}

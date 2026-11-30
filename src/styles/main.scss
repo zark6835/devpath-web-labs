@@ -1,10 +1,48 @@
-// Main SCSS entry
-@use "abstracts/variables";
-@use "abstracts/functions";
-@use "abstracts/mixins";
+// =============================================================================
+// DevPath — main stylesheet (7-1 architecture)
+//
+//   abstracts/   tokens, functions, mixins, grid mixins   (no CSS output)
+//   vendors/     third-party CSS (modern-normalize)
+//   base/        element defaults, typography, a11y, animations, utilities, print
+//   layout/      grid classes, header, footer, hero shell / sections
+//   components/  BEM blocks: button, badge, chip, form, cards, search, misc
+//   pages/       page-specific layout: home, courses, course, enroll
+//   themes/      CSS custom properties for the light theme
+// =============================================================================
+
+// 1. Vendors
+@use "vendors/normalize";
+
+// 2. Themes (CSS variables must exist before anything uses them)
+@use "themes/light";
+
+// 3. Base
 @use "base/reset";
 @use "base/typography";
+@use "base/accessibility";
+@use "base/animations";
+
+// 4. Layout
 @use "layout/grid";
 @use "layout/header";
+@use "layout/hero";
 @use "layout/footer";
+
+// 5. Components
+@use "components/button";
+@use "components/badge";
+@use "components/form";
+@use "components/search";
+@use "components/cards";
+@use "components/course-card";
+@use "components/misc";
+
+// 6. Pages
 @use "pages/home";
+@use "pages/courses";
+@use "pages/course";
+@use "pages/enroll";
+
+// 7. Utilities & print go last so they win the cascade
+@use "base/utilities";
+@use "base/print";

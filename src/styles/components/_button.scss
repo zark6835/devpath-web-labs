@@ -1,0 +1,137 @@
+// =============================================================================
+// Button (Figma: Button — Type Primary / Secondary / Ghost, Size Large / Medium,
+// State Default / Hover / Disabled) + link-button + icon-button
+// =============================================================================
+@use "../abstracts" as *;
+
+/// One mixin for every variant, so states stay consistent
+@mixin button-variant($bg, $color, $border: transparent, $hover-bg: $bg, $hover-color: $color, $hover-shadow: null) {
+  background: $bg;
+  color: $color;
+  border-color: $border;
+
+  @include hover {
+    background: $hover-bg;
+    color: $hover-color;
+    @if $hover-shadow {
+      box-shadow: shadow($hover-shadow);
+    }
+  }
+}
+
+.button {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space("xs");
+  min-height: rem(48);
+  padding: space("sm") rem(28);
+  border: 1.5px solid transparent;
+  border-radius: radius("full");
+  @include typography("button");
+  text-align: center;
+  white-space: nowrap;
+  @include transition(background, color, border-color, box-shadow, transform);
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &__icon {
+    @include transition(transform);
+  }
+
+  @include hover {
+    .button__icon {
+      transform: translateX(2px);
+    }
+  }
+
+  &--primary {
+    @include button-variant(var(--gradient-brand), color("text-on-brand"), transparent, var(--gradient-brand-hover), color("text-on-brand"), "lg");
+    border: 0;
+  }
+
+  &--secondary {
+    @include button-variant(color("bg-surface"), color("brand-primary"), color("brand-primary"), color("brand-tint"), color("brand-primary-hover"));
+  }
+
+  &--ghost {
+    @include button-variant(transparent, color("brand-primary"), transparent, transparent, color("brand-primary-hover"));
+    padding-inline: space("2xs");
+  }
+
+  // Looks like a form field (Filters button on mobile)
+  &--field {
+    @include button-variant(color("bg-surface"), color("text-primary"), color("border-strong"), color("bg-surface"), color("brand-primary"));
+    border-width: 1px;
+    border-radius: radius("md");
+    padding-inline: space("md");
+    @include typography("body-sm-strong");
+  }
+
+  &--small {
+    min-height: rem(36);
+    padding: space("xs") rem(18);
+    @include typography("button-sm");
+
+    .button__icon {
+      @include size(16);
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.link-button {
+  @include reset-button;
+  @include typography("body-sm-strong");
+  color: color("brand-primary");
+  @include transition(color);
+  @include focus-ring;
+
+  @include hover {
+    color: color("brand-primary-hover");
+    text-decoration: underline;
+  }
+}
+
+.icon-button {
+  @include reset-button;
+  @include flex-center;
+  @include circle(36);
+  background-color: color("bg-page");
+  @include transition(background-color);
+
+  @include hover {
+    background-color: color("brand-tint");
+  }
+}
+
+// Gradient tile with a white icon (features, steps, help)
+.icon-tile {
+  @include flex-center;
+  @include size(48);
+  flex-shrink: 0;
+  border-radius: radius("md");
+  background-color: color("brand-tint");
+  color: color("brand-primary");
+
+  .icon {
+    @include size(24);
+  }
+
+  &--brand {
+    background: var(--gradient-brand);
+    color: color("text-on-brand");
+  }
+}

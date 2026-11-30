@@ -6,7 +6,7 @@
       <span class="breadcrumbs__current" aria-current="page" <%- item.key ? i18n(item.key) : "" %>><%= item.label %></span>
 <% } else { %>
       <a class="breadcrumbs__link" href="<%= item.href %>" <%- item.key ? i18n(item.key) : "" %>><%= item.label %></a>
-      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      <%- icon('chevron-right', 'breadcrumbs__sep') %>
 <% } %>
     </li>
 <% }) %>

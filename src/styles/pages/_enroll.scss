@@ -1,0 +1,410 @@
+// =============================================================================
+// Page: Enrollment — form card (8 columns) + order summary (4 columns),
+// stepper, plan options, summary table
+// =============================================================================
+@use "../abstracts" as *;
+
+.enroll {
+  padding-block: space("lg") rem(40);
+
+  @include respond("md") {
+    padding-block: rem(40) space("4xl");
+  }
+
+  // custom grid system: 8 + 4 columns on desktop, stacked below
+  &__layout {
+    @include make-row;
+    align-items: flex-start;
+  }
+
+  &__main,
+  &__aside {
+    @include make-col(12);
+  }
+
+  @include respond("lg") {
+    &__main {
+      @include make-col-span(8);
+    }
+
+    &__aside {
+      @include make-col-span(4);
+      position: sticky;
+      top: space("lg");
+    }
+  }
+
+  &__card {
+    @include flex-column("lg");
+
+    @include respond("md") {
+      gap: rem(28);
+    }
+  }
+
+  &__aside {
+    @include flex-column("md");
+  }
+}
+
+// --- Stepper ------------------------------------------------------------------------------
+.steps {
+  @include reset-list;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space("sm");
+  padding-bottom: space("lg");
+  border-bottom: 1px solid color("border-default");
+  counter-reset: steps;
+
+  @include respond("md") {
+    @include flex(row, center, flex-start, "md");
+    padding-bottom: rem(28);
+  }
+
+  &__item {
+    position: relative;
+    @include flex(column, center, flex-start);
+    gap: rem(6);
+    text-align: center;
+
+    @include respond("md") {
+      flex-direction: row;
+      gap: space("sm");
+      text-align: left;
+
+      // connector line between steps
+      &:not(:last-child)::after {
+        content: "";
+        width: rem(64);
+        height: 2px;
+        margin-left: space("xs");
+        border-radius: 1px;
+        background-color: color("border-default");
+      }
+    }
+  }
+
+  &__number {
+    @include flex-center;
+    @include circle(36);
+    border: 1px solid color("border-strong");
+    background-color: color("bg-surface");
+    @include typography("body-sm-strong");
+    color: color("text-muted");
+
+    .icon {
+      @include size(18);
+    }
+  }
+
+  &__text {
+    @include flex-column;
+  }
+
+  &__label {
+    @include typography("body-sm-strong");
+    color: color("text-muted");
+  }
+
+  &__hint {
+    @include typography("xs");
+    color: color("text-secondary");
+
+    @include respond-below("md") {
+      display: none;
+    }
+  }
+
+  &__item--done {
+    .steps__number {
+      border: 0;
+      background: var(--gradient-brand);
+      color: color("text-on-brand");
+    }
+
+    .steps__label {
+      color: color("text-primary");
+    }
+
+    &::after {
+      background: var(--gradient-brand) !important;
+    }
+  }
+
+  &__item--current {
+    .steps__number {
+      border: 2px solid color("brand-primary");
+      color: color("brand-primary");
+      box-shadow: shadow("focus");
+    }
+
+    .steps__label {
+      color: color("text-primary");
+    }
+  }
+}
+
+// --- Form ----------------------------------------------------------------------------------
+.enroll-form {
+  @include flex-column("lg");
+
+  @include respond("md") {
+    gap: rem(28);
+  }
+
+  &__group {
+    @include flex-column("md");
+    padding-bottom: space("lg");
+    border-bottom: 1px solid color("border-default");
+
+    @include respond("md") {
+      gap: rem(20);
+      padding-bottom: rem(28);
+    }
+  }
+
+  &__legend {
+    float: left;
+    width: 100%;
+    margin-bottom: space("xs");
+    @include typography("h4");
+  }
+
+  &__row {
+    @include grid-responsive(("base": 1, "md": 2), "md");
+    align-items: start;
+
+    @include respond("md") {
+      gap: rem(20);
+    }
+  }
+
+  &__subgroup {
+    @include flex-column("sm");
+
+    .field__label {
+      float: left;
+      width: 100%;
+    }
+  }
+
+  &__inline {
+    @include flex(column, flex-start, flex-start, "sm");
+
+    @include respond("md") {
+      flex-direction: row;
+      gap: rem(28);
+    }
+  }
+
+  &__agree {
+    @include flex-column("sm");
+  }
+
+  &__actions {
+    @include flex(column-reverse, stretch, flex-start, "sm");
+    padding-top: space("lg");
+    border-top: 1px solid color("border-default");
+
+    @include respond("md") {
+      flex-direction: row;
+      align-items: center;
+      padding-top: rem(28);
+    }
+  }
+
+  &__back {
+    @include respond-below("md") {
+      border-color: color("brand-primary");
+      background-color: color("bg-surface");
+    }
+
+    @include respond("md") {
+      margin-right: auto;
+    }
+  }
+
+  &__note {
+    @include flex(row, center, center);
+    gap: rem(6);
+    order: -1;
+    @include typography("xs");
+    color: color("text-secondary");
+
+    @include respond("md") {
+      order: 0;
+    }
+
+    .icon {
+      @include size(16);
+    }
+  }
+}
+
+// --- Plan options (radio cards) ---------------------------------------------------------------
+.plans__list {
+  @include grid-responsive(("base": 1, "md": 2), "md");
+
+  @include respond("md") {
+    gap: rem(20);
+  }
+}
+
+.plan-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: space("sm") rem(10);
+  padding: rem(20);
+  @include surface("lg", "border-default", null);
+  @include transition(border-color, background-color, box-shadow);
+
+  @include hover {
+    border-color: color("border-brand");
+  }
+
+  &__input {
+    // reuse the radio look
+    appearance: none;
+    @include size(20);
+    margin: rem(4) 0 0;
+    border: 1.5px solid color("border-strong");
+    border-radius: 50%;
+    background-color: color("bg-surface");
+    @include transition(border-width, border-color);
+
+    &:checked {
+      border: 6px solid color("brand-primary");
+    }
+  }
+
+  &__label {
+    @include flex-between("sm");
+    @include typography("body-sm");
+
+    // the whole card is clickable
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+  }
+
+  &__price {
+    @include typography("h4");
+  }
+
+  &__desc,
+  &__features {
+    grid-column: 1 / -1;
+  }
+
+  &__desc {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &:has(&__input:checked) {
+    border: 2px solid color("brand-primary");
+    background-color: color("brand-tint");
+    padding: rem(19);
+
+    .plan-option__price {
+      color: color("brand-primary");
+    }
+  }
+
+  &:has(&__input:focus-visible) {
+    box-shadow: shadow("focus");
+  }
+}
+
+// --- Order summary ---------------------------------------------------------------------------
+.summary {
+  @include flex-column;
+  gap: rem(18);
+
+  &__title {
+    @include typography("h4");
+  }
+
+  &__course {
+    @include flex(row, center, flex-start, "sm");
+    padding-bottom: rem(18);
+    border-bottom: 1px solid color("border-default");
+  }
+
+  &__thumb {
+    flex-shrink: 0;
+    width: rem(104);
+    overflow: hidden;
+    border-radius: rem(6);
+  }
+
+  &__caption {
+    @include flex-column("2xs");
+    min-width: 0;
+  }
+
+  &__course-title {
+    @include typography("body-sm-strong");
+    @include line-clamp(2);
+
+    @include hover {
+      color: color("brand-primary");
+    }
+  }
+
+  &__author {
+    @include typography("xs");
+    color: color("text-secondary");
+  }
+
+  &__table {
+    width: 100%;
+    @include typography("body-sm");
+
+    th {
+      padding-block: space("xs");
+      font-weight: 400;
+      text-align: left;
+      color: color("text-secondary");
+    }
+
+    td {
+      padding-block: space("xs");
+      font-weight: 500;
+      text-align: right;
+    }
+
+    tfoot {
+      th,
+      td {
+        padding-top: rem(18);
+        border-top: 1px solid color("border-default");
+      }
+
+      th {
+        @include typography("h4");
+        color: color("text-primary");
+      }
+
+      td {
+        @include typography("h3");
+        color: color("brand-primary");
+      }
+    }
+  }
+
+  &__discount {
+    color: color("success");
+  }
+
+  &__promo-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: space("xs");
+  }
+}

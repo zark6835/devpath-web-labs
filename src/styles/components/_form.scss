@@ -1,0 +1,171 @@
+// =============================================================================
+// Form controls: Input / Select / Textarea (Default, Focus, Filled, Error,
+// Disabled), Checkbox, Radio, Field wrapper
+// =============================================================================
+@use "sass:string";
+@use "sass:list";
+@use "../abstracts" as *;
+
+$field-height: 48px;
+
+/// Static SVG for background-image (CSS variables can't be used inside url())
+@function svg-url($svg) {
+  @return url("data:image/svg+xml,#{string.unquote($svg)}");
+}
+
+$chevron: "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E";
+$check: "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 9.5 17 19 7.5'/%3E%3C/svg%3E";
+
+// --- Text-like controls -----------------------------------------------------------------
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: rem($field-height);
+  padding: 0 space("md");
+  border: 1px solid color("border-strong");
+  border-radius: radius("md");
+  background-color: color("bg-surface");
+  color: color("text-primary");
+  @include typography("body");
+  @include transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: color("text-muted");
+    opacity: 1;
+  }
+
+  @include hover {
+    border-color: color("brand-primary");
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    border-color: color("brand-primary");
+    box-shadow: 0 0 0 0.5px color("brand-primary"), shadow("focus");
+  }
+
+  &:user-invalid,
+  &[aria-invalid="true"] {
+    border-color: color("error");
+    box-shadow: 0 0 0 0.5px color("error");
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    background-color: color("bg-page");
+    cursor: not-allowed;
+  }
+}
+
+.select {
+  appearance: none;
+  padding-right: rem(44);
+  background-image: svg-url($chevron);
+  background-repeat: no-repeat;
+  background-position: right space("md") center;
+  background-size: rem(20);
+  cursor: pointer;
+}
+
+.textarea {
+  min-height: rem(120);
+  padding-block: space("sm");
+  resize: vertical;
+}
+
+// --- Field wrapper ---------------------------------------------------------------------
+.field {
+  position: relative;
+  @include flex-column;
+  gap: rem(6);
+  min-width: 0;
+
+  &__label {
+    @include typography("body-sm-strong");
+    color: color("text-primary");
+  }
+
+  &__hint,
+  &__error {
+    @include typography("xs");
+    color: color("text-secondary");
+  }
+
+  &__error {
+    color: color("error");
+  }
+
+  // Field with a leading icon (mail, search)
+  &--icon {
+    .input {
+      padding-left: rem(46);
+    }
+
+    .field__icon {
+      position: absolute;
+      top: rem(14);
+      left: space("md");
+      color: color("text-secondary");
+      pointer-events: none;
+    }
+
+    .field__label + .field__icon {
+      top: rem(40); // label 20 + gap 6 + (48 - 20) / 2
+    }
+  }
+}
+
+// --- Checkbox & radio (custom-styled native inputs) ------------------------------------
+%control {
+  appearance: none;
+  @include size(20);
+  flex-shrink: 0;
+  margin: 0;
+  border: 1.5px solid color("border-strong");
+  background-color: color("bg-surface");
+  cursor: pointer;
+  @include transition(border-color, background-color, border-width);
+
+  @include hover {
+    border-color: color("brand-primary");
+  }
+}
+
+.checkbox,
+.radio {
+  display: flex;
+  align-items: center;
+  gap: rem(10);
+
+  &__label {
+    @include flex(row, center, flex-start, "2xs");
+    @include typography("body-sm");
+    color: color("text-primary");
+  }
+}
+
+.checkbox__input {
+  @extend %control;
+  border-radius: rem(6);
+
+  &:checked {
+    border-color: transparent;
+    background: svg-url($check) center / rem(14) no-repeat, var(--gradient-brand);
+  }
+}
+
+.radio__input {
+  @extend %control;
+  border-radius: 50%;
+
+  &:checked {
+    border: 6px solid color("brand-primary");
+  }
+}
+
+.radio__star {
+  @include size(14);
+  color: color("star");
+}

@@ -1,0 +1,83 @@
+// =============================================================================
+// Search Bar (Size: Desktop / Mobile) and "Popular:" tags
+// =============================================================================
+@use "../abstracts" as *;
+
+.search-form {
+  @include flex(row, center, flex-start, "sm");
+  width: 100%;
+  max-width: rem(640);
+  min-height: rem(52);
+  padding: space("2xs") space("2xs") space("2xs") space("md");
+  border-radius: radius("full");
+  background-color: color("bg-surface");
+  box-shadow: shadow("md");
+  @include transition(box-shadow);
+
+  @include respond("md") {
+    min-height: rem(60);
+    padding: rem(6) rem(6) rem(6) rem(22);
+  }
+
+  &:focus-within {
+    box-shadow: shadow("md"), shadow("focus");
+  }
+
+  &__icon {
+    color: color("text-primary");
+
+    @include respond("md") {
+      @include size(24);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: rem(44);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    @include typography("body");
+
+    &::placeholder {
+      color: color("text-muted");
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  // Mobile: round icon button, label stays for screen readers
+  &__button {
+    flex-shrink: 0;
+
+    @include respond-below("md") {
+      @include size(44);
+      min-height: 0;
+      padding: 0;
+    }
+  }
+
+  &__button-text {
+    @include respond-below("md") {
+      @include visually-hidden;
+    }
+  }
+}
+
+.popular-tags {
+  @include flex(row, center, center, "xs", wrap);
+
+  &__label {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__list {
+    @include reset-list;
+    @include flex(row, center, center, "xs", wrap);
+  }
+}

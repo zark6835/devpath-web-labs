@@ -299,7 +299,8 @@
       "rating": 4.9,
       "reviewsCount": 980,
       "price": 69,
-      "oldPrice": null
+      "oldPrice": null,
+      "description": "Build fast, production-ready apps with React, hooks, routing and server components in Next.js."
     },
     {
       "id": 3,
@@ -314,7 +315,8 @@
       "rating": 4.7,
       "reviewsCount": 2110,
       "price": 59,
-      "oldPrice": null
+      "oldPrice": null,
+      "description": "Clean, analyse and visualise real datasets with Python, pandas and Jupyter notebooks."
     },
     {
       "id": 4,
@@ -329,7 +331,8 @@
       "rating": 4.8,
       "reviewsCount": 640,
       "price": 79,
-      "oldPrice": null
+      "oldPrice": null,
+      "description": "Package apps into containers, deploy them to Kubernetes and automate releases with CI/CD."
     },
     {
       "id": 5,
@@ -344,7 +347,8 @@
       "rating": 4.9,
       "reviewsCount": 1530,
       "price": 45,
-      "oldPrice": null
+      "oldPrice": null,
+      "description": "Go from wireframes to polished prototypes in Figma and build a UX case study for your portfolio."
     },
     {
       "id": 6,
@@ -359,7 +363,8 @@
       "rating": 4.6,
       "reviewsCount": 870,
       "price": 0,
-      "oldPrice": null
+      "oldPrice": null,
+      "description": "Write confident SQL: joins, aggregations, indexes and transactions in PostgreSQL."
     }
   ],
   "t5_instructors": [
@@ -419,36 +424,49 @@
       "id": 1,
       "slug": "web-development",
       "name": "Web Development",
-      "icon": "</>",
-      "coursesCount": 32
+      "icon": "globe",
+      "coursesCount": 32,
+      "description": "HTML, CSS, JavaScript, React & Node.js"
     },
     {
       "id": 2,
       "slug": "data-science",
       "name": "Data Science",
-      "icon": "{ }",
-      "coursesCount": 24
+      "icon": "database",
+      "coursesCount": 24,
+      "description": "Python, Machine Learning, Data Analytics & LLM Applications"
     },
     {
       "id": 3,
       "slug": "devops-cloud",
       "name": "DevOps & Cloud",
-      "icon": ">_",
-      "coursesCount": 18
+      "icon": "code",
+      "coursesCount": 18,
+      "description": "Docker, Kubernetes, CI/CD, Linux & Cloud Platforms"
     },
     {
       "id": 4,
       "slug": "ui-ux-design",
       "name": "UI/UX Design",
-      "icon": "Aa",
-      "coursesCount": 15
+      "icon": "pen-tool",
+      "coursesCount": 15,
+      "description": "Figma, Wireframing, Prototyping & Design Systems"
     },
     {
       "id": 5,
       "slug": "cybersecurity",
       "name": "Cybersecurity",
-      "icon": "#",
-      "coursesCount": 9
+      "icon": "shield",
+      "coursesCount": 9,
+      "description": "Ethical Hacking, Penetration Testing, Network Security"
+    },
+    {
+      "id": 6,
+      "slug": "game-development",
+      "name": "Game Development",
+      "icon": "gamepad",
+      "coursesCount": 18,
+      "description": "Unity, Unreal Engine, C#, 2D & 3D Game Design"
     }
   ],
   "t5_reviews": [
@@ -469,6 +487,15 @@
       "text": "Great structure and real projects. I used the final project in my portfolio and got my first job offer.",
       "rating": 5,
       "date": "2026-10-24"
+    },
+    {
+      "id": 3,
+      "courseId": 3,
+      "userId": 3,
+      "author": "Dmytro M.",
+      "text": "The projects felt like real work. Three months later I was analysing data at my new job every day.",
+      "rating": 5,
+      "date": "2026-09-18"
     }
   ],
   "t5_enrollments": [],

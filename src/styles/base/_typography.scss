@@ -1,6 +1,46 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+// =============================================================================
+// Base typography — Figma text styles applied to semantic elements
+// =============================================================================
+@use "../abstracts" as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  @include typography-responsive("h1-mobile", "h1");
+}
+
+h2 {
+  @include typography-responsive("h2-mobile", "h2");
+}
+
+h3 {
+  @include typography("h3");
+}
+
+h4 {
+  @include typography("h4");
+}
+
+small {
+  @include typography("xs");
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+del {
+  color: color("text-muted");
+}
+
+abbr[title] {
+  text-decoration: none;
+  cursor: help;
+}

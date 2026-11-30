@@ -1,0 +1,114 @@
+// =============================================================================
+// Animation system (CSS transitions + @keyframes): appear, fade, slide.
+//
+//   .appear              — fade + rise on page load (hero texts)
+//   .appear--delay-1…3   — staggered delays
+//   .fade-in / .fade-out — opacity only
+//   .slide-in-up/down/left/right — slide in from a side
+// Everything is wrapped in prefers-reduced-motion: no-preference.
+// =============================================================================
+@use "sass:map";
+@use "../abstracts" as *;
+
+$slide-distance: 24px;
+$slides: (
+  "up": translateY(rem($slide-distance)),
+  "down": translateY(rem(-$slide-distance)),
+  "left": translateX(rem($slide-distance)),
+  "right": translateX(rem(-$slide-distance))
+);
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(rem(16)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+// slide-in-up, slide-in-down, slide-in-left, slide-in-right
+@each $direction, $from in $slides {
+  @keyframes slide-in-#{$direction} {
+    from {
+      opacity: 0;
+      transform: $from;
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/// Runs a keyframe animation only when the user allows motion
+@mixin animate($name, $duration: duration("slow"), $delay: 0ms) {
+  @include motion-safe {
+    animation: $name $duration $ease-out $delay both;
+  }
+}
+
+.appear {
+  @include animate(appear);
+
+  @for $i from 1 through 3 {
+    &--delay-#{$i} {
+      animation-delay: $i * 90ms;
+    }
+  }
+}
+
+.fade-in {
+  @include animate(fade-in, duration("base"));
+}
+
+.fade-out {
+  @include animate(fade-out, duration("base"));
+}
+
+@each $direction, $_ in $slides {
+  .slide-in-#{$direction} {
+    @include animate(slide-in-#{$direction});
+  }
+}
+
+// Scroll-reveal: main.js adds .is-visible when the element enters the viewport.
+// Scoped to .js so content stays visible if scripts don't run.
+.js .reveal {
+  @include motion-safe {
+    opacity: 0;
+    transform: translateY(rem($slide-distance));
+    transition:
+      opacity duration("slow") $ease-out,
+      transform duration("slow") $ease-out;
+
+    &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
