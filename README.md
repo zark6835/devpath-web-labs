@@ -5,7 +5,7 @@ Author: Baibarza Myroslav, KN-43. Topic #5 — **Online IT Courses Catalog**.
 
 - **Lab 1 (Figma):** [DevPath mockup — Desktop 1280 / Mobile 360](https://www.figma.com/design/xkoXdcYgg0KJTDNNr2RqSi/DevPath-%E2%80%94-Lab-1-%E2%80%94-Baibarza-KN-43)
 - **Lab 1 (Figma, final design system used for Lab 3):** [DevPath design — Design System / Desktop 1280 / Mobile 360](https://www.figma.com/design/RAGdVeFqkRtRQjbkp6IavW/Untitled?node-id=0-1)
-- **Lab 2 (HTML & semantics)** and **Lab 3 (SCSS, responsive, 7-1):** this repository, preview: `https://zark6835.github.io/devpath-web-lab/`
+- **Lab 2 (HTML & semantics)** and **Lab 3 (SCSS, responsive, 7-1):** this repository, preview: `https://zark6835.github.io/devpath-web-labs/`
 
 ## Lab 3 — SCSS, responsive, 7-1
 
