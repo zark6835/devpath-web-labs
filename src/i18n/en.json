@@ -300,5 +300,13 @@
   "help": {
     "title": "Questions about enrollment?",
     "text": "Write to us — we reply within 24 hours:"
+  },
+  "signin": {
+    "title": "Welcome back",
+    "text": "Sign in to continue learning where you left off.",
+    "password": "Password",
+    "close": "Close",
+    "demo": "Demo only — no real account is created",
+    "noAccount": "New to DevPath?"
   }
 }

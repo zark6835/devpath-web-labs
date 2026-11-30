@@ -31,7 +31,8 @@
         </nav>
 
         <div class="header__actions">
-          <button class="button button--secondary button--small header__login" type="button">
+          <button class="button button--secondary button--small header__login" type="button"
+                  aria-haspopup="dialog" aria-controls="signin-dialog">
             <span <%- i18n('header.login') %>><%= t('header.login') %></span> <%- icon('arrow-right', 'button__icon') %>
           </button>
           <a class="button button--primary header__signup" href="./enroll.html">

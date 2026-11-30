@@ -30,4 +30,20 @@ filters?.addEventListener("click", (event) => {
   }
 });
 
+// Sign-in dialog (demo): native <dialog>, closes on Esc, backdrop click or submit
+const signinDialog = document.querySelector("#signin-dialog");
+document.querySelectorAll('[aria-controls="signin-dialog"]').forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (header?.classList.contains("header--menu-open")) {
+      burger?.click();
+    }
+    signinDialog?.showModal();
+  });
+});
+signinDialog?.addEventListener("click", (event) => {
+  if (event.target === signinDialog) {
+    signinDialog.close();
+  }
+});
+
 new Reveal();

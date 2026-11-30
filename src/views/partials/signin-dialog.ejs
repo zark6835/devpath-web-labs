@@ -1,0 +1,24 @@
+  <dialog class="dialog" id="signin-dialog" aria-labelledby="signin-title">
+    <form class="dialog__form" method="dialog">
+      <button class="dialog__close icon-button" type="submit" value="cancel" formnovalidate aria-label="<%= t('signin.close') %>" data-i18n-attr="aria-label:signin.close"><%- icon('close') %></button>
+      <h2 class="dialog__title" id="signin-title" <%- i18n('signin.title') %>><%= t('signin.title') %></h2>
+      <p class="dialog__text" <%- i18n('signin.text') %>><%= t('signin.text') %></p>
+
+      <div class="field field--icon">
+        <label class="field__label" for="signin-email" <%- i18n('enroll.email') %>><%= t('enroll.email') %></label>
+        <%- icon('mail', 'field__icon') %>
+        <input class="field__input input" id="signin-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+      </div>
+      <div class="field field--icon">
+        <label class="field__label" for="signin-password" <%- i18n('signin.password') %>><%= t('signin.password') %></label>
+        <%- icon('lock', 'field__icon') %>
+        <input class="field__input input" id="signin-password" name="password" type="password" autocomplete="current-password" required minlength="6" />
+      </div>
+
+      <button class="button button--primary button--block" type="submit" value="signin">
+        <span <%- i18n('header.login') %>><%= t('header.login') %></span> <%- icon('arrow-right', 'button__icon') %>
+      </button>
+      <p class="dialog__note"><%- icon('lock') %> <span <%- i18n('signin.demo') %>><%= t('signin.demo') %></span></p>
+      <p class="dialog__footer"><span <%- i18n('signin.noAccount') %>><%= t('signin.noAccount') %></span> <a class="dialog__link" href="./enroll.html" <%- i18n('header.signup') %>><%= t('header.signup') %></a></p>
+    </form>
+  </dialog>

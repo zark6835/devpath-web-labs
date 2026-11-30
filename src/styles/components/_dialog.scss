@@ -1,0 +1,77 @@
+// =============================================================================
+// Dialog (sign-in modal) — native <dialog>, opened with showModal() in main.js
+// =============================================================================
+@use "../abstracts" as *;
+
+.dialog {
+  width: min(100% - #{space("xl")}, #{rem(420)});
+  max-height: calc(100vh - #{space("xl")});
+  padding: 0;
+  border: 0;
+  border-radius: radius("2xl");
+  background-color: color("bg-surface");
+  color: color("text-primary");
+  box-shadow: shadow("lg");
+
+  &::backdrop {
+    background-color: rgb(15 23 42 / 0.55);
+  }
+
+  &[open] {
+    animation: appear duration("base") $ease-out both;
+  }
+
+  &[open]::backdrop {
+    animation: fade-in duration("base") $ease-out both;
+  }
+
+  &__form {
+    position: relative;
+    @include flex-column("md");
+    padding: space("xl") space("lg") space("lg");
+
+    @include respond("md") {
+      padding: space("xl");
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: space("md");
+    right: space("md");
+  }
+
+  &__title {
+    @include typography("h3");
+    padding-right: space("2xl");
+  }
+
+  &__text,
+  &__footer {
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__note {
+    @include flex(row, center, center, "2xs");
+    @include typography("xs");
+    color: color("text-secondary");
+
+    .icon {
+      @include size(14);
+    }
+  }
+
+  &__footer {
+    text-align: center;
+  }
+
+  &__link {
+    font-weight: 600;
+    color: color("brand-primary");
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}
