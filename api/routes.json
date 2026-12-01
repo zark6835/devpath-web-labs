@@ -62,5 +62,6 @@
   "/topic10/tags/:id/recipes": "/t10_recipes?tagIds_like=:id",
   "/topic5/modules": "/t5_modules",
   "/topic5/plans": "/t5_plans",
-  "/topic5/courses/:id/modules": "/t5_modules?courseId=:id"
+  "/topic5/courses/:id/modules": "/t5_modules?courseId=:id",
+  "/topic5/promocodes": "/t5_promocodes"
 }
