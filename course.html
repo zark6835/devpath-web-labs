@@ -54,6 +54,8 @@
     <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4ZM10 9v6l5-3-5-3Z" /></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17" /></symbol>
     <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2L11 20l3.3-4 4.7 3.5L21 4ZM9 13.2 17 8" /></symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16V8" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5M12 8h.01" /></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" /></symbol>
     <symbol id="i-logo" viewBox="0 0 34 34"><path d="M15 4 4 15.5l9.5 9.5M19.5 9.5 29 19 18 30" stroke="url(#g-brand)" stroke-width="4.4" /></symbol>
   </svg>
@@ -86,11 +88,11 @@
             </li>
 
             <li class="nav__item">
-              <a class="nav__link nav__link--active" href="./course.html?id=1" aria-current="page" data-i18n="nav.course">Course details</a>
+              <a class="nav__link nav__link--active" href="./course.html#/item/1" aria-current="page" data-i18n="nav.course">Course details</a>
             </li>
 
             <li class="nav__item">
-              <a class="nav__link" href="./enroll.html" data-i18n="nav.enroll">Enrollment</a>
+              <a class="nav__link" href="./enroll.html#/item/1" data-i18n="nav.enroll">Enrollment</a>
             </li>
 
           </ul>
@@ -110,600 +112,29 @@
   </header>
 
 
-
   <main class="main" id="main" tabindex="-1">
 
-        <article class="course" itemscope itemtype="https://schema.org/Course">
-      <meta itemprop="courseCode" content="DP-001" />
-      <meta itemprop="inLanguage" content="en" />
-      <meta itemprop="educationalLevel" content="Beginner" />
-
-      <section class="course-hero hero" aria-labelledby="course-title">
+    <!-- Rendered by src/js/views/course.js from the API: course.html#/item/:id -->
+    <article class="course" data-view="course" aria-busy="true" aria-live="polite">
+      <section class="course-hero hero" aria-label="Loading course…" data-i18n-attr="aria-label:course.loading">
         <div class="course-hero__inner container">
-          <div class="course-hero__info">
-            <nav class="breadcrumbs " aria-label="Breadcrumbs" data-i18n-attr="aria-label:a11y.breadcrumbs">
-  <ol class="breadcrumbs__list">
-
-    <li class="breadcrumbs__item">
-
-      <a class="breadcrumbs__link" href="./index.html" data-i18n="nav.home">Home</a>
-      <svg class="icon breadcrumbs__sep" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
-
-    </li>
-
-    <li class="breadcrumbs__item">
-
-      <a class="breadcrumbs__link" href="./courses.html" data-i18n="nav.courses">Courses</a>
-      <svg class="icon breadcrumbs__sep" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
-
-    </li>
-
-    <li class="breadcrumbs__item">
-
-      <a class="breadcrumbs__link" href="./courses.html?category=web-development" >Web Development</a>
-      <svg class="icon breadcrumbs__sep" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
-
-    </li>
-
-    <li class="breadcrumbs__item">
-
-      <span class="breadcrumbs__current" aria-current="page" >Modern JavaScript</span>
-
-    </li>
-
-  </ol>
-</nav>
-
-            <ul class="course-hero__badges" role="list">
-              <li class="badge badge--outline">Web Development</li>
-              <li class="badge badge--tint" data-i18n="level.beginner">Beginner</li>
-              <li class="badge badge--warning" data-i18n="course.bestseller">Bestseller</li>
-            </ul>
-            <h1 class="course-hero__title" id="course-title" itemprop="name">Modern JavaScript: From Basics to ES2025</h1>
-            <p class="course-hero__lead" itemprop="description">Master the language of the web: from variables and functions to async code, modules and real-world APIs. Build 8 projects for your portfolio.</p>
-
-            <ul class="course-hero__meta meta" role="list">
-              <li class="meta__item meta__item--rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-                <span class="stars" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></span>
-                <strong class="meta__value" itemprop="ratingValue">4.8</strong><span class="visually-hidden"> out of 5</span>
-                <span>(1,240 <span data-i18n="course.reviews">reviews</span>)</span>
-                <meta itemprop="bestRating" content="5" />
-                <meta itemprop="reviewCount" content="1240" />
-              </li>
-              <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 18,450 <span data-i18n="course.students">students</span></li>
-              <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg> <span data-i18n="course.updated">Updated</span> <time datetime="2026-10" itemprop="dateModified">Oct 2026</time></li>
-            </ul>
-
-            <div class="course-hero__author author">
-              <span class="author__avatar author__avatar--xl" aria-hidden="true">AK</span>
-              <p class="author__text">
-                <span class="author__name"><span data-i18n="course.createdBy">Created by</span> <a class="author__link" href="#instructor">Anna Kovalenko</a></span>
-                <span class="author__caption">Senior Frontend Engineer</span>
-              </p>
-            </div>
+          <div class="course-hero__info skeleton-stack" aria-hidden="true">
+            <span class="skeleton skeleton--text skeleton--short"></span>
+            <span class="skeleton skeleton--badge"></span>
+            <span class="skeleton skeleton--heading"></span>
+            <span class="skeleton skeleton--text"></span>
+            <span class="skeleton skeleton--text skeleton--short"></span>
           </div>
-
-          <figure class="course-hero__preview preview">
-            
-<picture class="preview__image">
-  <source type="image/webp" srcset="./src/assets/images/courses/modern-javascript-400.webp 400w, ./src/assets/images/courses/modern-javascript-800.webp 800w" sizes="(min-width: 1280px) 482px, calc(100vw - 48px)" />
-  <img class="preview__image-img" src="./src/assets/images/courses/modern-javascript-400.jpg" srcset="./src/assets/images/courses/modern-javascript-400.jpg 400w, ./src/assets/images/courses/modern-javascript-800.jpg 800w" sizes="(min-width: 1280px) 482px, calc(100vw - 48px)"
-       width="400" height="214" alt="Modern JavaScript course preview" fetchpriority="high" />
-</picture>
-
-            <figcaption class="preview__caption">
-              <a class="preview__play" href="#curriculum">
-                <span class="preview__play-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg></span>
-                <span data-i18n="course.preview">Preview this course</span>
-              </a>
-            </figcaption>
-          </figure>
+          <span class="course-hero__preview skeleton skeleton--media skeleton--preview" aria-hidden="true"></span>
         </div>
       </section>
-
       <div class="course__body container">
-        <aside class="course__aside" aria-labelledby="purchase-title">
-          <div class="purchase card" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-            <h2 class="purchase__title visually-hidden" id="purchase-title" data-i18n="course.purchaseTitle">Buy this course</h2>
-            <p class="purchase__price price price--large">
-              <meta itemprop="priceCurrency" content="USD" />
-              <meta itemprop="category" content="Paid" />
-              <link itemprop="availability" href="https://schema.org/InStock" />
-              <data class="price__current" value="49" itemprop="price">$49</data>
-              <del class="price__old"><span class="visually-hidden" data-i18n="course.oldPrice">Old price: </span>$89</del>
-              <span class="price__badge badge badge--success">45% <span data-i18n="course.off">off</span></span>
-            </p>
-            <p class="purchase__deadline"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span data-i18n="course.earlyBird">Early-bird price ends in 2 days</span></p>
-            <a class="purchase__enroll button button--primary button--block" href="./enroll.html?course=1">
-              <span data-i18n="course.enroll">Enroll now</span> <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
-            </a>
-            <button class="purchase__wishlist button button--secondary button--block" type="button" aria-pressed="false">
-              <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg> <span data-i18n="course.wishlist">Add to wishlist</span>
-            </button>
-            <p class="purchase__guarantee u-text-center" id="guarantee" data-i18n="course.guarantee">30-day money-back guarantee</p>
-            <hr class="purchase__divider divider" />
-            <h3 class="purchase__includes-title" data-i18n="course.includes">This course includes:</h3>
-            <ul class="purchase__includes icon-list" role="list">
-              <li class="icon-list__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> <span>42 <span data-i18n="course.inc.video">hours of on-demand video</span></span></li>
-              <li class="icon-list__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> <span>120 <span data-i18n="course.inc.exercises">coding exercises</span></span></li>
-              <li class="icon-list__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg> <span>8 <span data-i18n="course.inc.projects">real-world projects</span></span></li>
-              <li class="icon-list__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg> <span data-i18n="course.inc.certificate">Certificate of completion</span></li>
-              <li class="icon-list__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-infinity"></use></svg> <span data-i18n="course.inc.lifetime">Lifetime access</span></li>
-            </ul>
-          </div>
-                    <section class="help-card" aria-labelledby="help-title">
-            <h3 class="help-card__title" id="help-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"></use></svg> <span data-i18n="help.title">Questions about enrollment?</span></h3>
-            <p class="help-card__text"><span data-i18n="help.text">Write to us — we reply within 24 hours:</span> <a class="help-card__link" href="mailto:info@devpath.example">info@devpath.example</a></p>
-          </section>
-
-        </aside>
-
-        <div class="course__main">
-          <nav class="course__tabs tabs" aria-label="Course sections" data-i18n-attr="aria-label:course.tabsLabel">
-            <ul class="tabs__list" role="list">
-
-              <li><a class="tabs__link tabs__link--active" href="#outcomes" aria-current="true" data-i18n="course.tabs.overview">Overview</a></li>
-
-              <li><a class="tabs__link" href="#curriculum" data-i18n="course.tabs.curriculum">Curriculum</a></li>
-
-              <li><a class="tabs__link" href="#instructor" data-i18n="course.tabs.instructor">Instructor</a></li>
-
-              <li><a class="tabs__link" href="#reviews" data-i18n="course.tabs.reviews">Reviews</a></li>
-
-            </ul>
-          </nav>
-
-          <section class="course__section outcomes card" id="outcomes" aria-labelledby="outcomes-title">
-            <h2 class="outcomes__title" id="outcomes-title" data-i18n="course.learnTitle">What you’ll learn</h2>
-            <ul class="outcomes__list checklist" role="list">
-
-              <li class="checklist__item" itemprop="teaches">Core syntax, types and operators</li>
-
-              <li class="checklist__item" itemprop="teaches">Functions, closures and scope</li>
-
-              <li class="checklist__item" itemprop="teaches">DOM manipulation and events</li>
-
-              <li class="checklist__item" itemprop="teaches">Async code: promises, async/await</li>
-
-              <li class="checklist__item" itemprop="teaches">ES modules and modern tooling</li>
-
-              <li class="checklist__item" itemprop="teaches">Working with REST APIs</li>
-
-            </ul>
-          </section>
-
-          <section class="course__section curriculum" id="curriculum" aria-labelledby="curriculum-title">
-            <header class="curriculum__head">
-              <h2 class="curriculum__title" id="curriculum-title" data-i18n="course.contentTitle">Course curriculum</h2>
-              <p class="curriculum__summary">
-                8 <span data-i18n="course.sections">sections</span> ·
-                64 <span data-i18n="card.lessons">lessons</span> ·
-                <time datetime="PT42H30M">42h 30m</time> <span data-i18n="course.totalLength">total length</span>
-              </p>
-            </header>
-            <ol class="curriculum__list" role="list">
-
-              <li class="curriculum__item">
-                <details class="module" open itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 1 ·</span> Getting started</span>
-                    <span class="module__info">6 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT45M" itemprop="timeRequired">45m</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> How the web works</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Setting up VS Code and Node.js</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Your first script</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 2 ·</span> Core syntax &amp; types</span>
-                    <span class="module__info">9 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT4H10M" itemprop="timeRequired">4h 10m</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Variables: let and const</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Primitive types and objects</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Operators and comparisons</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 3 ·</span> Functions &amp; closures</span>
-                    <span class="module__info">8 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT5H20M" itemprop="timeRequired">5h 20m</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Function declarations and arrows</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Scope and hoisting</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Closures in practice</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 4 ·</span> Working with the DOM</span>
-                    <span class="module__info">10 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT6H" itemprop="timeRequired">6h</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Selecting and creating elements</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Events and delegation</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Forms and validation</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 5 ·</span> Asynchronous JavaScript</span>
-                    <span class="module__info">9 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT6H40M" itemprop="timeRequired">6h 40m</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> The event loop</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Promises</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> async / await and error handling</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 6 ·</span> Modules &amp; tooling</span>
-                    <span class="module__info">7 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT4H30M" itemprop="timeRequired">4h 30m</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> ES modules</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> npm and Vite</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Linting with ESLint</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 7 ·</span> Working with REST APIs</span>
-                    <span class="module__info">8 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT7H" itemprop="timeRequired">7h</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> fetch and axios</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> CRUD with json-server</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Loading and error states</li>
-
-                  </ul>
-                </details>
-              </li>
-
-              <li class="curriculum__item">
-                <details class="module" itemprop="syllabusSections" itemscope itemtype="https://schema.org/Syllabus">
-                  <summary class="module__summary">
-                    <svg class="icon module__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
-                    <span class="module__title" itemprop="name"><span class="module__number"><span data-i18n="course.module">Module</span> 8 ·</span> Final project</span>
-                    <span class="module__info">7 <span data-i18n="card.lessons">lessons</span> · <time datetime="PT8H5M" itemprop="timeRequired">8h 5m</time></span>
-                  </summary>
-                  <ul class="module__topics" itemprop="description">
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Planning the app</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Building the UI</li>
-
-                    <li class="module__topic"><svg class="icon module__topic-icon" aria-hidden="true" focusable="false"><use href="#i-play-circle"></use></svg> Deploying to GitHub Pages</li>
-
-                  </ul>
-                </details>
-              </li>
-
-            </ol>
-          </section>
-
-          <section class="course__section instructor card" id="instructor" aria-labelledby="instructor-title">
-            <h2 class="instructor__heading visually-hidden" id="instructor-title" data-i18n="course.instructorTitle">Your instructor</h2>
-            <div class="instructor__card" itemprop="instructor" itemscope itemtype="https://schema.org/Person">
-              
-<picture class="instructor__avatar">
-  <source type="image/webp" srcset="./src/assets/images/avatars/anna-kovalenko-80.webp 80w, ./src/assets/images/avatars/anna-kovalenko-160.webp 160w" sizes="72px" />
-  <img class="instructor__avatar-img" src="./src/assets/images/avatars/anna-kovalenko-80.jpg" srcset="./src/assets/images/avatars/anna-kovalenko-80.jpg 80w, ./src/assets/images/avatars/anna-kovalenko-160.jpg 160w" sizes="72px"
-       width="80" height="80" alt="Photo of Anna Kovalenko" loading="lazy" decoding="async" />
-</picture>
-
-              <div class="instructor__bio">
-                <h3 class="instructor__name" itemprop="name">Anna Kovalenko</h3>
-                <p class="instructor__role"><span itemprop="jobTitle">Senior Frontend Engineer</span> · 9 <span data-i18n="course.yearsExp">years of experience</span></p>
-              </div>
-            </div>
-            <ul class="instructor__stats meta" role="list">
-              <li class="meta__item meta__item--strong"><svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> 4.8 <span data-i18n="course.rating">rating</span></li>
-              <li class="meta__item meta__item--strong"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg> 18,200 <span data-i18n="course.students">students</span></li>
-              <li class="meta__item meta__item--strong"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 6 <span data-i18n="common.courses">courses</span></li>
-            </ul>
-            <p class="instructor__text" itemprop="description">Anna builds large-scale web apps and has taught more than 18,000 students. Her courses focus on practice: every module ends with a small project.</p>
-          </section>
-
-          <section class="course__section reviews" id="reviews" aria-labelledby="reviews-title">
-            <h2 class="reviews__title" id="reviews-title" data-i18n="course.reviewsTitle">Student reviews</h2>
-            <div class="reviews__summary card">
-              <p class="reviews__score">
-                <strong class="reviews__score-value">4.8</strong>
-                <span class="stars stars--large" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></span>
-                <span class="reviews__score-count">1,240 <span data-i18n="course.reviews">reviews</span></span>
-              </p>
-              <ul class="reviews__bars rating-bars" role="list">
-
-                <li class="rating-bars__row">
-                  <span class="rating-bars__star">5<span class="visually-hidden"> <span data-i18n="course.stars">stars</span></span></span>
-                  <progress class="rating-bars__bar" max="100" value="82">82%</progress>
-                  <span class="rating-bars__pct">82%</span>
-                </li>
-
-                <li class="rating-bars__row">
-                  <span class="rating-bars__star">4<span class="visually-hidden"> <span data-i18n="course.stars">stars</span></span></span>
-                  <progress class="rating-bars__bar" max="100" value="13">13%</progress>
-                  <span class="rating-bars__pct">13%</span>
-                </li>
-
-                <li class="rating-bars__row">
-                  <span class="rating-bars__star">3<span class="visually-hidden"> <span data-i18n="course.stars">stars</span></span></span>
-                  <progress class="rating-bars__bar" max="100" value="3">3%</progress>
-                  <span class="rating-bars__pct">3%</span>
-                </li>
-
-                <li class="rating-bars__row">
-                  <span class="rating-bars__star">2<span class="visually-hidden"> <span data-i18n="course.stars">stars</span></span></span>
-                  <progress class="rating-bars__bar" max="100" value="1">1%</progress>
-                  <span class="rating-bars__pct">1%</span>
-                </li>
-
-                <li class="rating-bars__row">
-                  <span class="rating-bars__star">1<span class="visually-hidden"> <span data-i18n="course.stars">stars</span></span></span>
-                  <progress class="rating-bars__bar" max="100" value="1">1%</progress>
-                  <span class="rating-bars__pct">1%</span>
-                </li>
-
-              </ul>
-            </div>
-            <ul class="reviews__list" role="list">
-
-              <li class="reviews__item">
-                
-<article class="review-card" itemprop="review" itemscope itemtype="https://schema.org/Review">
-  <p class="review-card__rating" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-    <span class="stars" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></span>
-    <span class="visually-hidden">Rated 5 out of 5</span>
-
-    <meta itemprop="ratingValue" content="5" />
-    <meta itemprop="bestRating" content="5" />
-
-  </p>
-  <blockquote class="review-card__quote" itemprop="reviewBody"><p>“Clear explanations and lots of practice. After the async module everything finally clicked.”</p></blockquote>
-  <footer class="review-card__footer author">
-    <span class="author__avatar author__avatar--large" aria-hidden="true">MR</span>
-    <span class="author__text">
-      <span class="author__name" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Maksym R.</span></span>
-
-      <time class="author__caption" datetime="2026-11-10" itemprop="datePublished">Nov 10, 2026</time>
-
-    </span>
-  </footer>
-</article>
-
-              </li>
-
-              <li class="reviews__item">
-                
-<article class="review-card" itemprop="review" itemscope itemtype="https://schema.org/Review">
-  <p class="review-card__rating" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-    <span class="stars" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></span>
-    <span class="visually-hidden">Rated 5 out of 5</span>
-
-    <meta itemprop="ratingValue" content="5" />
-    <meta itemprop="bestRating" content="5" />
-
-  </p>
-  <blockquote class="review-card__quote" itemprop="reviewBody"><p>“Great structure and real projects. I used the final project in my portfolio and got my first job offer.”</p></blockquote>
-  <footer class="review-card__footer author">
-    <span class="author__avatar author__avatar--large" aria-hidden="true">SL</span>
-    <span class="author__text">
-      <span class="author__name" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Sofia L.</span></span>
-
-      <time class="author__caption" datetime="2026-10-24" itemprop="datePublished">Oct 24, 2026</time>
-
-    </span>
-  </footer>
-</article>
-
-              </li>
-
-            </ul>
-          </section>
+        <div class="course__main skeleton-stack" aria-hidden="true">
+          <span class="skeleton skeleton--block"></span>
+          <span class="skeleton skeleton--block"></span>
         </div>
       </div>
-
-      <section class="course__related related section" aria-labelledby="related-title">
-        <div class="container">
-          <header class="section-head">
-            <div class="section-head__text">
-              <p class="section-head__overline" data-i18n="course.relatedOverline">Keep learning</p>
-              <h2 class="section-head__title" id="related-title" data-i18n="course.relatedTitle">Related courses</h2>
-            </div>
-            <a class="section-head__link button button--ghost" href="./courses.html">
-              <span data-i18n="home.popular.all">View all courses</span> <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
-            </a>
-          </header>
-          <ul class="related__list course-list" role="list">
-
-            <li class="course-list__item">
-              
-<article class="course-card" data-course-id="2" aria-labelledby="course-card-title-2">
-  
-<picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/react-nextjs-400.webp 400w, ./src/assets/images/courses/react-nextjs-800.webp 800w" sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/react-nextjs-400.jpg" srcset="./src/assets/images/courses/react-nextjs-400.jpg 400w, ./src/assets/images/courses/react-nextjs-800.jpg 800w" sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)"
-       width="400" height="214" alt="React course cover" loading="lazy" decoding="async" />
-</picture>
-
-  <div class="course-card__body">
-    <p class="course-card__tag badge badge--outline">Web Development</p>
-    <h3 class="course-card__title" id="course-card-title-2">
-      <a class="course-card__title-link" href="./course.html?id=2">React &amp; Next.js: Build Production Apps</a>
-    </h3>
-    <p class="course-card__desc">Build fast, production-ready apps with React, hooks, routing and server components in Next.js.</p>
-    <p class="course-card__author author author--small">
-      <span class="author__avatar" aria-hidden="true">DS</span>
-      <span class="author__name">Dmytro Shevchenko</span>
-    </p>
-    <ul class="course-card__meta meta" role="list">
-      <li class="meta__item meta__item--strong">
-        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
-        <span class="visually-hidden">Rated 4.9 out of 5</span>
-        <span aria-hidden="true">4.9</span>
-      </li>
-      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 78 <span data-i18n="card.lessons">lessons</span></li>
-      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT51H">51 <span data-i18n="card.hours">hours</span></time></li>
-    </ul>
-    <div class="course-card__footer">
-      <span class="course-card__link link-arrow" aria-hidden="true">
-        <span data-i18n="card.details">View course details</span> →
-      </span>
-      <p class="course-card__price price"><data value="69">$69</data></p>
-    </div>
-  </div>
-</article>
-
-            </li>
-
-            <li class="course-list__item">
-              
-<article class="course-card" data-course-id="5" aria-labelledby="course-card-title-5">
-  
-<picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/uiux-figma-400.webp 400w, ./src/assets/images/courses/uiux-figma-800.webp 800w" sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/uiux-figma-400.jpg" srcset="./src/assets/images/courses/uiux-figma-400.jpg 400w, ./src/assets/images/courses/uiux-figma-800.jpg 800w" sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)"
-       width="400" height="214" alt="UX course cover" loading="lazy" decoding="async" />
-</picture>
-
-  <div class="course-card__body">
-    <p class="course-card__tag badge badge--outline">UI/UX Design</p>
-    <h3 class="course-card__title" id="course-card-title-5">
-      <a class="course-card__title-link" href="./course.html?id=5">UI/UX Design in Figma: Zero to Portfolio</a>
-    </h3>
-    <p class="course-card__desc">Go from wireframes to polished prototypes in Figma and build a UX case study for your portfolio.</p>
-    <p class="course-card__author author author--small">
-      <span class="author__avatar" aria-hidden="true">IK</span>
-      <span class="author__name">Iryna Kravets</span>
-    </p>
-    <ul class="course-card__meta meta" role="list">
-      <li class="meta__item meta__item--strong">
-        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
-        <span class="visually-hidden">Rated 4.9 out of 5</span>
-        <span aria-hidden="true">4.9</span>
-      </li>
-      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 46 <span data-i18n="card.lessons">lessons</span></li>
-      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT30H">30 <span data-i18n="card.hours">hours</span></time></li>
-    </ul>
-    <div class="course-card__footer">
-      <span class="course-card__link link-arrow" aria-hidden="true">
-        <span data-i18n="card.details">View course details</span> →
-      </span>
-      <p class="course-card__price price"><data value="45">$45</data></p>
-    </div>
-  </div>
-</article>
-
-            </li>
-
-            <li class="course-list__item">
-              
-<article class="course-card" data-course-id="3" aria-labelledby="course-card-title-3">
-  
-<picture class="course-card__thumb">
-  <source type="image/webp" srcset="./src/assets/images/courses/python-pandas-400.webp 400w, ./src/assets/images/courses/python-pandas-800.webp 800w" sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)" />
-  <img class="course-card__thumb-img" src="./src/assets/images/courses/python-pandas-400.jpg" srcset="./src/assets/images/courses/python-pandas-400.jpg 400w, ./src/assets/images/courses/python-pandas-800.jpg 800w" sizes="(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)"
-       width="400" height="214" alt="Py course cover" loading="lazy" decoding="async" />
-</picture>
-
-  <div class="course-card__body">
-    <p class="course-card__tag badge badge--outline">Data Science</p>
-    <h3 class="course-card__title" id="course-card-title-3">
-      <a class="course-card__title-link" href="./course.html?id=3">Python for Data Analysis with Pandas</a>
-    </h3>
-    <p class="course-card__desc">Clean, analyse and visualise real datasets with Python, pandas and Jupyter notebooks.</p>
-    <p class="course-card__author author author--small">
-      <span class="author__avatar" aria-hidden="true">OB</span>
-      <span class="author__name">Olena Bondar</span>
-    </p>
-    <ul class="course-card__meta meta" role="list">
-      <li class="meta__item meta__item--strong">
-        <svg class="icon meta__icon meta__icon--star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>
-        <span class="visually-hidden">Rated 4.7 out of 5</span>
-        <span aria-hidden="true">4.7</span>
-      </li>
-      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg> 52 <span data-i18n="card.lessons">lessons</span></li>
-      <li class="meta__item"><svg class="icon meta__icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <time datetime="PT36H">36 <span data-i18n="card.hours">hours</span></time></li>
-    </ul>
-    <div class="course-card__footer">
-      <span class="course-card__link link-arrow" aria-hidden="true">
-        <span data-i18n="card.details">View course details</span> →
-      </span>
-      <p class="course-card__price price"><data value="59">$59</data></p>
-    </div>
-  </div>
-</article>
-
-            </li>
-
-          </ul>
-        </div>
-      </section>
-
-      <div hidden itemprop="provider" itemscope itemtype="https://schema.org/Organization">
-        <meta itemprop="name" content="DevPath" />
-      </div>
-      <div hidden itemprop="hasCourseInstance" itemscope itemtype="https://schema.org/CourseInstance">
-        <meta itemprop="courseMode" content="online" />
-        <meta itemprop="courseWorkload" content="PT42H" />
-      </div>
+      <noscript><p class="container" data-i18n="common.noscript">JavaScript is required to load courses from the API.</p></noscript>
     </article>
 
   </main>
@@ -751,13 +182,13 @@
             <h2 class="footer__title" data-i18n="footer.courses">Courses</h2>
             <ul class="footer__list">
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=web-development">Web Development</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=web-development">Web Development</a></li>
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=data-science">Data Science</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=data-science">Data Science</a></li>
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=devops-cloud">DevOps &amp; Cloud</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=devops-cloud">DevOps &amp; Cloud</a></li>
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=ui-ux-design">UI/UX Design</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=ui-ux-design">UI/UX Design</a></li>
 
             </ul>
           </div>
@@ -765,7 +196,7 @@
             <h2 class="footer__title" data-i18n="footer.company">Company</h2>
             <ul class="footer__list">
               <li class="footer__item"><a class="footer__link" href="./index.html#about" data-i18n="footer.aboutUs">About us</a></li>
-              <li class="footer__item"><a class="footer__link" href="./course.html?id=1#instructor" data-i18n="nav.instructors">Instructors</a></li>
+              <li class="footer__item"><a class="footer__link" href="./course.html#/item/1?section=instructor" data-i18n="nav.instructors">Instructors</a></li>
               <li class="footer__item"><a class="footer__link" href="./courses.html" data-i18n="footer.allCourses">All courses</a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html" data-i18n="footer.enroll">Enroll</a></li>
             </ul>
@@ -774,7 +205,7 @@
             <h2 class="footer__title" data-i18n="footer.support">Support</h2>
             <ul class="footer__list">
               <li class="footer__item"><a class="footer__link" href="mailto:support@devpath.example" data-i18n="footer.contact">Contact</a></li>
-              <li class="footer__item"><a class="footer__link" href="./course.html?id=1#guarantee" data-i18n="footer.guarantee">Money-back guarantee</a></li>
+              <li class="footer__item"><a class="footer__link" href="./course.html#/item/1?section=purchase-title" data-i18n="footer.guarantee">Money-back guarantee</a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html#terms" data-i18n="footer.terms">Terms of service</a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html#terms" data-i18n="footer.privacy">Privacy policy</a></li>
             </ul>

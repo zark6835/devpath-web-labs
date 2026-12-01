@@ -23,7 +23,7 @@
             <ul class="footer__list">
 <% ['web-development', 'data-science', 'devops-cloud', 'ui-ux-design'].forEach((slug, i) => {
      const names = ['Web Development', 'Data Science', 'DevOps & Cloud', 'UI/UX Design']; %>
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=<%= slug %>"><%= names[i] %></a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=<%= slug %>"><%= names[i] %></a></li>
 <% }) %>
             </ul>
           </div>
@@ -31,7 +31,7 @@
             <h2 class="footer__title" <%- i18n('footer.company') %>><%= t('footer.company') %></h2>
             <ul class="footer__list">
               <li class="footer__item"><a class="footer__link" href="./index.html#about" <%- i18n('footer.aboutUs') %>><%= t('footer.aboutUs') %></a></li>
-              <li class="footer__item"><a class="footer__link" href="./course.html?id=1#instructor" <%- i18n('nav.instructors') %>><%= t('nav.instructors') %></a></li>
+              <li class="footer__item"><a class="footer__link" href="./course.html#/item/1?section=instructor" <%- i18n('nav.instructors') %>><%= t('nav.instructors') %></a></li>
               <li class="footer__item"><a class="footer__link" href="./courses.html" <%- i18n('footer.allCourses') %>><%= t('footer.allCourses') %></a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html" <%- i18n('footer.enroll') %>><%= t('footer.enroll') %></a></li>
             </ul>
@@ -40,7 +40,7 @@
             <h2 class="footer__title" <%- i18n('footer.support') %>><%= t('footer.support') %></h2>
             <ul class="footer__list">
               <li class="footer__item"><a class="footer__link" href="mailto:support@devpath.example" <%- i18n('footer.contact') %>><%= t('footer.contact') %></a></li>
-              <li class="footer__item"><a class="footer__link" href="./course.html?id=1#guarantee" <%- i18n('footer.guarantee') %>><%= t('footer.guarantee') %></a></li>
+              <li class="footer__item"><a class="footer__link" href="./course.html#/item/1?section=purchase-title" <%- i18n('footer.guarantee') %>><%= t('footer.guarantee') %></a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html#terms" <%- i18n('footer.terms') %>><%= t('footer.terms') %></a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html#terms" <%- i18n('footer.privacy') %>><%= t('footer.privacy') %></a></li>
             </ul>

@@ -1,0 +1,8 @@
+<% const type = locals.type || 'card'; %>
+<% if (type === 'row') { %>
+<div class="skeleton-card skeleton-card--row" aria-hidden="true"><span class="skeleton skeleton--tile"></span><span class="skeleton skeleton--text"></span></div>
+<% } else if (type === 'review') { %>
+<div class="skeleton-card skeleton-card--review" aria-hidden="true"><span class="skeleton skeleton--text skeleton--short"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--title"></span></div>
+<% } else { %>
+<div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--badge"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text skeleton--short"></span></div>
+<% } %>

@@ -109,7 +109,11 @@
 
   &__hint {
     @include typography("xs");
+    max-width: rem(150);
+    overflow: hidden;
     color: color("text-secondary");
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
     @include respond-below("md") {
       display: none;
