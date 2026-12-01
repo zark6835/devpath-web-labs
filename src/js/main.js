@@ -1,6 +1,11 @@
 import { initI18n } from "./i18n.js";
 import { Disclosure } from "./ui/disclosure.js";
 import { Reveal } from "./ui/reveal.js";
+import { LikeController } from "./ui/LikeController.js";
+import { HomePage } from "./views/home.js";
+import { CatalogPage } from "./views/catalog.js";
+import { CoursePage } from "./views/course.js";
+import { EnrollPage } from "./views/enroll.js";
 
 document.documentElement.classList.add("js");
 initI18n();
@@ -47,3 +52,15 @@ signinDialog?.addEventListener("click", (event) => {
 });
 
 new Reveal();
+
+// Page controllers (Lab 4): data comes from json-server through the services
+const likes = new LikeController();
+const main = document.querySelector("#main");
+const pages = {
+  home: () => new HomePage(main, { likes }),
+  courses: () => new CatalogPage(main, { likes }),
+  course: () => new CoursePage(main.querySelector('[data-view="course"]'), { likes }),
+  enroll: () => new EnrollPage(main)
+};
+const page = [...document.body.classList].find((c) => c.startsWith("page--"))?.replace("page--", "");
+pages[page]?.().init();
