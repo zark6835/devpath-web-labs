@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
-  <script type="module" crossorigin src="./assets/main-LToan3-K.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-Cfc0MrzA.css">
+  <script type="module" crossorigin src="./assets/main-CVuSueAt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DLwezBX2.css">
 </head>
 <body class="page page--enroll">
   <!-- Icon sprite: icons exported from the Figma design system (Icon/*), stroke = currentColor -->
@@ -55,6 +55,8 @@
     <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4ZM10 9v6l5-3-5-3Z" /></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17" /></symbol>
     <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2L11 20l3.3-4 4.7 3.5L21 4ZM9 13.2 17 8" /></symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16V8" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5M12 8h.01" /></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" /></symbol>
     <symbol id="i-logo" viewBox="0 0 34 34"><path d="M15 4 4 15.5l9.5 9.5M19.5 9.5 29 19 18 30" stroke="url(#g-brand)" stroke-width="4.4" /></symbol>
   </svg>
@@ -87,11 +89,11 @@
             </li>
 
             <li class="nav__item">
-              <a class="nav__link" href="./course.html?id=1" data-i18n="nav.course">Course details</a>
+              <a class="nav__link" href="./course.html#/item/1" data-i18n="nav.course">Course details</a>
             </li>
 
             <li class="nav__item">
-              <a class="nav__link nav__link--active" href="./enroll.html" aria-current="page" data-i18n="nav.enroll">Enrollment</a>
+              <a class="nav__link nav__link--active" href="./enroll.html#/item/1" aria-current="page" data-i18n="nav.enroll">Enrollment</a>
             </li>
 
           </ul>
@@ -111,7 +113,6 @@
   </header>
 
 
-
   <main class="main" id="main" tabindex="-1">
 
     <header class="page-head hero">
@@ -128,14 +129,14 @@
 
     <li class="breadcrumbs__item">
 
-      <a class="breadcrumbs__link" href="./courses.html" data-i18n="nav.courses">Courses</a>
+      <a class="breadcrumbs__link" href="./courses.html#/list" data-i18n="nav.courses">Courses</a>
       <svg class="icon breadcrumbs__sep" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
 
     </li>
 
     <li class="breadcrumbs__item">
 
-      <a class="breadcrumbs__link" href="./course.html?id=1" >Modern JavaScript</a>
+      <a class="breadcrumbs__link" href="./course.html#/item/1"  data-bind="crumb-course">Course</a>
       <svg class="icon breadcrumbs__sep" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
 
     </li>
@@ -149,11 +150,12 @@
   </ol>
 </nav>
 
-        <h1 class="page-head__title" data-i18n="enroll.title">Enroll in Modern JavaScript</h1>
+        <h1 class="page-head__title"><span data-i18n="enroll.titlePrefix">Enroll in</span> <span data-bind="course-title">…</span></h1>
         <p class="page-head__lead" data-i18n="enroll.lead">Three quick steps — it takes less than 2 minutes. No real payment is processed.</p>
       </div>
     </header>
 
+    <!-- Course, plans and promo codes come from the API (src/js/views/enroll.js): enroll.html#/item/:id -->
     <div class="enroll container">
      <div class="enroll__layout">
       <section class="enroll__main" aria-labelledby="enroll-form-title">
@@ -161,13 +163,13 @@
         <h2 class="visually-hidden" id="enroll-form-title" data-i18n="enroll.formTitle">Enrollment form</h2>
 
         <h3 class="visually-hidden" data-i18n="enroll.stepsLabel">Enrollment progress</h3>
-        <ol class="enroll__steps steps">
+        <ol class="enroll__steps steps" data-bind="steps">
 
           <li class="steps__item steps__item--done">
             <span class="steps__number" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span>
             <span class="steps__text">
               <span class="steps__label" data-i18n="enroll.steps.course">Course</span>
-              <span class="steps__hint" data-i18n="enroll.stepHints.course">Modern JavaScript</span>
+              <span class="steps__hint" data-bind="course-title">…</span>
             </span>
           </li>
 
@@ -189,8 +191,11 @@
 
         </ol>
 
-        <form class="enroll-form" id="enroll-form" action="./enroll.html" method="get" autocomplete="on">
-          <input type="hidden" name="course" value="1" />
+        <div class="enroll__success" data-bind="success" tabindex="-1" hidden></div>
+
+        <form class="enroll-form" id="enroll-form" action="./enroll.html" method="post" novalidate data-form="enroll">
+          <input type="hidden" name="courseId" value="" />
+          <p class="enroll-form__draft" data-bind="draft" role="status" aria-live="polite"></p>
 
           <fieldset class="enroll-form__group">
             <legend class="enroll-form__legend" data-i18n="enroll.personal">Personal information</legend>
@@ -198,13 +203,17 @@
             <div class="enroll-form__row">
               <div class="field">
                 <label class="field__label" for="first-name" data-i18n="enroll.firstName">First name</label>
-                <input class="field__input input" id="first-name" name="firstName" type="text"
-                       autocomplete="given-name" required placeholder="Anna" />
+                <input class="field__input input" id="first-name" name="firstName" type="text" autocomplete="given-name"
+                       required minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+" placeholder="Anna"
+                       aria-describedby="first-name-error" />
+                <p class="field__error" id="first-name-error" data-error-for="firstName" hidden></p>
               </div>
               <div class="field">
                 <label class="field__label" for="last-name" data-i18n="enroll.lastName">Last name</label>
-                <input class="field__input input" id="last-name" name="lastName" type="text"
-                       autocomplete="family-name" required placeholder="Kovalenko" />
+                <input class="field__input input" id="last-name" name="lastName" type="text" autocomplete="family-name"
+                       required minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+" placeholder="Kovalenko"
+                       aria-describedby="last-name-error" />
+                <p class="field__error" id="last-name-error" data-error-for="lastName" hidden></p>
               </div>
             </div>
 
@@ -212,59 +221,35 @@
               <div class="field field--icon">
                 <label class="field__label" for="email" data-i18n="enroll.email">Email</label>
                 <svg class="icon field__icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
-                <input class="field__input input" id="email" name="email" type="email" autocomplete="email"
-                       required placeholder="you@example.com" aria-describedby="email-hint" />
+                <input class="field__input input" id="email" name="email" type="email" autocomplete="email" required maxlength="80"
+                       placeholder="you@example.com" aria-describedby="email-hint email-error" />
                 <p class="field__hint" id="email-hint" data-i18n="enroll.emailHint">We will send the course access link to this address.</p>
+                <p class="field__error" id="email-error" data-error-for="email" hidden></p>
               </div>
-
               <div class="field">
                 <label class="field__label" for="phone" data-i18n="enroll.phone">Phone (optional)</label>
-                <input class="field__input input" id="phone" name="phone" type="tel" autocomplete="tel"
-                       inputmode="tel" pattern="\+?[0-9 ]{10,16}" placeholder="+380 XX XXX XX XX" aria-describedby="phone-error" />
-                <p class="field__error" id="phone-error" hidden data-i18n="enroll.phoneError">Please enter a valid phone number</p>
+                <input class="field__input input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                       pattern="\+?[0-9 \(\)\-]{10,18}" maxlength="18" placeholder="+380 XX XXX XX XX" aria-describedby="phone-error" />
+                <p class="field__error" id="phone-error" data-error-for="phone" hidden></p>
               </div>
             </div>
           </fieldset>
 
           <fieldset class="enroll-form__group plans">
             <legend class="enroll-form__legend" data-i18n="enroll.choosePlan">Choose a plan</legend>
-            <div class="plans__list">
+            <div class="plans__list" data-list="plans" aria-busy="true">
+              
 
-              <div class="plan-option">
-                <input class="plan-option__input" type="radio" id="plan-self-paced" name="plan" value="self-paced"
-                       aria-describedby="plan-self-paced-desc" required />
-                <label class="plan-option__label" for="plan-self-paced">
-                  <span class="plan-option__name" data-i18n="enroll.plans.self-paced">Self-paced</span>
-                  <data class="plan-option__price" value="49">$49</data>
-                </label>
-                <p class="plan-option__desc" id="plan-self-paced-desc" data-i18n="enroll.plans.self-pacedDesc">Full course access, exercises and certificate.</p>
-                <ul class="plan-option__features checklist checklist--small" role="list">
+<div class="skeleton-card skeleton-card--review" aria-hidden="true"><span class="skeleton skeleton--text skeleton--short"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--title"></span></div>
 
-                  <li class="checklist__item" data-i18n="enroll.planFeatures.allLessons">All 64 lessons &amp; projects</li>
 
-                  <li class="checklist__item" data-i18n="enroll.planFeatures.certificate">Certificate of completion</li>
+              
 
-                </ul>
-              </div>
+<div class="skeleton-card skeleton-card--review" aria-hidden="true"><span class="skeleton skeleton--text skeleton--short"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--title"></span></div>
 
-              <div class="plan-option">
-                <input class="plan-option__input" type="radio" id="plan-mentor" name="plan" value="mentor"
-                       aria-describedby="plan-mentor-desc" checked required />
-                <label class="plan-option__label" for="plan-mentor">
-                  <span class="plan-option__name" data-i18n="enroll.plans.mentor">With mentor</span>
-                  <data class="plan-option__price" value="129">$129</data>
-                </label>
-                <p class="plan-option__desc" id="plan-mentor-desc" data-i18n="enroll.plans.mentorDesc">Everything in Self-paced plus weekly code reviews.</p>
-                <ul class="plan-option__features checklist checklist--small" role="list">
-
-                  <li class="checklist__item" data-i18n="enroll.planFeatures.everything">Everything in Self-paced</li>
-
-                  <li class="checklist__item" data-i18n="enroll.planFeatures.mentor">1:1 mentor reviews · Q&amp;A in 24 h</li>
-
-                </ul>
-              </div>
 
             </div>
+            <p class="field__error" data-error-for="plan" hidden></p>
           </fieldset>
 
           <fieldset class="enroll-form__group">
@@ -295,38 +280,45 @@
             <div class="enroll-form__row">
               <div class="field">
                 <label class="field__label" for="start" data-i18n="enroll.start">Preferred start date</label>
-                <select class="select" id="start" name="start">
-                  <option value="2026-12-01">December 1, 2026</option>
-                  <option value="2027-01-12">January 12, 2027</option>
-                  <option value="2027-02-02">February 2, 2027</option>
-                </select>
+                <input class="field__input input" id="start" name="start" type="date" required aria-describedby="start-error" />
+                <p class="field__error" id="start-error" data-error-for="start" hidden></p>
               </div>
               <div class="field">
-                <label class="field__label" for="schedule" data-i18n="enroll.schedule">Study schedule</label>
-                <select class="select" id="schedule" name="schedule">
-
-                  <option value="evenings" data-i18n="enroll.schedules.evenings">Weekday evenings</option>
-
-                  <option value="mornings" data-i18n="enroll.schedules.mornings">Weekday mornings</option>
-
-                  <option value="weekends" data-i18n="enroll.schedules.weekends">Weekends</option>
-
-                </select>
+                <label class="field__label" for="hours" data-i18n="enroll.hours">Hours per week you can study</label>
+                <input class="field__input input" id="hours" name="hours" type="number" inputmode="numeric" required
+                       min="2" max="40" step="1" value="6" aria-describedby="hours-error" />
+                <p class="field__error" id="hours-error" data-error-for="hours" hidden></p>
               </div>
             </div>
 
             <div class="field">
+              <label class="field__label" for="schedule" data-i18n="enroll.schedule">Study schedule</label>
+              <select class="select" id="schedule" name="schedule">
+
+                <option value="evenings" data-i18n="enroll.schedules.evenings">Weekday evenings</option>
+
+                <option value="mornings" data-i18n="enroll.schedules.mornings">Weekday mornings</option>
+
+                <option value="weekends" data-i18n="enroll.schedules.weekends">Weekends</option>
+
+              </select>
+            </div>
+
+            <div class="field">
               <label class="field__label" for="goals" data-i18n="enroll.goals">What do you want to achieve? (optional)</label>
-              <textarea class="field__input input textarea" id="goals" name="goals" rows="4"
-                        placeholder="E.g. switch to frontend development and build a portfolio" data-i18n-attr="placeholder:enroll.goalsPlaceholder"></textarea>
+              <textarea class="field__input input textarea" id="goals" name="goals" rows="4" maxlength="300"
+                        placeholder="E.g. switch to frontend development and build a portfolio" data-i18n-attr="placeholder:enroll.goalsPlaceholder"
+                        aria-describedby="goals-counter"></textarea>
+              <p class="field__hint field__counter" id="goals-counter" data-bind="counter" aria-live="polite">0 / 300</p>
             </div>
           </fieldset>
 
           <div class="enroll-form__agree">
             <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="terms" name="terms" value="accepted" required />
+              <input class="checkbox__input" type="checkbox" id="terms" name="terms" value="accepted" required aria-describedby="terms-error" />
               <label class="checkbox__label" for="terms" data-i18n="enroll.terms">I agree to the Terms of Service and Privacy Policy</label>
             </div>
+            <p class="field__error" id="terms-error" data-error-for="terms" hidden></p>
             <div class="checkbox">
               <input class="checkbox__input" type="checkbox" id="news" name="news" value="yes" />
               <label class="checkbox__label" for="news" data-i18n="enroll.news">Send me course updates and tips</label>
@@ -334,11 +326,11 @@
           </div>
 
           <div class="enroll-form__actions">
-            <a class="enroll-form__back button button--ghost" href="./course.html?id=1">
+            <a class="enroll-form__back button button--ghost" href="./course.html#/item/1" data-bind="course-link">
               <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> <span data-i18n="enroll.back">Back to course</span>
             </a>
             <p class="enroll-form__note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg> <span data-i18n="enroll.demo">Demo only — no payment</span></p>
-            <button class="enroll-form__submit button button--primary" type="submit">
+            <button class="enroll-form__submit button button--primary" type="submit" data-bind="submit">
               <span data-i18n="enroll.submit">Confirm enrollment</span> <svg class="icon button__icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
             </button>
           </div>
@@ -347,21 +339,12 @@
       </section>
 
       <aside class="enroll__aside" aria-labelledby="summary-title">
-        <div class="summary card">
+        <div class="summary card" aria-busy="true" data-bind="summary">
           <h2 class="summary__title" id="summary-title" data-i18n="enroll.summary">Order summary</h2>
 
-          <figure class="summary__course">
-            
-<picture class="summary__thumb">
-  <source type="image/webp" srcset="./assets/react-nextjs-400-Ct5T4znt.webp 400w, ./assets/react-nextjs-800-BEvxXEte.webp 800w" sizes="104px" />
-  <img class="summary__thumb-img" src="./assets/react-nextjs-400-TBuR2LXP.jpg" srcset="./assets/react-nextjs-400-TBuR2LXP.jpg 400w, ./assets/react-nextjs-800-BHOX7nY2.jpg 800w" sizes="104px"
-       width="400" height="214" alt="JS course cover" fetchpriority="high" />
-</picture>
-
-            <figcaption class="summary__caption">
-              <a class="summary__course-title" href="./course.html?id=1">Modern JavaScript: From Basics to ES2025</a>
-              <span class="summary__author">Anna Kovalenko · 64 <span data-i18n="card.lessons">lessons</span></span>
-            </figcaption>
+          <figure class="summary__course" data-bind="summary-course">
+            <span class="skeleton summary__thumb skeleton--thumb" aria-hidden="true"></span>
+            <figcaption class="summary__caption"><span class="skeleton skeleton--text" aria-hidden="true"></span></figcaption>
           </figure>
 
           <table class="summary__table">
@@ -369,34 +352,34 @@
             <tbody>
               <tr>
                 <th scope="row" data-i18n="enroll.coursePrice">Course price</th>
-                <td><data value="49">$49</data></td>
+                <td data-bind="price">—</td>
               </tr>
               <tr>
-                <th scope="row" data-i18n="enroll.plan">Plan</th>
-                <td><output form="enroll-form" for="plan-self-paced plan-mentor" name="planSummary">With mentor</output></td>
+                <th scope="row"><span data-i18n="enroll.plan">Plan</span>: <span data-bind="plan-name">—</span></th>
+                <td data-bind="plan-price">—</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="enroll.discount">Promo discount</th>
-                <td class="summary__discount"><data value="-20">−$20</data></td>
+              <tr data-bind="discount-row" hidden>
+                <th scope="row"><span data-i18n="enroll.discount">Promo discount</span> <span data-bind="promo-code"></span></th>
+                <td class="summary__discount" data-bind="discount">—</td>
               </tr>
             </tbody>
             <tfoot>
               <tr>
                 <th scope="row" data-i18n="enroll.total">Total</th>
-                <td><output form="enroll-form" name="total">$109</output></td>
+                <td><output form="enroll-form" name="total" data-bind="total" aria-live="polite">—</output></td>
               </tr>
             </tfoot>
           </table>
 
-          <div class="summary__promo field">
+          <form class="summary__promo field" data-form="promo" novalidate>
             <label class="field__label" for="promo" data-i18n="enroll.promo">Promo code (optional)</label>
             <div class="summary__promo-row">
-              <input class="field__input input" id="promo" name="promo" type="text" form="enroll-form" autocomplete="off"
-                     spellcheck="false" aria-describedby="promo-error" placeholder="SPRING2026" />
-              <button class="button button--secondary" type="button" data-i18n="enroll.apply">Apply</button>
+              <input class="field__input input" id="promo" name="promo" type="text" autocomplete="off" spellcheck="false"
+                     pattern="[A-Za-z0-9]{4,12}" maxlength="12" aria-describedby="promo-error" placeholder="SPRING2026" />
+              <button class="button button--secondary" type="submit" data-bind="promo-apply" data-i18n="enroll.apply">Apply</button>
             </div>
-            <p class="field__error" id="promo-error" role="alert" hidden data-i18n="enroll.promoError">This promo code has expired.</p>
-          </div>
+            <p class="field__error" id="promo-error" data-error-for="promo" role="alert" hidden></p>
+          </form>
 
           <ul class="summary__includes icon-list" role="list">
             <li class="icon-list__item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg> <span data-i18n="course.inc.certificate">Certificate of completion</span></li>
@@ -458,13 +441,13 @@
             <h2 class="footer__title" data-i18n="footer.courses">Courses</h2>
             <ul class="footer__list">
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=web-development">Web Development</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=web-development">Web Development</a></li>
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=data-science">Data Science</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=data-science">Data Science</a></li>
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=devops-cloud">DevOps &amp; Cloud</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=devops-cloud">DevOps &amp; Cloud</a></li>
 
-              <li class="footer__item"><a class="footer__link" href="./courses.html?category=ui-ux-design">UI/UX Design</a></li>
+              <li class="footer__item"><a class="footer__link" href="./courses.html#/list?category=ui-ux-design">UI/UX Design</a></li>
 
             </ul>
           </div>
@@ -472,7 +455,7 @@
             <h2 class="footer__title" data-i18n="footer.company">Company</h2>
             <ul class="footer__list">
               <li class="footer__item"><a class="footer__link" href="./index.html#about" data-i18n="footer.aboutUs">About us</a></li>
-              <li class="footer__item"><a class="footer__link" href="./course.html?id=1#instructor" data-i18n="nav.instructors">Instructors</a></li>
+              <li class="footer__item"><a class="footer__link" href="./course.html#/item/1?section=instructor" data-i18n="nav.instructors">Instructors</a></li>
               <li class="footer__item"><a class="footer__link" href="./courses.html" data-i18n="footer.allCourses">All courses</a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html" data-i18n="footer.enroll">Enroll</a></li>
             </ul>
@@ -481,7 +464,7 @@
             <h2 class="footer__title" data-i18n="footer.support">Support</h2>
             <ul class="footer__list">
               <li class="footer__item"><a class="footer__link" href="mailto:support@devpath.example" data-i18n="footer.contact">Contact</a></li>
-              <li class="footer__item"><a class="footer__link" href="./course.html?id=1#guarantee" data-i18n="footer.guarantee">Money-back guarantee</a></li>
+              <li class="footer__item"><a class="footer__link" href="./course.html#/item/1?section=purchase-title" data-i18n="footer.guarantee">Money-back guarantee</a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html#terms" data-i18n="footer.terms">Terms of service</a></li>
               <li class="footer__item"><a class="footer__link" href="./enroll.html#terms" data-i18n="footer.privacy">Privacy policy</a></li>
             </ul>
@@ -501,7 +484,7 @@
     </div>
   </footer>
 
-  <dialog class="dialog" id="signin-dialog" aria-labelledby="signin-title">
+  <dialog class="dialog u-print-hidden" id="signin-dialog" aria-labelledby="signin-title">
     <form class="dialog__form" method="dialog">
       <button class="dialog__close icon-button" type="submit" value="cancel" formnovalidate aria-label="Close" data-i18n-attr="aria-label:signin.close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>
       <h2 class="dialog__title" id="signin-title" data-i18n="signin.title">Welcome back</h2>

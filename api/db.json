@@ -1,0 +1,2300 @@
+{
+  "test_items": [
+    {
+      "id": 1,
+      "title": "TestTitle1",
+      "category": "Test category",
+      "price": 1000
+    },
+    {
+      "id": 2,
+      "title": "TestTitle2",
+      "category": "Test category",
+      "price": 2000
+    },
+    {
+      "id": 3,
+      "title": "TestTitle3",
+      "category": "Test category",
+      "price": 3000
+    },
+    {
+      "id": 4,
+      "title": "TestTitle4",
+      "category": "Test category",
+      "price": 4000
+    },
+    {
+      "id": 5,
+      "title": "TestTitle5",
+      "category": "Test category",
+      "price": 5000
+    },
+    {
+      "id": 6,
+      "title": "TestTitle6",
+      "category": "Test category",
+      "price": 6000
+    },
+    {
+      "id": 7,
+      "title": "TestTitle7",
+      "category": "Test category",
+      "price": 7000
+    },
+    {
+      "id": 8,
+      "title": "TestTitle8",
+      "category": "Test category",
+      "price": 8000
+    }
+  ],
+  "t1_assets": [
+    {
+      "id": 1,
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "price": 64000,
+      "change24h": -0.8,
+      "marketCap": 1250000000000,
+      "featured": true
+    },
+    {
+      "id": 2,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "price": 3200,
+      "change24h": 1.2,
+      "marketCap": 400000000000,
+      "featured": false
+    }
+  ],
+  "t1_transactions": [
+    {
+      "id": 1,
+      "assetId": 1,
+      "type": "buy",
+      "qty": 0.01,
+      "price": 63000,
+      "date": "2025-08-15"
+    },
+    {
+      "id": 2,
+      "assetId": 2,
+      "type": "sell",
+      "qty": 0.5,
+      "price": 3100,
+      "date": "2025-08-20"
+    }
+  ],
+  "t1_watchlist": [
+    {
+      "id": 1,
+      "assetId": 1,
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "assetId": 2,
+      "userId": 1
+    }
+  ],
+  "t2_prompts": [
+    {
+      "id": 1,
+      "title": "SEO Blog Writer",
+      "price": 9,
+      "rating": 4.7,
+      "tags": [
+        "seo",
+        "blog"
+      ],
+      "authorId": 1,
+      "createdAt": "2025-07-10"
+    },
+    {
+      "id": 2,
+      "title": "Code Review Helper",
+      "price": 12,
+      "rating": 4.5,
+      "tags": [
+        "code",
+        "review"
+      ],
+      "authorId": 2,
+      "createdAt": "2025-07-20"
+    }
+  ],
+  "t2_authors": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "avatar": "alice.png"
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "avatar": "bob.png"
+    }
+  ],
+  "t2_orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "promptIds": [
+        1
+      ],
+      "total": 9,
+      "date": "2025-08-01"
+    }
+  ],
+  "t2_reviews": [
+    {
+      "id": 1,
+      "promptId": 1,
+      "userId": 1,
+      "text": "Great!",
+      "rating": 5,
+      "date": "2025-08-02"
+    }
+  ],
+  "t3_projects": [
+    {
+      "id": 1,
+      "name": "Acme Website",
+      "clientId": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Mobile App",
+      "clientId": 2,
+      "active": true
+    }
+  ],
+  "t3_timeEntries": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "userId": 1,
+      "minutes": 90,
+      "note": "Landing page",
+      "date": "2025-08-21"
+    },
+    {
+      "id": 2,
+      "projectId": 2,
+      "userId": 1,
+      "minutes": 60,
+      "note": "Auth flow",
+      "date": "2025-08-22"
+    }
+  ],
+  "t3_clients": [
+    {
+      "id": 1,
+      "name": "Acme Inc."
+    },
+    {
+      "id": 2,
+      "name": "Globex"
+    }
+  ],
+  "t3_users": [
+    {
+      "id": 1,
+      "name": "Jane Doe",
+      "email": "jane@example.com"
+    }
+  ],
+  "t4_services": [
+    {
+      "id": 1,
+      "title": "Architecture Review",
+      "price": 1999
+    },
+    {
+      "id": 2,
+      "title": "Cloud Migration",
+      "price": 4999
+    }
+  ],
+  "t4_cases": [
+    {
+      "id": 1,
+      "serviceId": 1,
+      "title": "Monolith to Microservices",
+      "industry": "FinTech",
+      "rating": 4.8
+    },
+    {
+      "id": 2,
+      "serviceId": 2,
+      "title": "On-prem to AWS",
+      "industry": "E-commerce",
+      "rating": 4.6
+    }
+  ],
+  "t4_team": [
+    {
+      "id": 1,
+      "name": "Consultant A",
+      "role": "Solutions Architect"
+    },
+    {
+      "id": 2,
+      "name": "Consultant B",
+      "role": "Cloud Engineer"
+    }
+  ],
+  "t4_contacts": [
+    {
+      "id": 1,
+      "name": "Victor",
+      "email": "victor@example.com",
+      "message": "Need help",
+      "date": "2025-08-28"
+    }
+  ],
+  "t5_courses": [
+    {
+      "id": 1,
+      "slug": "modern-javascript",
+      "thumbLabel": "JS",
+      "title": "Modern JavaScript: From Basics to ES2025",
+      "categoryId": 1,
+      "instructorId": 1,
+      "level": "beginner",
+      "lessons": 64,
+      "hours": 42,
+      "rating": 4.8,
+      "reviewsCount": 1240,
+      "price": 49,
+      "oldPrice": 89,
+      "description": "Master the language of the web: from variables and functions to async code, modules and real-world APIs. Build 8 projects for your portfolio.",
+      "students": 18450,
+      "updated": "2026-10",
+      "language": "English",
+      "exercises": 120,
+      "projects": 8,
+      "outcomes": [
+        "Core syntax, types and operators",
+        "Functions, closures and scope",
+        "DOM manipulation and events",
+        "Async code: promises, async/await",
+        "ES modules and modern tooling",
+        "Working with REST APIs"
+      ],
+      "likes": 371
+    },
+    {
+      "id": 2,
+      "slug": "react-nextjs",
+      "thumbLabel": "React",
+      "title": "React & Next.js: Build Production Apps",
+      "categoryId": 1,
+      "instructorId": 2,
+      "level": "intermediate",
+      "lessons": 78,
+      "hours": 51,
+      "rating": 4.9,
+      "reviewsCount": 980,
+      "price": 69,
+      "oldPrice": null,
+      "description": "Build fast, production-ready apps with React, hooks, routing and server components in Next.js.",
+      "outcomes": [
+        "React fundamentals and JSX",
+        "Hooks and state management",
+        "Routing and data fetching in Next.js",
+        "Server components and deployment"
+      ],
+      "likes": 194
+    },
+    {
+      "id": 3,
+      "slug": "python-pandas",
+      "thumbLabel": "Py",
+      "title": "Python for Data Analysis with Pandas",
+      "categoryId": 2,
+      "instructorId": 3,
+      "level": "beginner",
+      "lessons": 52,
+      "hours": 36,
+      "rating": 4.7,
+      "reviewsCount": 2110,
+      "price": 59,
+      "oldPrice": null,
+      "description": "Clean, analyse and visualise real datasets with Python, pandas and Jupyter notebooks.",
+      "outcomes": [
+        "Python and Jupyter basics",
+        "pandas Series and DataFrames",
+        "Cleaning and transforming data",
+        "Visualisation with matplotlib"
+      ],
+      "likes": 444
+    },
+    {
+      "id": 4,
+      "slug": "docker-kubernetes",
+      "thumbLabel": "K8s",
+      "title": "Docker & Kubernetes for Developers",
+      "categoryId": 3,
+      "instructorId": 4,
+      "level": "intermediate",
+      "lessons": 40,
+      "hours": 28,
+      "rating": 4.8,
+      "reviewsCount": 640,
+      "price": 79,
+      "oldPrice": null,
+      "description": "Package apps into containers, deploy them to Kubernetes and automate releases with CI/CD.",
+      "outcomes": [
+        "Containers and images",
+        "Docker Compose",
+        "Kubernetes pods and services",
+        "CI/CD pipelines"
+      ],
+      "likes": 706
+    },
+    {
+      "id": 5,
+      "slug": "uiux-figma",
+      "thumbLabel": "UX",
+      "title": "UI/UX Design in Figma: Zero to Portfolio",
+      "categoryId": 4,
+      "instructorId": 5,
+      "level": "beginner",
+      "lessons": 46,
+      "hours": 30,
+      "rating": 4.9,
+      "reviewsCount": 1530,
+      "price": 45,
+      "oldPrice": null,
+      "description": "Go from wireframes to polished prototypes in Figma and build a UX case study for your portfolio.",
+      "outcomes": [
+        "UX research and personas",
+        "Wireframes and user flows",
+        "High-fidelity UI in Figma",
+        "Prototyping and usability testing"
+      ],
+      "likes": 89
+    },
+    {
+      "id": 6,
+      "slug": "sql-postgresql",
+      "thumbLabel": "SQL",
+      "title": "SQL & Databases: PostgreSQL in Practice",
+      "categoryId": 2,
+      "instructorId": 6,
+      "level": "beginner",
+      "lessons": 38,
+      "hours": 24,
+      "rating": 4.6,
+      "reviewsCount": 870,
+      "price": 0,
+      "oldPrice": null,
+      "description": "Write confident SQL: joins, aggregations, indexes and transactions in PostgreSQL.",
+      "outcomes": [
+        "SELECT, WHERE and ORDER BY",
+        "Joins and aggregations",
+        "Indexes and performance",
+        "Transactions and constraints"
+      ],
+      "likes": 114
+    },
+    {
+      "id": 7,
+      "slug": "typescript-in-practice",
+      "thumbLabel": "TS",
+      "title": "TypeScript in Practice",
+      "categoryId": 1,
+      "instructorId": 2,
+      "level": "intermediate",
+      "lessons": 38,
+      "hours": 22,
+      "rating": 4.7,
+      "reviewsCount": 610,
+      "price": 55,
+      "oldPrice": 79,
+      "description": "Add static types to real JavaScript projects: generics, narrowing, utility types and strict configs.",
+      "students": 7300,
+      "updated": "2026-09",
+      "language": "English",
+      "exercises": 90,
+      "projects": 5,
+      "outcomes": [
+        "Types, interfaces and unions",
+        "Generics and utility types",
+        "Narrowing and type guards",
+        "Typing DOM and API calls",
+        "Strict tsconfig and tooling",
+        "Migrating a JS project"
+      ],
+      "likes": 880
+    },
+    {
+      "id": 8,
+      "slug": "node-express-api",
+      "thumbLabel": "NODE",
+      "title": "Node.js & Express: REST APIs",
+      "categoryId": 1,
+      "instructorId": 1,
+      "level": "intermediate",
+      "lessons": 48,
+      "hours": 34,
+      "rating": 4.6,
+      "reviewsCount": 520,
+      "price": 65,
+      "oldPrice": 99,
+      "description": "Design and build REST APIs with Node.js and Express, validation, auth and a PostgreSQL database.",
+      "students": 6900,
+      "updated": "2026-08",
+      "language": "English",
+      "exercises": 100,
+      "projects": 6,
+      "outcomes": [
+        "Node.js runtime and npm",
+        "Express routing and middleware",
+        "Validation and error handling",
+        "JWT authentication",
+        "Working with PostgreSQL",
+        "Testing and deployment"
+      ],
+      "likes": 588
+    },
+    {
+      "id": 9,
+      "slug": "html-css-basics",
+      "thumbLabel": "HTML",
+      "title": "HTML & CSS for Absolute Beginners",
+      "categoryId": 1,
+      "instructorId": 1,
+      "level": "beginner",
+      "lessons": 20,
+      "hours": 8,
+      "rating": 4.8,
+      "reviewsCount": 2100,
+      "price": 0,
+      "oldPrice": 0,
+      "description": "Your very first web page: semantic HTML, modern CSS, Flexbox and Grid in short practical lessons.",
+      "students": 26400,
+      "updated": "2026-07",
+      "language": "English",
+      "exercises": 40,
+      "projects": 3,
+      "outcomes": [
+        "Semantic HTML structure",
+        "Text, images and links",
+        "CSS selectors and the box model",
+        "Flexbox and Grid layouts",
+        "Responsive design basics",
+        "Publishing your first site"
+      ],
+      "likes": 136
+    },
+    {
+      "id": 10,
+      "slug": "machine-learning-az",
+      "thumbLabel": "ML",
+      "title": "Machine Learning A–Z",
+      "categoryId": 2,
+      "instructorId": 3,
+      "level": "advanced",
+      "lessons": 72,
+      "hours": 58,
+      "rating": 4.9,
+      "reviewsCount": 1860,
+      "price": 89,
+      "oldPrice": 149,
+      "description": "From linear regression to gradient boosting and neural networks with scikit-learn and PyTorch.",
+      "students": 15200,
+      "updated": "2026-10",
+      "language": "English",
+      "exercises": 150,
+      "projects": 10,
+      "outcomes": [
+        "Regression and classification",
+        "Model evaluation and validation",
+        "Trees, forests and boosting",
+        "Clustering and dimensionality reduction",
+        "Neural networks with PyTorch",
+        "Deploying a model as an API"
+      ],
+      "likes": 414
+    },
+    {
+      "id": 11,
+      "slug": "llm-apps",
+      "thumbLabel": "LLM",
+      "title": "Building LLM Applications",
+      "categoryId": 2,
+      "instructorId": 3,
+      "level": "advanced",
+      "lessons": 34,
+      "hours": 18,
+      "rating": 4.8,
+      "reviewsCount": 340,
+      "price": 99,
+      "oldPrice": 129,
+      "description": "Build apps on top of large language models: prompting, embeddings, retrieval and evaluation.",
+      "students": 3100,
+      "updated": "2026-11",
+      "language": "English",
+      "exercises": 60,
+      "projects": 4,
+      "outcomes": [
+        "How LLMs work",
+        "Prompt design patterns",
+        "Embeddings and vector search",
+        "Retrieval-augmented generation",
+        "Evaluating LLM outputs",
+        "Shipping an AI feature"
+      ],
+      "likes": 636
+    },
+    {
+      "id": 12,
+      "slug": "aws-cloud-fundamentals",
+      "thumbLabel": "AWS",
+      "title": "AWS Cloud Fundamentals",
+      "categoryId": 3,
+      "instructorId": 4,
+      "level": "beginner",
+      "lessons": 30,
+      "hours": 16,
+      "rating": 4.5,
+      "reviewsCount": 450,
+      "price": 39,
+      "oldPrice": 59,
+      "description": "Understand core AWS services, pricing and security, and deploy your first cloud application.",
+      "students": 5400,
+      "updated": "2026-06",
+      "language": "English",
+      "exercises": 45,
+      "projects": 3,
+      "outcomes": [
+        "Cloud concepts and regions",
+        "Compute: EC2 and Lambda",
+        "Storage: S3 and EBS",
+        "Networking with VPC",
+        "IAM and security basics",
+        "Deploying a web app"
+      ],
+      "likes": 99
+    },
+    {
+      "id": 13,
+      "slug": "design-systems-figma",
+      "thumbLabel": "DS",
+      "title": "Design Systems in Figma",
+      "categoryId": 4,
+      "instructorId": 5,
+      "level": "advanced",
+      "lessons": 26,
+      "hours": 14,
+      "rating": 4.8,
+      "reviewsCount": 380,
+      "price": 69,
+      "oldPrice": 99,
+      "description": "Create a scalable design system: tokens, variables, components with variants and documentation.",
+      "students": 4200,
+      "updated": "2026-10",
+      "language": "English",
+      "exercises": 50,
+      "projects": 4,
+      "outcomes": [
+        "Design tokens and variables",
+        "Typography and colour scales",
+        "Components and variants",
+        "Auto layout in depth",
+        "Documentation and handoff",
+        "Maintaining a system"
+      ],
+      "likes": 559
+    },
+    {
+      "id": 14,
+      "slug": "ethical-hacking",
+      "thumbLabel": "SEC",
+      "title": "Ethical Hacking Basics",
+      "categoryId": 5,
+      "instructorId": 8,
+      "level": "intermediate",
+      "lessons": 44,
+      "hours": 26,
+      "rating": 4.7,
+      "reviewsCount": 690,
+      "price": 59,
+      "oldPrice": 89,
+      "description": "Learn how attackers think: reconnaissance, web vulnerabilities and penetration testing in a safe lab.",
+      "students": 8800,
+      "updated": "2026-09",
+      "language": "English",
+      "exercises": 80,
+      "projects": 5,
+      "outcomes": [
+        "Hacking ethics and the law",
+        "Reconnaissance and scanning",
+        "Web vulnerabilities (OWASP Top 10)",
+        "Password attacks and defences",
+        "Network security basics",
+        "Writing a pentest report"
+      ],
+      "likes": 259
+    },
+    {
+      "id": 15,
+      "slug": "unity-game-dev",
+      "thumbLabel": "UNITY",
+      "title": "Unity Game Development with C#",
+      "categoryId": 6,
+      "instructorId": 7,
+      "level": "beginner",
+      "lessons": 56,
+      "hours": 40,
+      "rating": 4.8,
+      "reviewsCount": 980,
+      "price": 59,
+      "oldPrice": 99,
+      "description": "Build three complete 2D and 3D games in Unity while learning C# from scratch.",
+      "students": 11300,
+      "updated": "2026-08",
+      "language": "English",
+      "exercises": 110,
+      "projects": 3,
+      "outcomes": [
+        "C# fundamentals for games",
+        "Unity editor and scenes",
+        "Physics and collisions",
+        "UI, menus and audio",
+        "Building a 3D platformer",
+        "Publishing to itch.io"
+      ],
+      "likes": 78
+    },
+    {
+      "id": 16,
+      "slug": "unreal-engine-5",
+      "thumbLabel": "UE5",
+      "title": "Unreal Engine 5: Blueprints",
+      "categoryId": 6,
+      "instructorId": 7,
+      "level": "intermediate",
+      "lessons": 40,
+      "hours": 30,
+      "rating": 4.6,
+      "reviewsCount": 410,
+      "price": 0,
+      "oldPrice": 0,
+      "description": "Prototype games visually with Blueprints: gameplay logic, animation, AI and level design in UE5.",
+      "students": 6100,
+      "updated": "2026-05",
+      "language": "English",
+      "exercises": 70,
+      "projects": 4,
+      "outcomes": [
+        "Unreal editor tour",
+        "Blueprint visual scripting",
+        "Characters and animation",
+        "Enemy AI behaviour trees",
+        "Level design and lighting",
+        "Packaging your game"
+      ],
+      "likes": 128
+    }
+  ],
+  "t5_instructors": [
+    {
+      "id": 1,
+      "slug": "anna-kovalenko",
+      "name": "Anna Kovalenko",
+      "initials": "AK",
+      "role": "Senior Frontend Engineer",
+      "experienceYears": 9,
+      "bio": "Anna builds large-scale web apps and has taught more than 18,000 students. Her courses focus on practice: every module ends with a small project.",
+      "avatar": "anna-kovalenko"
+    },
+    {
+      "id": 2,
+      "slug": "dmytro-shevchenko",
+      "name": "Dmytro Shevchenko",
+      "initials": "DS",
+      "role": "Lead React Developer",
+      "experienceYears": 8
+    },
+    {
+      "id": 3,
+      "slug": "olena-bondar",
+      "name": "Olena Bondar",
+      "initials": "OB",
+      "role": "Data Scientist",
+      "experienceYears": 7
+    },
+    {
+      "id": 4,
+      "slug": "taras-melnyk",
+      "name": "Taras Melnyk",
+      "initials": "TM",
+      "role": "DevOps Engineer",
+      "experienceYears": 10
+    },
+    {
+      "id": 5,
+      "slug": "iryna-kravets",
+      "name": "Iryna Kravets",
+      "initials": "IK",
+      "role": "Product Designer",
+      "experienceYears": 8
+    },
+    {
+      "id": 6,
+      "slug": "andrii-lysenko",
+      "name": "Andrii Lysenko",
+      "initials": "AL",
+      "role": "Database Engineer",
+      "experienceYears": 11
+    },
+    {
+      "id": 7,
+      "slug": "maksym-hnatiuk",
+      "name": "Maksym Hnatiuk",
+      "initials": "MH",
+      "role": "Senior Unity Developer",
+      "experienceYears": 9
+    },
+    {
+      "id": 8,
+      "slug": "sofiia-romanenko",
+      "name": "Sofiia Romanenko",
+      "initials": "SR",
+      "role": "Security Engineer",
+      "experienceYears": 7
+    }
+  ],
+  "t5_categories": [
+    {
+      "id": 1,
+      "slug": "web-development",
+      "name": "Web Development",
+      "icon": "globe",
+      "coursesCount": 5,
+      "description": "HTML, CSS, JavaScript, React & Node.js"
+    },
+    {
+      "id": 2,
+      "slug": "data-science",
+      "name": "Data Science",
+      "icon": "database",
+      "coursesCount": 4,
+      "description": "Python, Machine Learning, Data Analytics & LLM Applications"
+    },
+    {
+      "id": 3,
+      "slug": "devops-cloud",
+      "name": "DevOps & Cloud",
+      "icon": "code",
+      "coursesCount": 2,
+      "description": "Docker, Kubernetes, CI/CD, Linux & Cloud Platforms"
+    },
+    {
+      "id": 4,
+      "slug": "ui-ux-design",
+      "name": "UI/UX Design",
+      "icon": "pen-tool",
+      "coursesCount": 2,
+      "description": "Figma, Wireframing, Prototyping & Design Systems"
+    },
+    {
+      "id": 5,
+      "slug": "cybersecurity",
+      "name": "Cybersecurity",
+      "icon": "shield",
+      "coursesCount": 1,
+      "description": "Ethical Hacking, Penetration Testing, Network Security"
+    },
+    {
+      "id": 6,
+      "slug": "game-development",
+      "name": "Game Development",
+      "icon": "gamepad",
+      "coursesCount": 2,
+      "description": "Unity, Unreal Engine, C#, 2D & 3D Game Design"
+    }
+  ],
+  "t5_reviews": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "userId": 1,
+      "author": "Maksym R.",
+      "text": "Clear explanations and lots of practice. After the async module everything finally clicked.",
+      "rating": 5,
+      "date": "2026-11-10"
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "userId": 2,
+      "author": "Sofia L.",
+      "text": "Great structure and real projects. I used the final project in my portfolio and got my first job offer.",
+      "rating": 5,
+      "date": "2026-10-24"
+    },
+    {
+      "id": 3,
+      "courseId": 3,
+      "userId": 3,
+      "author": "Dmytro M.",
+      "text": "The projects felt like real work. Three months later I was analysing data at my new job every day.",
+      "rating": 5,
+      "date": "2026-09-18"
+    },
+    {
+      "id": 4,
+      "courseId": 2,
+      "userId": 104,
+      "author": "Olha P.",
+      "text": "Clear explanations and great pacing. The final project tied everything together.",
+      "rating": 5,
+      "date": "2026-03-04"
+    },
+    {
+      "id": 5,
+      "courseId": 2,
+      "userId": 105,
+      "author": "Ivan K.",
+      "text": "Good content, some videos could be shorter, but the exercises are excellent.",
+      "rating": 4,
+      "date": "2026-04-07"
+    },
+    {
+      "id": 6,
+      "courseId": 4,
+      "userId": 106,
+      "author": "Kateryna S.",
+      "text": "Exactly what I needed to switch careers. The mentor answered every question.",
+      "rating": 5,
+      "date": "2026-05-10"
+    },
+    {
+      "id": 7,
+      "courseId": 4,
+      "userId": 107,
+      "author": "Bohdan T.",
+      "text": "Solid course with practical examples. I would like more advanced topics at the end.",
+      "rating": 4,
+      "date": "2026-06-13"
+    },
+    {
+      "id": 8,
+      "courseId": 5,
+      "userId": 108,
+      "author": "Yuliia M.",
+      "text": "Loved the projects — I already use them in my portfolio.",
+      "rating": 5,
+      "date": "2026-07-16"
+    },
+    {
+      "id": 9,
+      "courseId": 5,
+      "userId": 109,
+      "author": "Serhii V.",
+      "text": "Well structured and up to date. Highly recommended for beginners.",
+      "rating": 5,
+      "date": "2026-08-19"
+    },
+    {
+      "id": 10,
+      "courseId": 6,
+      "userId": 110,
+      "author": "Olha P.",
+      "text": "Clear explanations and great pacing. The final project tied everything together.",
+      "rating": 5,
+      "date": "2026-09-22"
+    },
+    {
+      "id": 11,
+      "courseId": 6,
+      "userId": 111,
+      "author": "Ivan K.",
+      "text": "Good content, some videos could be shorter, but the exercises are excellent.",
+      "rating": 4,
+      "date": "2026-10-25"
+    },
+    {
+      "id": 12,
+      "courseId": 7,
+      "userId": 112,
+      "author": "Kateryna S.",
+      "text": "Exactly what I needed to switch careers. The mentor answered every question.",
+      "rating": 5,
+      "date": "2026-02-01"
+    },
+    {
+      "id": 13,
+      "courseId": 7,
+      "userId": 113,
+      "author": "Bohdan T.",
+      "text": "Solid course with practical examples. I would like more advanced topics at the end.",
+      "rating": 4,
+      "date": "2026-03-04"
+    },
+    {
+      "id": 14,
+      "courseId": 8,
+      "userId": 114,
+      "author": "Yuliia M.",
+      "text": "Loved the projects — I already use them in my portfolio.",
+      "rating": 5,
+      "date": "2026-04-07"
+    },
+    {
+      "id": 15,
+      "courseId": 8,
+      "userId": 115,
+      "author": "Serhii V.",
+      "text": "Well structured and up to date. Highly recommended for beginners.",
+      "rating": 5,
+      "date": "2026-05-10"
+    },
+    {
+      "id": 16,
+      "courseId": 9,
+      "userId": 116,
+      "author": "Olha P.",
+      "text": "Clear explanations and great pacing. The final project tied everything together.",
+      "rating": 5,
+      "date": "2026-06-13"
+    },
+    {
+      "id": 17,
+      "courseId": 9,
+      "userId": 117,
+      "author": "Ivan K.",
+      "text": "Good content, some videos could be shorter, but the exercises are excellent.",
+      "rating": 4,
+      "date": "2026-07-16"
+    },
+    {
+      "id": 18,
+      "courseId": 10,
+      "userId": 118,
+      "author": "Kateryna S.",
+      "text": "Exactly what I needed to switch careers. The mentor answered every question.",
+      "rating": 5,
+      "date": "2026-08-19"
+    },
+    {
+      "id": 19,
+      "courseId": 10,
+      "userId": 119,
+      "author": "Bohdan T.",
+      "text": "Solid course with practical examples. I would like more advanced topics at the end.",
+      "rating": 4,
+      "date": "2026-09-22"
+    },
+    {
+      "id": 20,
+      "courseId": 11,
+      "userId": 120,
+      "author": "Yuliia M.",
+      "text": "Loved the projects — I already use them in my portfolio.",
+      "rating": 5,
+      "date": "2026-10-25"
+    },
+    {
+      "id": 21,
+      "courseId": 11,
+      "userId": 121,
+      "author": "Serhii V.",
+      "text": "Well structured and up to date. Highly recommended for beginners.",
+      "rating": 5,
+      "date": "2026-02-01"
+    },
+    {
+      "id": 22,
+      "courseId": 12,
+      "userId": 122,
+      "author": "Olha P.",
+      "text": "Clear explanations and great pacing. The final project tied everything together.",
+      "rating": 5,
+      "date": "2026-03-04"
+    },
+    {
+      "id": 23,
+      "courseId": 12,
+      "userId": 123,
+      "author": "Ivan K.",
+      "text": "Good content, some videos could be shorter, but the exercises are excellent.",
+      "rating": 4,
+      "date": "2026-04-07"
+    },
+    {
+      "id": 24,
+      "courseId": 13,
+      "userId": 124,
+      "author": "Kateryna S.",
+      "text": "Exactly what I needed to switch careers. The mentor answered every question.",
+      "rating": 5,
+      "date": "2026-05-10"
+    },
+    {
+      "id": 25,
+      "courseId": 13,
+      "userId": 125,
+      "author": "Bohdan T.",
+      "text": "Solid course with practical examples. I would like more advanced topics at the end.",
+      "rating": 4,
+      "date": "2026-06-13"
+    },
+    {
+      "id": 26,
+      "courseId": 14,
+      "userId": 126,
+      "author": "Yuliia M.",
+      "text": "Loved the projects — I already use them in my portfolio.",
+      "rating": 5,
+      "date": "2026-07-16"
+    },
+    {
+      "id": 27,
+      "courseId": 14,
+      "userId": 127,
+      "author": "Serhii V.",
+      "text": "Well structured and up to date. Highly recommended for beginners.",
+      "rating": 5,
+      "date": "2026-08-19"
+    },
+    {
+      "id": 28,
+      "courseId": 15,
+      "userId": 128,
+      "author": "Olha P.",
+      "text": "Clear explanations and great pacing. The final project tied everything together.",
+      "rating": 5,
+      "date": "2026-09-22"
+    },
+    {
+      "id": 29,
+      "courseId": 15,
+      "userId": 129,
+      "author": "Ivan K.",
+      "text": "Good content, some videos could be shorter, but the exercises are excellent.",
+      "rating": 4,
+      "date": "2026-10-25"
+    },
+    {
+      "id": 30,
+      "courseId": 16,
+      "userId": 130,
+      "author": "Kateryna S.",
+      "text": "Exactly what I needed to switch careers. The mentor answered every question.",
+      "rating": 5,
+      "date": "2026-02-01"
+    },
+    {
+      "id": 31,
+      "courseId": 16,
+      "userId": 131,
+      "author": "Bohdan T.",
+      "text": "Solid course with practical examples. I would like more advanced topics at the end.",
+      "rating": 4,
+      "date": "2026-03-04"
+    }
+  ],
+  "t5_enrollments": [],
+  "t6_articles": [
+    {
+      "id": 1,
+      "title": "New AI model",
+      "sourceId": 1,
+      "topicId": 1,
+      "date": "2025-09-01",
+      "tags": [
+        "ai",
+        "ml"
+      ],
+      "bookmarked": false
+    },
+    {
+      "id": 2,
+      "title": "Ethics in AI",
+      "sourceId": 2,
+      "topicId": 2,
+      "date": "2025-09-02",
+      "tags": [
+        "ethics"
+      ],
+      "bookmarked": true
+    }
+  ],
+  "t6_sources": [
+    {
+      "id": 1,
+      "name": "AI Times"
+    },
+    {
+      "id": 2,
+      "name": "Tech Daily"
+    }
+  ],
+  "t6_topics": [
+    {
+      "id": 1,
+      "name": "Models"
+    },
+    {
+      "id": 2,
+      "name": "Ethics"
+    }
+  ],
+  "t6_bookmarks": [
+    {
+      "id": 1,
+      "articleId": 2,
+      "userId": 1,
+      "date": "2025-09-03"
+    }
+  ],
+  "t7_tools": [
+    {
+      "id": 1,
+      "name": "Regex Tester",
+      "categoryId": 1,
+      "stars": 120,
+      "tags": [
+        "regex",
+        "testing"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "JSON Formatter",
+      "categoryId": 1,
+      "stars": 220,
+      "tags": [
+        "json",
+        "format"
+      ]
+    }
+  ],
+  "t7_categories": [
+    {
+      "id": 1,
+      "name": "Utilities"
+    },
+    {
+      "id": 2,
+      "name": "Security"
+    }
+  ],
+  "t7_snippets": [
+    {
+      "id": 1,
+      "toolId": 1,
+      "title": "Email regex",
+      "code": "/^\\S+@\\S+\\.\\S+$/"
+    },
+    {
+      "id": 2,
+      "toolId": 2,
+      "title": "Pretty print",
+      "code": "JSON.stringify(obj, null, 2)"
+    }
+  ],
+  "t8_markets": [
+    {
+      "id": 1,
+      "name": "Spot"
+    },
+    {
+      "id": 2,
+      "name": "Futures"
+    }
+  ],
+  "t8_pairs": [
+    {
+      "id": 1,
+      "marketId": 1,
+      "symbol": "BTC/USDT",
+      "price": 64000,
+      "change24h": -0.6
+    },
+    {
+      "id": 2,
+      "marketId": 1,
+      "symbol": "ETH/USDT",
+      "price": 3200,
+      "change24h": 1.1
+    }
+  ],
+  "t8_orders": [
+    {
+      "id": 1,
+      "pairId": 1,
+      "side": "buy",
+      "qty": 0.002,
+      "price": 63500,
+      "status": "filled",
+      "date": "2025-09-04"
+    },
+    {
+      "id": 2,
+      "pairId": 2,
+      "side": "sell",
+      "qty": 0.1,
+      "price": 3250,
+      "status": "open",
+      "date": "2025-09-05"
+    }
+  ],
+  "t8_balances": [
+    {
+      "id": 1,
+      "asset": "USDT",
+      "amount": 1000,
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "asset": "BTC",
+      "amount": 0.01,
+      "userId": 1
+    }
+  ],
+  "t8_trades": [
+    {
+      "id": 1,
+      "orderId": 1,
+      "pairId": 1,
+      "price": 63500,
+      "qty": 0.002,
+      "date": "2025-09-04"
+    }
+  ],
+  "t9_jobs": [
+    {
+      "id": 1,
+      "title": "Frontend Developer",
+      "companyId": 1,
+      "location": "Remote",
+      "salary": 3000,
+      "tags": [
+        "react",
+        "css"
+      ],
+      "date": "2025-08-29"
+    },
+    {
+      "id": 2,
+      "title": "Backend Engineer",
+      "companyId": 2,
+      "location": "Hybrid",
+      "salary": 3500,
+      "tags": [
+        "node",
+        "db"
+      ],
+      "date": "2025-08-30"
+    }
+  ],
+  "t9_companies": [
+    {
+      "id": 1,
+      "name": "Startly"
+    },
+    {
+      "id": 2,
+      "name": "TechNova"
+    }
+  ],
+  "t9_applications": [
+    {
+      "id": 1,
+      "jobId": 1,
+      "name": "Jane",
+      "email": "jane@example.com",
+      "cvUrl": "#",
+      "date": "2025-09-01"
+    }
+  ],
+  "t10_recipes": [
+    {
+      "id": 1,
+      "title": "Pasta Primavera",
+      "time": 25,
+      "calories": 520,
+      "tagIds": [
+        1
+      ],
+      "date": "2025-08-10"
+    },
+    {
+      "id": 2,
+      "title": "Chicken Salad",
+      "time": 15,
+      "calories": 320,
+      "tagIds": [
+        2
+      ],
+      "date": "2025-08-11"
+    }
+  ],
+  "t10_ingredients": [
+    {
+      "id": 1,
+      "name": "Pasta"
+    },
+    {
+      "id": 2,
+      "name": "Chicken"
+    },
+    {
+      "id": 3,
+      "name": "Tomato"
+    }
+  ],
+  "t10_tags": [
+    {
+      "id": 1,
+      "name": "vegetarian"
+    },
+    {
+      "id": 2,
+      "name": "keto"
+    }
+  ],
+  "t10_favorites": [
+    {
+      "id": 1,
+      "recipeId": 2,
+      "userId": 1,
+      "date": "2025-08-12"
+    }
+  ],
+  "t5_modules": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "position": 1,
+      "title": "Getting started",
+      "lessons": 6,
+      "duration": "PT45M",
+      "topics": [
+        "How the web works",
+        "Setting up VS Code and Node.js",
+        "Your first script"
+      ]
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "position": 2,
+      "title": "Core syntax & types",
+      "lessons": 9,
+      "duration": "PT4H10M",
+      "topics": [
+        "Variables: let and const",
+        "Primitive types and objects",
+        "Operators and comparisons"
+      ]
+    },
+    {
+      "id": 3,
+      "courseId": 1,
+      "position": 3,
+      "title": "Functions & closures",
+      "lessons": 8,
+      "duration": "PT5H20M",
+      "topics": [
+        "Function declarations and arrows",
+        "Scope and hoisting",
+        "Closures in practice"
+      ]
+    },
+    {
+      "id": 4,
+      "courseId": 1,
+      "position": 4,
+      "title": "Working with the DOM",
+      "lessons": 10,
+      "duration": "PT6H",
+      "topics": [
+        "Selecting and creating elements",
+        "Events and delegation",
+        "Forms and validation"
+      ]
+    },
+    {
+      "id": 5,
+      "courseId": 1,
+      "position": 5,
+      "title": "Asynchronous JavaScript",
+      "lessons": 9,
+      "duration": "PT6H40M",
+      "topics": [
+        "The event loop",
+        "Promises",
+        "async / await and error handling"
+      ]
+    },
+    {
+      "id": 6,
+      "courseId": 1,
+      "position": 6,
+      "title": "Modules & tooling",
+      "lessons": 7,
+      "duration": "PT4H30M",
+      "topics": [
+        "ES modules",
+        "npm and Vite",
+        "Linting with ESLint"
+      ]
+    },
+    {
+      "id": 7,
+      "courseId": 1,
+      "position": 7,
+      "title": "Working with REST APIs",
+      "lessons": 8,
+      "duration": "PT7H",
+      "topics": [
+        "fetch and axios",
+        "CRUD with json-server",
+        "Loading and error states"
+      ]
+    },
+    {
+      "id": 8,
+      "courseId": 1,
+      "position": 8,
+      "title": "Final project",
+      "lessons": 7,
+      "duration": "PT8H5M",
+      "topics": [
+        "Planning the app",
+        "Building the UI",
+        "Deploying to GitHub Pages"
+      ]
+    },
+    {
+      "id": 9,
+      "courseId": 2,
+      "position": 1,
+      "title": "React fundamentals and JSX",
+      "lessons": 19,
+      "duration": "PT12H45M",
+      "topics": [
+        "React fundamentals and JSX: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 10,
+      "courseId": 2,
+      "position": 2,
+      "title": "Hooks and state management",
+      "lessons": 19,
+      "duration": "PT12H45M",
+      "topics": [
+        "Hooks and state management: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 11,
+      "courseId": 2,
+      "position": 3,
+      "title": "Routing and data fetching in Next.js",
+      "lessons": 19,
+      "duration": "PT12H45M",
+      "topics": [
+        "Routing and data fetching in Next.js: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 12,
+      "courseId": 2,
+      "position": 4,
+      "title": "Server components and deployment",
+      "lessons": 19,
+      "duration": "PT12H45M",
+      "topics": [
+        "Server components and deployment: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 13,
+      "courseId": 3,
+      "position": 1,
+      "title": "Python and Jupyter basics",
+      "lessons": 13,
+      "duration": "PT9H",
+      "topics": [
+        "Python and Jupyter basics: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 14,
+      "courseId": 3,
+      "position": 2,
+      "title": "pandas Series and DataFrames",
+      "lessons": 13,
+      "duration": "PT9H",
+      "topics": [
+        "pandas Series and DataFrames: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 15,
+      "courseId": 3,
+      "position": 3,
+      "title": "Cleaning and transforming data",
+      "lessons": 13,
+      "duration": "PT9H",
+      "topics": [
+        "Cleaning and transforming data: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 16,
+      "courseId": 3,
+      "position": 4,
+      "title": "Visualisation with matplotlib",
+      "lessons": 13,
+      "duration": "PT9H",
+      "topics": [
+        "Visualisation with matplotlib: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 17,
+      "courseId": 4,
+      "position": 1,
+      "title": "Containers and images",
+      "lessons": 10,
+      "duration": "PT7H",
+      "topics": [
+        "Containers and images: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 18,
+      "courseId": 4,
+      "position": 2,
+      "title": "Docker Compose",
+      "lessons": 10,
+      "duration": "PT7H",
+      "topics": [
+        "Docker Compose: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 19,
+      "courseId": 4,
+      "position": 3,
+      "title": "Kubernetes pods and services",
+      "lessons": 10,
+      "duration": "PT7H",
+      "topics": [
+        "Kubernetes pods and services: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 20,
+      "courseId": 4,
+      "position": 4,
+      "title": "CI/CD pipelines",
+      "lessons": 10,
+      "duration": "PT7H",
+      "topics": [
+        "CI/CD pipelines: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 21,
+      "courseId": 5,
+      "position": 1,
+      "title": "UX research and personas",
+      "lessons": 11,
+      "duration": "PT7H30M",
+      "topics": [
+        "UX research and personas: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 22,
+      "courseId": 5,
+      "position": 2,
+      "title": "Wireframes and user flows",
+      "lessons": 11,
+      "duration": "PT7H30M",
+      "topics": [
+        "Wireframes and user flows: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 23,
+      "courseId": 5,
+      "position": 3,
+      "title": "High-fidelity UI in Figma",
+      "lessons": 11,
+      "duration": "PT7H30M",
+      "topics": [
+        "High-fidelity UI in Figma: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 24,
+      "courseId": 5,
+      "position": 4,
+      "title": "Prototyping and usability testing",
+      "lessons": 11,
+      "duration": "PT7H30M",
+      "topics": [
+        "Prototyping and usability testing: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 25,
+      "courseId": 6,
+      "position": 1,
+      "title": "SELECT, WHERE and ORDER BY",
+      "lessons": 9,
+      "duration": "PT6H",
+      "topics": [
+        "SELECT, WHERE and ORDER BY: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 26,
+      "courseId": 6,
+      "position": 2,
+      "title": "Joins and aggregations",
+      "lessons": 9,
+      "duration": "PT6H",
+      "topics": [
+        "Joins and aggregations: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 27,
+      "courseId": 6,
+      "position": 3,
+      "title": "Indexes and performance",
+      "lessons": 9,
+      "duration": "PT6H",
+      "topics": [
+        "Indexes and performance: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 28,
+      "courseId": 6,
+      "position": 4,
+      "title": "Transactions and constraints",
+      "lessons": 9,
+      "duration": "PT6H",
+      "topics": [
+        "Transactions and constraints: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 29,
+      "courseId": 7,
+      "position": 1,
+      "title": "Types, interfaces and unions",
+      "lessons": 9,
+      "duration": "PT5H30M",
+      "topics": [
+        "Types, interfaces and unions: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 30,
+      "courseId": 7,
+      "position": 2,
+      "title": "Generics and utility types",
+      "lessons": 9,
+      "duration": "PT5H30M",
+      "topics": [
+        "Generics and utility types: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 31,
+      "courseId": 7,
+      "position": 3,
+      "title": "Narrowing and type guards",
+      "lessons": 9,
+      "duration": "PT5H30M",
+      "topics": [
+        "Narrowing and type guards: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 32,
+      "courseId": 7,
+      "position": 4,
+      "title": "Typing DOM and API calls",
+      "lessons": 9,
+      "duration": "PT5H30M",
+      "topics": [
+        "Typing DOM and API calls: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 33,
+      "courseId": 8,
+      "position": 1,
+      "title": "Node.js runtime and npm",
+      "lessons": 12,
+      "duration": "PT8H30M",
+      "topics": [
+        "Node.js runtime and npm: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 34,
+      "courseId": 8,
+      "position": 2,
+      "title": "Express routing and middleware",
+      "lessons": 12,
+      "duration": "PT8H30M",
+      "topics": [
+        "Express routing and middleware: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 35,
+      "courseId": 8,
+      "position": 3,
+      "title": "Validation and error handling",
+      "lessons": 12,
+      "duration": "PT8H30M",
+      "topics": [
+        "Validation and error handling: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 36,
+      "courseId": 8,
+      "position": 4,
+      "title": "JWT authentication",
+      "lessons": 12,
+      "duration": "PT8H30M",
+      "topics": [
+        "JWT authentication: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 37,
+      "courseId": 9,
+      "position": 1,
+      "title": "Semantic HTML structure",
+      "lessons": 5,
+      "duration": "PT2H",
+      "topics": [
+        "Semantic HTML structure: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 38,
+      "courseId": 9,
+      "position": 2,
+      "title": "Text, images and links",
+      "lessons": 5,
+      "duration": "PT2H",
+      "topics": [
+        "Text, images and links: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 39,
+      "courseId": 9,
+      "position": 3,
+      "title": "CSS selectors and the box model",
+      "lessons": 5,
+      "duration": "PT2H",
+      "topics": [
+        "CSS selectors and the box model: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 40,
+      "courseId": 9,
+      "position": 4,
+      "title": "Flexbox and Grid layouts",
+      "lessons": 5,
+      "duration": "PT2H",
+      "topics": [
+        "Flexbox and Grid layouts: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 41,
+      "courseId": 10,
+      "position": 1,
+      "title": "Regression and classification",
+      "lessons": 18,
+      "duration": "PT14H30M",
+      "topics": [
+        "Regression and classification: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 42,
+      "courseId": 10,
+      "position": 2,
+      "title": "Model evaluation and validation",
+      "lessons": 18,
+      "duration": "PT14H30M",
+      "topics": [
+        "Model evaluation and validation: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 43,
+      "courseId": 10,
+      "position": 3,
+      "title": "Trees, forests and boosting",
+      "lessons": 18,
+      "duration": "PT14H30M",
+      "topics": [
+        "Trees, forests and boosting: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 44,
+      "courseId": 10,
+      "position": 4,
+      "title": "Clustering and dimensionality reduction",
+      "lessons": 18,
+      "duration": "PT14H30M",
+      "topics": [
+        "Clustering and dimensionality reduction: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 45,
+      "courseId": 11,
+      "position": 1,
+      "title": "How LLMs work",
+      "lessons": 8,
+      "duration": "PT4H30M",
+      "topics": [
+        "How LLMs work: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 46,
+      "courseId": 11,
+      "position": 2,
+      "title": "Prompt design patterns",
+      "lessons": 8,
+      "duration": "PT4H30M",
+      "topics": [
+        "Prompt design patterns: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 47,
+      "courseId": 11,
+      "position": 3,
+      "title": "Embeddings and vector search",
+      "lessons": 8,
+      "duration": "PT4H30M",
+      "topics": [
+        "Embeddings and vector search: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 48,
+      "courseId": 11,
+      "position": 4,
+      "title": "Retrieval-augmented generation",
+      "lessons": 8,
+      "duration": "PT4H30M",
+      "topics": [
+        "Retrieval-augmented generation: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 49,
+      "courseId": 12,
+      "position": 1,
+      "title": "Cloud concepts and regions",
+      "lessons": 7,
+      "duration": "PT4H",
+      "topics": [
+        "Cloud concepts and regions: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 50,
+      "courseId": 12,
+      "position": 2,
+      "title": "Compute: EC2 and Lambda",
+      "lessons": 7,
+      "duration": "PT4H",
+      "topics": [
+        "Compute: EC2 and Lambda: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 51,
+      "courseId": 12,
+      "position": 3,
+      "title": "Storage: S3 and EBS",
+      "lessons": 7,
+      "duration": "PT4H",
+      "topics": [
+        "Storage: S3 and EBS: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 52,
+      "courseId": 12,
+      "position": 4,
+      "title": "Networking with VPC",
+      "lessons": 7,
+      "duration": "PT4H",
+      "topics": [
+        "Networking with VPC: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 53,
+      "courseId": 13,
+      "position": 1,
+      "title": "Design tokens and variables",
+      "lessons": 6,
+      "duration": "PT3H30M",
+      "topics": [
+        "Design tokens and variables: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 54,
+      "courseId": 13,
+      "position": 2,
+      "title": "Typography and colour scales",
+      "lessons": 6,
+      "duration": "PT3H30M",
+      "topics": [
+        "Typography and colour scales: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 55,
+      "courseId": 13,
+      "position": 3,
+      "title": "Components and variants",
+      "lessons": 6,
+      "duration": "PT3H30M",
+      "topics": [
+        "Components and variants: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 56,
+      "courseId": 13,
+      "position": 4,
+      "title": "Auto layout in depth",
+      "lessons": 6,
+      "duration": "PT3H30M",
+      "topics": [
+        "Auto layout in depth: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 57,
+      "courseId": 14,
+      "position": 1,
+      "title": "Hacking ethics and the law",
+      "lessons": 11,
+      "duration": "PT6H30M",
+      "topics": [
+        "Hacking ethics and the law: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 58,
+      "courseId": 14,
+      "position": 2,
+      "title": "Reconnaissance and scanning",
+      "lessons": 11,
+      "duration": "PT6H30M",
+      "topics": [
+        "Reconnaissance and scanning: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 59,
+      "courseId": 14,
+      "position": 3,
+      "title": "Web vulnerabilities (OWASP Top 10)",
+      "lessons": 11,
+      "duration": "PT6H30M",
+      "topics": [
+        "Web vulnerabilities (OWASP Top 10): key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 60,
+      "courseId": 14,
+      "position": 4,
+      "title": "Password attacks and defences",
+      "lessons": 11,
+      "duration": "PT6H30M",
+      "topics": [
+        "Password attacks and defences: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 61,
+      "courseId": 15,
+      "position": 1,
+      "title": "C# fundamentals for games",
+      "lessons": 14,
+      "duration": "PT10H",
+      "topics": [
+        "C# fundamentals for games: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 62,
+      "courseId": 15,
+      "position": 2,
+      "title": "Unity editor and scenes",
+      "lessons": 14,
+      "duration": "PT10H",
+      "topics": [
+        "Unity editor and scenes: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 63,
+      "courseId": 15,
+      "position": 3,
+      "title": "Physics and collisions",
+      "lessons": 14,
+      "duration": "PT10H",
+      "topics": [
+        "Physics and collisions: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 64,
+      "courseId": 15,
+      "position": 4,
+      "title": "UI, menus and audio",
+      "lessons": 14,
+      "duration": "PT10H",
+      "topics": [
+        "UI, menus and audio: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 65,
+      "courseId": 16,
+      "position": 1,
+      "title": "Unreal editor tour",
+      "lessons": 10,
+      "duration": "PT7H30M",
+      "topics": [
+        "Unreal editor tour: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 66,
+      "courseId": 16,
+      "position": 2,
+      "title": "Blueprint visual scripting",
+      "lessons": 10,
+      "duration": "PT7H30M",
+      "topics": [
+        "Blueprint visual scripting: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 67,
+      "courseId": 16,
+      "position": 3,
+      "title": "Characters and animation",
+      "lessons": 10,
+      "duration": "PT7H30M",
+      "topics": [
+        "Characters and animation: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    },
+    {
+      "id": 68,
+      "courseId": 16,
+      "position": 4,
+      "title": "Enemy AI behaviour trees",
+      "lessons": 10,
+      "duration": "PT7H30M",
+      "topics": [
+        "Enemy AI behaviour trees: key concepts",
+        "Hands-on exercise",
+        "Quiz and recap"
+      ]
+    }
+  ],
+  "t5_plans": [
+    {
+      "id": "self-paced",
+      "name": "Self-paced",
+      "extra": 0,
+      "description": "Full course access, exercises and certificate.",
+      "features": [
+        "All lessons & projects",
+        "Certificate of completion"
+      ]
+    },
+    {
+      "id": "mentor",
+      "name": "With mentor",
+      "extra": 60,
+      "description": "Everything in Self-paced plus weekly code reviews.",
+      "features": [
+        "Everything in Self-paced",
+        "1:1 mentor reviews · Q&A in 24 h"
+      ]
+    }
+  ],
+  "t5_promocodes": [
+    {
+      "id": 1,
+      "code": "SPRING2026",
+      "discount": 20
+    },
+    {
+      "id": 2,
+      "code": "KPI2026",
+      "discount": 30
+    },
+    {
+      "id": 3,
+      "code": "DEVPATH10",
+      "discount": 10
+    }
+  ]
+}
