@@ -1,6 +1,7 @@
 # DevPath — Online IT Courses Catalog
 
 Course project for «Веб-технології та веб-дизайн» (KPI, ННІ ПСА).
+Reports (title page + links) are submitted separately for each lab (Lab 2 – Lab 4).
 Author: Baibarza Myroslav, KN-43. Topic #5 — **Online IT Courses Catalog**.
 
 - **Lab 1 (Figma):** [DevPath mockup — Desktop 1280 / Mobile 360](https://www.figma.com/design/xkoXdcYgg0KJTDNNr2RqSi/DevPath-%E2%80%94-Lab-1-%E2%80%94-Baibarza-KN-43)
