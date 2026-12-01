@@ -5,7 +5,59 @@ Author: Baibarza Myroslav, KN-43. Topic #5 — **Online IT Courses Catalog**.
 
 - **Lab 1 (Figma):** [DevPath mockup — Desktop 1280 / Mobile 360](https://www.figma.com/design/xkoXdcYgg0KJTDNNr2RqSi/DevPath-%E2%80%94-Lab-1-%E2%80%94-Baibarza-KN-43)
 - **Lab 1 (Figma, final design system used for Lab 3):** [DevPath design — Design System / Desktop 1280 / Mobile 360](https://www.figma.com/design/RAGdVeFqkRtRQjbkp6IavW/Untitled?node-id=0-1)
-- **Lab 2 (HTML & semantics)** and **Lab 3 (SCSS, responsive, 7-1):** this repository, preview: `https://zark6835.github.io/devpath-web-labs/`
+- **Lab 2 (HTML)**, **Lab 3 (SCSS)** and **Lab 4 (JS + API):** this repository (one branch per lab: `lab-2`, `lab-3`, `lab-4`, merged into `main`), preview: https://zark6835.github.io/devpath-web-labs/
+
+## Lab 4 — JS interactivity and API (json-server)
+
+All courses, categories, instructors, modules, reviews, plans and promo codes are loaded at runtime from
+**json-server** (`api/db.json`, collections `t5_*`). Pages ship only static content and skeleton placeholders.
+
+### How to run json-server
+
+```bash
+npm install
+npm run api           # json-server --watch api/db.json --routes api/routes.json --port 5174
+npm run dev:vite      # or everything at once: EJS watch + Vite (5173) + json-server (5174)
+```
+
+API examples: `GET /t5_courses?categoryId=1&level=beginner&_sort=price&_order=asc&_page=1&_limit=6`,
+`GET /t5_courses?q=react`, `GET /t5_reviews?courseId=2`, `POST /t5_enrollments`, `PATCH /t5_courses/3`.
+
+**Live preview (GitHub Pages)** can't run Node, so the production build ships the same `api/db.json` and
+`src/js/api/static-adapter.js` — an axios adapter that implements the json-server query syntax
+(filters, `_gte/_lte/_ne/_like`, `q`, `_sort/_order`, `_page/_limit` + `X-Total-Count`, POST/PATCH).
+Writes are kept in localStorage. Set `VITE_API_URL` at build time to use a real json-server instead.
+
+### Architecture (`src/js`, ES modules + classes, own DOM code)
+
+```
+api/http.js            axios instance (base http client), error interceptor, ?fail=writes demo
+api/static-adapter.js  json-server emulation for the static preview
+api/cache.js           CacheStore — in-memory Map + localStorage, TTL 5 min, invalidated on writes
+api/errors.js          ApiError with user-friendly messages
+services/ItemService.js   generic list/get/create/patch over one resource (uses the cache)
+services/CourseService.js UI state -> json-server params, joins categories & instructors
+core/router.js         HashRouter: #/list?…, #/item/:id, in-page anchors keep working
+ui/ListView.js         list rendering + loading (skeletons) / error (retry) / empty states
+ui/Paginator.js        page buttons with gaps, aria-current
+ui/FormValidator.js    Constraint Validation API + custom messages, aria-invalid, focus first error
+ui/LikeController.js   bonus: optimistic like with rollback
+ui/Toaster.js          aria-live notifications
+ui/templates.js        HTML templates (BEM blocks from Lab 3), escaping, <picture> with WebP srcset
+views/                 HomePage, CatalogPage, CoursePage, EnrollPage
+```
+
+### Checklist
+
+- [x] **Data from json-server via axios**, base client `api/http.js`; classes `ItemService`, `ListView`, `Paginator`
+- [x] **Filter, search and sort** on the catalog (`courses.html#/list?q=&category=&level=&price=&rating=&duration=&sort=&page=`): category (multi), level, price, rating, duration; debounced search; 5 sort orders; active-filter chips. **State lives in the URL hash** — reload, back/forward and shared links restore it
+- [x] **Pagination** — 6 per page, json-server `_page/_limit` + `X-Total-Count`
+- [x] **Form with validation** (enrollment): `required`, `pattern` (names, phone, promo code), `min`/`max` (start date, hours per week), `minlength`/`maxlength` (names, goals with a live counter), `type=email`; the draft is **saved to localStorage** on every change and restored; submit sends **POST** `/t5_enrollments` (also stored in localStorage); promo code checked via `GET /t5_promocodes?code=`
+- [x] **Extra: caching** of GET requests (memory + localStorage, TTL) and **loading / error indicators** — skeletons, `aria-busy`, error state with “Try again”, empty state, toasts
+- [x] **Extra: hash router** without libraries: `courses.html#/list`, `course.html#/item/1`, `enroll.html#/item/1`; old `?id=` links are redirected
+- [x] **Bonus: optimistic like** (heart on every course card and on the course page): the counter changes instantly, `PATCH /t5_courses/:id` runs in the background, on error the UI rolls back and a toast explains why. Demo: open any page with **`?fail=writes`**, e.g. `courses.html?fail=writes#/list`
+
+Allowed libraries only: **axios** (network) and **dayjs** (dates).
 
 ## Lab 3 — SCSS, responsive, 7-1
 
@@ -96,6 +148,7 @@ npm run dev:vite      # EJS -> HTML (watch) + Vite + json-server
 | Script | What it does |
 |--------|--------------|
 | `npm run html` | render `src/views/pages/*.ejs` → `index.html`, `courses.html`, `course.html`, `enroll.html` |
+| `npm run api` | json-server on http://localhost:5174 (`api/db.json`, `api/routes.json`) |
 | `npm run dev:vite` | HTML watch + Vite dev server + json-server |
 | `npm run lint` | ESLint (flat config `eslint.config.js`) |
 | `npm run validate` | html-validate + broken links check |
@@ -116,9 +169,9 @@ scripts/
 src/
   assets/images/     courses/, avatars/  (-400/-800 … .webp + .jpg)
   i18n/              en.json, uk.json
-  js/                main.js, i18n.js (+ api/, core/ from the template)
+  js/                main.js, i18n.js, api/, services/, core/, ui/, views/ (Lab 4, see above)
   styles/            SCSS 7-1 (Lab 3, see above)
   views/
-    partials/        head, header, footer, course-card, picture, breadcrumbs
+    partials/        head, header, footer, breadcrumbs, skeleton, icons, signin-dialog
     pages/           index, courses, course, enroll
 ```
