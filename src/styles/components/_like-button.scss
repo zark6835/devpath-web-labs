@@ -1,0 +1,123 @@
+// =============================================================================
+// Like button (bonus: optimistic update with rollback, see LikeController.js)
+// =============================================================================
+@use "../abstracts" as *;
+
+@keyframes like-pop {
+  40% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-button {
+  @include reset-button;
+  @include flex(row, center, center, "2xs");
+  min-height: rem(32);
+  padding: space("2xs") rem(10);
+  border-radius: radius("full");
+  background-color: color("bg-surface");
+  color: color("text-secondary");
+  box-shadow: shadow("sm");
+  @include typography("caption");
+  @include transition(color, background-color, transform);
+  @include focus-ring;
+
+  &__icon {
+    @include size(16);
+    @include transition(fill, transform);
+  }
+
+  @include hover {
+    color: color("error");
+  }
+
+  &[aria-pressed="true"] {
+    color: color("error");
+
+    .like-button__icon {
+      fill: currentcolor;
+    }
+  }
+
+  &--pop .like-button__icon {
+    @include motion-safe {
+      animation: like-pop duration("base") $ease-out;
+    }
+  }
+
+  &[aria-busy="true"] {
+    opacity: 0.8;
+  }
+}
+
+// on the card: floating over the cover, above the stretched title link
+.course-card__like {
+  position: absolute;
+  top: space("md");
+  left: space("md");
+  z-index: z("sticky");
+}
+
+// on the course page: full-width secondary button
+.purchase__like {
+  width: 100%;
+  min-height: rem(48);
+  gap: space("xs");
+  border: 1.5px solid color("brand-primary");
+  color: color("brand-primary");
+  box-shadow: none;
+  @include typography("button");
+
+  @include hover {
+    background-color: color("brand-tint");
+    color: color("brand-primary-hover");
+  }
+
+  &[aria-pressed="true"] {
+    color: color("brand-primary");
+
+    .like-button__icon {
+      color: color("error");
+    }
+  }
+
+  &::before {
+    content: "Add to favorites";
+  }
+
+  &[aria-pressed="true"]::before {
+    content: "In favorites";
+  }
+
+  .like-button__icon {
+    order: -1;
+    @include size(20);
+  }
+
+  .like-button__count {
+    color: color("text-secondary");
+    font-weight: 500;
+
+    &::before {
+      content: "· ";
+    }
+  }
+}
+
+.enroll-form__draft {
+  @include typography("xs");
+  color: color("text-secondary");
+
+  &:empty {
+    display: none;
+  }
+}
+
+.instructor__initials {
+  @include size(72);
+  @include typography("h4");
+}

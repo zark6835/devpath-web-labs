@@ -27,7 +27,8 @@ for (const page of pages) {
       errors.push(`${page}: missing file ${url}`);
       continue;
     }
-    if (hash && html[target] && !ids(target).has(hash)) {
+    // "#/list?…" and "#/item/1" are hash-router routes, not element ids
+    if (hash && !hash.startsWith("/") && html[target] && !ids(target).has(hash)) {
       errors.push(`${page}: missing anchor #${hash} in ${target}`);
     }
   }

@@ -3,9 +3,9 @@
 <% items.forEach((item, i) => { const last = i === items.length - 1; %>
     <li class="breadcrumbs__item">
 <% if (last) { %>
-      <span class="breadcrumbs__current" aria-current="page" <%- item.key ? i18n(item.key) : "" %>><%= item.label %></span>
+      <span class="breadcrumbs__current" aria-current="page" <%- item.key ? i18n(item.key) : "" %><%- item.bind ? ` data-bind="${item.bind}"` : "" %>><%= item.label %></span>
 <% } else { %>
-      <a class="breadcrumbs__link" href="<%= item.href %>" <%- item.key ? i18n(item.key) : "" %>><%= item.label %></a>
+      <a class="breadcrumbs__link" href="<%= item.href %>" <%- item.key ? i18n(item.key) : "" %><%- item.bind ? ` data-bind="${item.bind}"` : "" %>><%= item.label %></a>
       <%- icon('chevron-right', 'breadcrumbs__sep') %>
 <% } %>
     </li>

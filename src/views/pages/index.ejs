@@ -25,7 +25,7 @@
           <p class="popular-tags__label" id="popular-tags-label" <%- i18n('home.hero.popular') %>><%= t('home.hero.popular') %></p>
           <ul class="popular-tags__list" role="list" aria-labelledby="popular-tags-label">
 <% ['Python', 'JavaScript', 'Figma', 'Machine Learning'].forEach((tag) => { %>
-            <li><a class="chip" href="./courses.html?q=<%= encodeURIComponent(tag) %>"><%= tag %></a></li>
+            <li><a class="chip" href="./courses.html#/list?q=<%= encodeURIComponent(tag) %>"><%= tag %></a></li>
 <% }) %>
           </ul>
         </div>
@@ -54,20 +54,10 @@
             <span <%- i18n('home.categories.all') %>><%= t('home.categories.all') %></span> <%- icon('arrow-right', 'button__icon') %>
           </a>
         </header>
-        <ul class="categories__list reveal" role="list">
-<% categories.forEach((category) => { %>
-          <li class="categories__item">
-            <a class="category-card" href="./courses.html?category=<%= category.slug %>">
-              <span class="category-card__icon icon-tile"><%- icon(category.icon) %></span>
-              <span class="category-card__text">
-                <span class="category-card__name"><%= category.name %></span>
-                <span class="category-card__desc"><%= category.description %></span>
-              </span>
-              <span class="category-card__count"><%= category.coursesCount %> <span <%- i18n('common.courses') %>><%= t('common.courses') %></span></span>
-              <%- icon('chevron-right', 'category-card__arrow') %>
-            </a>
-          </li>
-<% }) %>
+        <ul class="categories__list" role="list" data-list="categories" aria-busy="true">
+<% for (let i = 0; i < 6; i++) { %>
+          <li class="categories__item"><%- include('../partials/skeleton', { type: 'row' }) %></li>
+<% } %>
         </ul>
       </div>
     </section>
@@ -83,12 +73,10 @@
             <span <%- i18n('home.popular.all') %>><%= t('home.popular.all') %></span> <%- icon('arrow-right', 'button__icon') %>
           </a>
         </header>
-        <ul class="popular__list course-list" role="list">
-<% popular.forEach((course) => { %>
-          <li class="course-list__item">
-            <%- include('../partials/course-card', { course, sizes: '(min-width: 1280px) 340px, (min-width: 768px) 45vw, calc(100vw - 48px)' }) %>
-          </li>
-<% }) %>
+        <ul class="popular__list course-list" role="list" data-list="popular" aria-busy="true">
+<% for (let i = 0; i < 3; i++) { %>
+          <li class="course-list__item"><%- include('../partials/skeleton') %></li>
+<% } %>
         </ul>
       </div>
     </section>
@@ -128,12 +116,10 @@
             <span <%- i18n('home.reviews.summary') %>><%= t('home.reviews.summary') %></span>
           </p>
         </header>
-        <ul class="testimonials__list reveal" role="list">
-<% reviews.forEach((r) => { %>
-          <li class="testimonials__item">
-            <%- include('../partials/review-card', { review: r, caption: r.course.title }) %>
-          </li>
-<% }) %>
+        <ul class="testimonials__list" role="list" data-list="reviews" aria-busy="true">
+<% for (let i = 0; i < 3; i++) { %>
+          <li class="testimonials__item"><%- include('../partials/skeleton', { type: 'review' }) %></li>
+<% } %>
         </ul>
       </div>
     </section>

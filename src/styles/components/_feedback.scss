@@ -1,0 +1,235 @@
+// =============================================================================
+// Lab 4 feedback UI: skeleton loaders, empty / error / success states, toasts
+// =============================================================================
+@use "../abstracts" as *;
+
+// --- Skeleton loaders ---------------------------------------------------------------------
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  display: block;
+  height: rem(14);
+  border-radius: radius("sm");
+  background: linear-gradient(
+      90deg,
+      color("border-default") 0%,
+      blend(color("border-default"), color("bg-surface"), 40%) 50%,
+      color("border-default") 100%
+    )
+    0 0 / 200% 100%;
+
+  @include motion-safe {
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  &--media {
+    height: auto;
+    aspect-ratio: 344 / 184;
+    border-radius: radius("md");
+  }
+
+  &--preview {
+    width: 100%;
+    max-width: rem(482);
+    border-radius: radius("xl");
+  }
+
+  &--thumb {
+    aspect-ratio: 344 / 184;
+    height: auto;
+  }
+
+  &--badge {
+    width: rem(110);
+    height: rem(24);
+    border-radius: radius("full");
+  }
+
+  &--title {
+    width: 80%;
+    height: rem(22);
+  }
+
+  &--heading {
+    width: 90%;
+    height: rem(44);
+  }
+
+  &--text {
+    width: 100%;
+  }
+
+  &--short {
+    width: 55%;
+  }
+
+  &--tile {
+    @include size(48);
+    flex-shrink: 0;
+    border-radius: radius("md");
+  }
+
+  &--block {
+    height: rem(220);
+    border-radius: radius("xl");
+  }
+}
+
+.skeleton-card {
+  @include flex-column("sm");
+  height: 100%;
+  padding: space("xs") space("xs") space("lg");
+  @include surface("lg", "border-default", null);
+
+  > .skeleton:not(.skeleton--media) {
+    margin-inline: space("xs");
+  }
+
+  &--row {
+    flex-direction: row;
+    align-items: center;
+    gap: space("md");
+    padding: rem(18) rem(20);
+
+    > .skeleton {
+      margin: 0;
+    }
+  }
+
+  &--review {
+    padding: space("lg");
+    min-height: rem(180);
+
+    > .skeleton {
+      margin: 0;
+    }
+  }
+}
+
+.skeleton-stack {
+  @include flex-column("md");
+  width: 100%;
+}
+
+// --- Empty / error / success states ----------------------------------------------------------
+.list-state {
+  grid-column: 1 / -1;
+}
+
+.state {
+  @include flex-column("sm", center);
+  padding: space("2xl") space("lg");
+  border: 1px dashed color("border-strong");
+  border-radius: radius("xl");
+  background-color: color("bg-surface");
+  text-align: center;
+
+  &__icon {
+    @include flex-center;
+    @include circle(48);
+    background-color: color("brand-tint");
+    color: color("brand-primary");
+  }
+
+  &__title {
+    @include typography("h4");
+  }
+
+  &__text {
+    max-width: rem(440);
+    @include typography("body-sm");
+    color: color("text-secondary");
+  }
+
+  &__actions {
+    @include flex(row, center, center, "sm", wrap);
+    margin-top: space("xs");
+  }
+
+  &--error {
+    border-color: fade("error", 40%);
+
+    .state__icon {
+      background-color: color("error-tint");
+      color: color("error");
+    }
+  }
+
+  &--success {
+    border-style: solid;
+    border-color: color("success-tint");
+
+    .state__icon {
+      background-color: color("success-tint");
+      color: color("success");
+    }
+  }
+}
+
+// --- Toasts ------------------------------------------------------------------------------------
+.toaster {
+  position: fixed;
+  right: space("md");
+  bottom: space("md");
+  left: space("md");
+  z-index: z("skip-link");
+  @include flex-column("xs", center);
+  pointer-events: none;
+
+  @include respond("md") {
+    left: auto;
+    align-items: flex-end;
+  }
+}
+
+.toast {
+  max-width: rem(420);
+  padding: space("sm") space("md");
+  border-radius: radius("md");
+  background-color: color("text-primary");
+  color: color("text-on-brand");
+  box-shadow: shadow("lg");
+  @include typography("body-sm-strong");
+  animation: slide-in-up duration("base") $ease-out both;
+
+  &--success {
+    background-color: color("success");
+  }
+
+  &--error {
+    background-color: color("error");
+  }
+
+  &--leaving {
+    animation: fade-out duration("base") $ease-out both;
+  }
+}
+
+// --- Busy regions ----------------------------------------------------------------------------
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+.course.is-loading > :not(.course-hero) {
+  opacity: 0.6;
+}
+
+.field__counter {
+  text-align: right;
+}
+
+.stars__empty {
+  color: color("border-strong");
+}
+
+.course-error {
+  padding-bottom: space("2xl");
+}

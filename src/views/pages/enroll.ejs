@@ -1,20 +1,20 @@
 <%- include('../partials/head') %>
-<% const c = course; const selected = plans[0]; %>
   <main class="main" id="main" tabindex="-1">
 
     <header class="page-head hero">
       <div class="page-head__inner container">
         <%- include('../partials/breadcrumbs', { items: [
           { label: t('nav.home'), key: 'nav.home', href: './index.html' },
-          { label: t('nav.courses'), key: 'nav.courses', href: './courses.html' },
-          { label: 'Modern JavaScript', href: `./course.html?id=${c.id}` },
+          { label: t('nav.courses'), key: 'nav.courses', href: './courses.html#/list' },
+          { label: t('enroll.courseCrumb'), href: './course.html#/item/1', bind: 'crumb-course' },
           { label: t('enroll.crumb'), key: 'enroll.crumb' }
         ] }) %>
-        <h1 class="page-head__title" <%- i18n('enroll.title') %>><%= t('enroll.title') %></h1>
+        <h1 class="page-head__title"><span <%- i18n('enroll.titlePrefix') %>><%= t('enroll.titlePrefix') %></span> <span data-bind="course-title">…</span></h1>
         <p class="page-head__lead" <%- i18n('enroll.lead') %>><%= t('enroll.lead') %></p>
       </div>
     </header>
 
+    <!-- Course, plans and promo codes come from the API (src/js/views/enroll.js): enroll.html#/item/:id -->
     <div class="enroll container">
      <div class="enroll__layout">
       <section class="enroll__main" aria-labelledby="enroll-form-title">
@@ -22,20 +22,23 @@
         <h2 class="visually-hidden" id="enroll-form-title" <%- i18n('enroll.formTitle') %>><%= t('enroll.formTitle') %></h2>
 
         <h3 class="visually-hidden" <%- i18n('enroll.stepsLabel') %>><%= t('enroll.stepsLabel') %></h3>
-        <ol class="enroll__steps steps">
+        <ol class="enroll__steps steps" data-bind="steps">
 <% [['course', 'done'], ['details', 'current'], ['confirmation', '']].forEach(([step, state], i) => { %>
           <li class="steps__item<%= state ? ` steps__item--${state}` : '' %>"<%- state === 'current' ? ' aria-current="step"' : '' %>>
             <span class="steps__number" aria-hidden="true"><% if (state === 'done') { %><%- icon('check') %><% } else { %><%= i + 1 %><% } %></span>
             <span class="steps__text">
               <span class="steps__label" <%- i18n(`enroll.steps.${step}`) %>><%= t(`enroll.steps.${step}`) %></span>
-              <span class="steps__hint" <%- i18n(`enroll.stepHints.${step}`) %>><%= t(`enroll.stepHints.${step}`) %></span>
+              <span class="steps__hint"<%- step === 'course' ? ' data-bind="course-title"' : ` ${i18n(`enroll.stepHints.${step}`)}` %>><%= step === 'course' ? '…' : t(`enroll.stepHints.${step}`) %></span>
             </span>
           </li>
 <% }) %>
         </ol>
 
-        <form class="enroll-form" id="enroll-form" action="./enroll.html" method="get" autocomplete="on">
-          <input type="hidden" name="course" value="<%= c.id %>" />
+        <div class="enroll__success" data-bind="success" tabindex="-1" hidden></div>
+
+        <form class="enroll-form" id="enroll-form" action="./enroll.html" method="post" novalidate data-form="enroll">
+          <input type="hidden" name="courseId" value="" />
+          <p class="enroll-form__draft" data-bind="draft" role="status" aria-live="polite"></p>
 
           <fieldset class="enroll-form__group">
             <legend class="enroll-form__legend" <%- i18n('enroll.personal') %>><%= t('enroll.personal') %></legend>
@@ -43,13 +46,17 @@
             <div class="enroll-form__row">
               <div class="field">
                 <label class="field__label" for="first-name" <%- i18n('enroll.firstName') %>><%= t('enroll.firstName') %></label>
-                <input class="field__input input" id="first-name" name="firstName" type="text"
-                       autocomplete="given-name" required placeholder="Anna" />
+                <input class="field__input input" id="first-name" name="firstName" type="text" autocomplete="given-name"
+                       required minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+" placeholder="Anna"
+                       aria-describedby="first-name-error" />
+                <p class="field__error" id="first-name-error" data-error-for="firstName" hidden></p>
               </div>
               <div class="field">
                 <label class="field__label" for="last-name" <%- i18n('enroll.lastName') %>><%= t('enroll.lastName') %></label>
-                <input class="field__input input" id="last-name" name="lastName" type="text"
-                       autocomplete="family-name" required placeholder="Kovalenko" />
+                <input class="field__input input" id="last-name" name="lastName" type="text" autocomplete="family-name"
+                       required minlength="2" maxlength="40" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+" placeholder="Kovalenko"
+                       aria-describedby="last-name-error" />
+                <p class="field__error" id="last-name-error" data-error-for="lastName" hidden></p>
               </div>
             </div>
 
@@ -57,40 +64,27 @@
               <div class="field field--icon">
                 <label class="field__label" for="email" <%- i18n('enroll.email') %>><%= t('enroll.email') %></label>
                 <%- icon('mail', 'field__icon') %>
-                <input class="field__input input" id="email" name="email" type="email" autocomplete="email"
-                       required placeholder="you@example.com" aria-describedby="email-hint" />
+                <input class="field__input input" id="email" name="email" type="email" autocomplete="email" required maxlength="80"
+                       placeholder="you@example.com" aria-describedby="email-hint email-error" />
                 <p class="field__hint" id="email-hint" <%- i18n('enroll.emailHint') %>><%= t('enroll.emailHint') %></p>
+                <p class="field__error" id="email-error" data-error-for="email" hidden></p>
               </div>
-
               <div class="field">
                 <label class="field__label" for="phone" <%- i18n('enroll.phone') %>><%= t('enroll.phone') %></label>
-                <input class="field__input input" id="phone" name="phone" type="tel" autocomplete="tel"
-                       inputmode="tel" pattern="\+?[0-9 ]{10,16}" placeholder="+380 XX XXX XX XX" aria-describedby="phone-error" />
-                <p class="field__error" id="phone-error" hidden <%- i18n('enroll.phoneError') %>><%= t('enroll.phoneError') %></p>
+                <input class="field__input input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                       pattern="\+?[0-9 \(\)\-]{10,18}" maxlength="18" placeholder="+380 XX XXX XX XX" aria-describedby="phone-error" />
+                <p class="field__error" id="phone-error" data-error-for="phone" hidden></p>
               </div>
             </div>
           </fieldset>
 
           <fieldset class="enroll-form__group plans">
             <legend class="enroll-form__legend" <%- i18n('enroll.choosePlan') %>><%= t('enroll.choosePlan') %></legend>
-            <div class="plans__list">
-<% plans.forEach((plan, i) => { %>
-              <div class="plan-option">
-                <input class="plan-option__input" type="radio" id="plan-<%= plan.id %>" name="plan" value="<%= plan.id %>"
-                       aria-describedby="plan-<%= plan.id %>-desc"<%= i === 1 ? ' checked' : '' %> required />
-                <label class="plan-option__label" for="plan-<%= plan.id %>">
-                  <span class="plan-option__name" <%- i18n(`enroll.plans.${plan.id}`) %>><%= plan.name %></span>
-                  <data class="plan-option__price" value="<%= plan.price %>"><%= money(plan.price) %></data>
-                </label>
-                <p class="plan-option__desc" id="plan-<%= plan.id %>-desc" <%- i18n(`enroll.plans.${plan.id}Desc`) %>><%= plan.description %></p>
-                <ul class="plan-option__features checklist checklist--small" role="list">
-<% (i === 0 ? ['allLessons', 'certificate'] : ['everything', 'mentor']).forEach((f) => { %>
-                  <li class="checklist__item" <%- i18n(`enroll.planFeatures.${f}`) %>><%= t(`enroll.planFeatures.${f}`) %></li>
-<% }) %>
-                </ul>
-              </div>
-<% }) %>
+            <div class="plans__list" data-list="plans" aria-busy="true">
+              <%- include('../partials/skeleton', { type: 'review' }) %>
+              <%- include('../partials/skeleton', { type: 'review' }) %>
             </div>
+            <p class="field__error" data-error-for="plan" hidden></p>
           </fieldset>
 
           <fieldset class="enroll-form__group">
@@ -111,34 +105,41 @@
             <div class="enroll-form__row">
               <div class="field">
                 <label class="field__label" for="start" <%- i18n('enroll.start') %>><%= t('enroll.start') %></label>
-                <select class="select" id="start" name="start">
-                  <option value="2026-12-01">December 1, 2026</option>
-                  <option value="2027-01-12">January 12, 2027</option>
-                  <option value="2027-02-02">February 2, 2027</option>
-                </select>
+                <input class="field__input input" id="start" name="start" type="date" required aria-describedby="start-error" />
+                <p class="field__error" id="start-error" data-error-for="start" hidden></p>
               </div>
               <div class="field">
-                <label class="field__label" for="schedule" <%- i18n('enroll.schedule') %>><%= t('enroll.schedule') %></label>
-                <select class="select" id="schedule" name="schedule">
-<% ['evenings', 'mornings', 'weekends'].forEach((v) => { %>
-                  <option value="<%= v %>" <%- i18n(`enroll.schedules.${v}`) %>><%= t(`enroll.schedules.${v}`) %></option>
-<% }) %>
-                </select>
+                <label class="field__label" for="hours" <%- i18n('enroll.hours') %>><%= t('enroll.hours') %></label>
+                <input class="field__input input" id="hours" name="hours" type="number" inputmode="numeric" required
+                       min="2" max="40" step="1" value="6" aria-describedby="hours-error" />
+                <p class="field__error" id="hours-error" data-error-for="hours" hidden></p>
               </div>
             </div>
 
             <div class="field">
+              <label class="field__label" for="schedule" <%- i18n('enroll.schedule') %>><%= t('enroll.schedule') %></label>
+              <select class="select" id="schedule" name="schedule">
+<% ['evenings', 'mornings', 'weekends'].forEach((v) => { %>
+                <option value="<%= v %>" <%- i18n(`enroll.schedules.${v}`) %>><%= t(`enroll.schedules.${v}`) %></option>
+<% }) %>
+              </select>
+            </div>
+
+            <div class="field">
               <label class="field__label" for="goals" <%- i18n('enroll.goals') %>><%= t('enroll.goals') %></label>
-              <textarea class="field__input input textarea" id="goals" name="goals" rows="4"
-                        placeholder="<%= t('enroll.goalsPlaceholder') %>" data-i18n-attr="placeholder:enroll.goalsPlaceholder"></textarea>
+              <textarea class="field__input input textarea" id="goals" name="goals" rows="4" maxlength="300"
+                        placeholder="<%= t('enroll.goalsPlaceholder') %>" data-i18n-attr="placeholder:enroll.goalsPlaceholder"
+                        aria-describedby="goals-counter"></textarea>
+              <p class="field__hint field__counter" id="goals-counter" data-bind="counter" aria-live="polite">0 / 300</p>
             </div>
           </fieldset>
 
           <div class="enroll-form__agree">
             <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="terms" name="terms" value="accepted" required />
+              <input class="checkbox__input" type="checkbox" id="terms" name="terms" value="accepted" required aria-describedby="terms-error" />
               <label class="checkbox__label" for="terms" <%- i18n('enroll.terms') %>><%= t('enroll.terms') %></label>
             </div>
+            <p class="field__error" id="terms-error" data-error-for="terms" hidden></p>
             <div class="checkbox">
               <input class="checkbox__input" type="checkbox" id="news" name="news" value="yes" />
               <label class="checkbox__label" for="news" <%- i18n('enroll.news') %>><%= t('enroll.news') %></label>
@@ -146,11 +147,11 @@
           </div>
 
           <div class="enroll-form__actions">
-            <a class="enroll-form__back button button--ghost" href="./course.html?id=<%= c.id %>">
+            <a class="enroll-form__back button button--ghost" href="./course.html#/item/1" data-bind="course-link">
               <%- icon('arrow-left', 'button__icon') %> <span <%- i18n('enroll.back') %>><%= t('enroll.back') %></span>
             </a>
             <p class="enroll-form__note"><%- icon('lock') %> <span <%- i18n('enroll.demo') %>><%= t('enroll.demo') %></span></p>
-            <button class="enroll-form__submit button button--primary" type="submit">
+            <button class="enroll-form__submit button button--primary" type="submit" data-bind="submit">
               <span <%- i18n('enroll.submit') %>><%= t('enroll.submit') %></span> <%- icon('arrow-right', 'button__icon') %>
             </button>
           </div>
@@ -159,18 +160,12 @@
       </section>
 
       <aside class="enroll__aside" aria-labelledby="summary-title">
-        <div class="summary card">
+        <div class="summary card" aria-busy="true" data-bind="summary">
           <h2 class="summary__title" id="summary-title" <%- i18n('enroll.summary') %>><%= t('enroll.summary') %></h2>
 
-          <figure class="summary__course">
-            <%- include('../partials/picture', {
-              name: `courses/${c.slug}`, widths: [400, 800], size: [400, 214], sizes: '104px',
-              alt: t('card.coverAlt').replace('{label}', c.thumbLabel), className: 'summary__thumb', lazy: false
-            }) %>
-            <figcaption class="summary__caption">
-              <a class="summary__course-title" href="./course.html?id=<%= c.id %>"><%= c.title %></a>
-              <span class="summary__author"><%= c.instructor.name %> · <%= c.lessons %> <span <%- i18n('card.lessons') %>><%= t('card.lessons') %></span></span>
-            </figcaption>
+          <figure class="summary__course" data-bind="summary-course">
+            <span class="skeleton summary__thumb skeleton--thumb" aria-hidden="true"></span>
+            <figcaption class="summary__caption"><span class="skeleton skeleton--text" aria-hidden="true"></span></figcaption>
           </figure>
 
           <table class="summary__table">
@@ -178,34 +173,34 @@
             <tbody>
               <tr>
                 <th scope="row" <%- i18n('enroll.coursePrice') %>><%= t('enroll.coursePrice') %></th>
-                <td><data value="<%= c.price %>">$<%= c.price %></data></td>
+                <td data-bind="price">—</td>
               </tr>
               <tr>
-                <th scope="row" <%- i18n('enroll.plan') %>><%= t('enroll.plan') %></th>
-                <td><output form="enroll-form" for="plan-self-paced plan-mentor" name="planSummary"><%= plans[1].name %></output></td>
+                <th scope="row"><span <%- i18n('enroll.plan') %>><%= t('enroll.plan') %></span>: <span data-bind="plan-name">—</span></th>
+                <td data-bind="plan-price">—</td>
               </tr>
-              <tr>
-                <th scope="row" <%- i18n('enroll.discount') %>><%= t('enroll.discount') %></th>
-                <td class="summary__discount"><data value="-20">−$20</data></td>
+              <tr data-bind="discount-row" hidden>
+                <th scope="row"><span <%- i18n('enroll.discount') %>><%= t('enroll.discount') %></span> <span data-bind="promo-code"></span></th>
+                <td class="summary__discount" data-bind="discount">—</td>
               </tr>
             </tbody>
             <tfoot>
               <tr>
                 <th scope="row" <%- i18n('enroll.total') %>><%= t('enroll.total') %></th>
-                <td><output form="enroll-form" name="total">$<%= plans[1].price - 20 %></output></td>
+                <td><output form="enroll-form" name="total" data-bind="total" aria-live="polite">—</output></td>
               </tr>
             </tfoot>
           </table>
 
-          <div class="summary__promo field">
+          <form class="summary__promo field" data-form="promo" novalidate>
             <label class="field__label" for="promo" <%- i18n('enroll.promo') %>><%= t('enroll.promo') %></label>
             <div class="summary__promo-row">
-              <input class="field__input input" id="promo" name="promo" type="text" form="enroll-form" autocomplete="off"
-                     spellcheck="false" aria-describedby="promo-error" placeholder="SPRING2026" />
-              <button class="button button--secondary" type="button" <%- i18n('enroll.apply') %>><%= t('enroll.apply') %></button>
+              <input class="field__input input" id="promo" name="promo" type="text" autocomplete="off" spellcheck="false"
+                     pattern="[A-Za-z0-9]{4,12}" maxlength="12" aria-describedby="promo-error" placeholder="SPRING2026" />
+              <button class="button button--secondary" type="submit" data-bind="promo-apply" <%- i18n('enroll.apply') %>><%= t('enroll.apply') %></button>
             </div>
-            <p class="field__error" id="promo-error" role="alert" hidden <%- i18n('enroll.promoError') %>><%= t('enroll.promoError') %></p>
-          </div>
+            <p class="field__error" id="promo-error" data-error-for="promo" role="alert" hidden></p>
+          </form>
 
           <ul class="summary__includes icon-list" role="list">
             <li class="icon-list__item"><%- icon('award') %> <span <%- i18n('course.inc.certificate') %>><%= t('course.inc.certificate') %></span></li>

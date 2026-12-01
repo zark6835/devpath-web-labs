@@ -17,16 +17,17 @@
 
       <div class="catalog__toolbar toolbar">
         <div class="toolbar__summary">
-          <p class="toolbar__count" role="status" aria-live="polite" <%- i18n('courses.count') %> data-i18n-args='{"from":1,"to":<%= courses.length %>,"total":48}'><%= t('courses.count').replace('{from}', 1).replace('{to}', courses.length).replace('{total}', 48) %></p>
+          <p class="toolbar__count" role="status" aria-live="polite" data-bind="count">Loading courses…</p>
           <p class="toolbar__hint u-hidden-lg-down" <%- i18n('courses.filtered') %>><%= t('courses.filtered') %></p>
         </div>
 
-        <form class="toolbar__form" role="search" action="./courses.html" method="get">
+        <form class="toolbar__form" role="search" action="./courses.html" method="get" data-form="toolbar">
           <div class="toolbar__search field field--icon">
             <label class="visually-hidden" for="catalog-search" <%- i18n('search.label') %>><%= t('search.label') %></label>
             <%- icon('search', 'field__icon') %>
             <input class="input" id="catalog-search" name="q" type="search"
-                   placeholder="<%= t('search.placeholder') %>" data-i18n-attr="placeholder:search.placeholder" />
+                   placeholder="<%= t('search.placeholder') %>" data-i18n-attr="placeholder:search.placeholder"
+                   autocomplete="off" maxlength="60" />
           </div>
           <button class="toolbar__filters-toggle button button--field" type="button"
                   aria-controls="filters" aria-expanded="false">
@@ -36,27 +37,18 @@
             <label class="visually-hidden" for="catalog-sort" <%- i18n('sort.label') %>><%= t('sort.label') %></label>
             <select class="select" id="catalog-sort" name="sort">
 <% ['popular', 'rating', 'newest', 'price-asc', 'price-desc'].forEach((value, i) => { %>
-              <option value="<%= value %>"<%= i === 0 ? ' selected' : '' %> <%- i18n(`sort.${value}`) %>><%= t(`sort.${value}`) %></option>
+              <option value="<%= value %>" <%- i18n(`sort.${value}`) %>><%= t(`sort.${value}`) %></option>
 <% }) %>
             </select>
           </div>
           <button class="toolbar__submit button button--primary visually-hidden" type="submit" <%- i18n('search.short') %>><%= t('search.short') %></button>
         </form>
 
-        <ul class="toolbar__chips" role="list" aria-label="<%= t('filters.active') %>" data-i18n-attr="aria-label:filters.active">
-<% [categories[1].name, t('level.beginner'), '★ 4.5+'].forEach((label) => { %>
-          <li>
-            <button class="chip chip--selected" type="button">
-              <%= label %> <span class="visually-hidden" <%- i18n('filters.remove') %>><%= t('filters.remove') %></span><%- icon('close', 'chip__icon') %>
-            </button>
-          </li>
-<% }) %>
-          <li><button class="toolbar__clear link-button" type="button" <%- i18n('filters.clear') %>><%= t('filters.clear') %></button></li>
-        </ul>
+        <ul class="toolbar__chips" role="list" aria-label="<%= t('filters.active') %>" data-i18n-attr="aria-label:filters.active" data-list="chips"></ul>
       </div>
 
       <aside class="catalog__filters filters" id="filters" aria-labelledby="filters-title">
-        <form class="filters__form" action="./courses.html" method="get">
+        <form class="filters__form" action="./courses.html" method="get" data-form="filters">
           <div class="filters__head">
             <span class="filters__grabber" aria-hidden="true"></span>
             <h2 class="filters__title" id="filters-title" <%- i18n('filters.title') %>><%= t('filters.title') %></h2>
@@ -64,24 +56,18 @@
             <button class="filters__close icon-button" type="button" aria-controls="filters" aria-label="<%= t('filters.close') %>" data-i18n-attr="aria-label:filters.close"><%- icon('close') %></button>
           </div>
 
-          <fieldset class="filters__group">
+          <fieldset class="filters__group" data-list="filter-categories" aria-busy="true">
             <legend class="filters__legend" <%- i18n('filters.category') %>><%= t('filters.category') %></legend>
-<% categories.forEach((category, i) => { %>
-            <div class="filters__option">
-              <div class="checkbox">
-                <input class="checkbox__input" type="checkbox" id="category-<%= category.slug %>" name="category" value="<%= category.slug %>"<%= i === 1 ? ' checked' : '' %> />
-                <label class="checkbox__label" for="category-<%= category.slug %>"><%= category.name %></label>
-              </div>
-              <span class="filters__count"><%= category.coursesCount %></span>
-            </div>
-<% }) %>
+<% for (let i = 0; i < 6; i++) { %>
+            <span class="skeleton skeleton--text" aria-hidden="true"></span>
+<% } %>
           </fieldset>
 
           <fieldset class="filters__group">
             <legend class="filters__legend" <%- i18n('filters.level') %>><%= t('filters.level') %></legend>
 <% ['all', 'beginner', 'intermediate', 'advanced'].forEach((level) => { %>
             <div class="radio">
-              <input class="radio__input" type="radio" id="level-<%= level %>" name="level" value="<%= level %>"<%= level === 'beginner' ? ' checked' : '' %> />
+              <input class="radio__input" type="radio" id="level-<%= level %>" name="level" value="<%= level %>"<%= level === 'all' ? ' checked' : '' %> />
               <label class="radio__label" for="level-<%= level %>" <%- i18n(`level.${level}`) %>><%= t(`level.${level}`) %></label>
             </div>
 <% }) %>
@@ -91,7 +77,7 @@
             <legend class="filters__legend" <%- i18n('filters.price') %>><%= t('filters.price') %></legend>
 <% ['free', 'paid'].forEach((price) => { %>
             <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="price-<%= price %>" name="price" value="<%= price %>"<%= price === 'paid' ? ' checked' : '' %> />
+              <input class="checkbox__input" type="checkbox" id="price-<%= price %>" name="price" value="<%= price %>" />
               <label class="checkbox__label" for="price-<%= price %>" <%- i18n(`filters.${price}`) %>><%= t(`filters.${price}`) %></label>
             </div>
 <% }) %>
@@ -99,9 +85,13 @@
 
           <fieldset class="filters__group">
             <legend class="filters__legend" <%- i18n('filters.rating') %>><%= t('filters.rating') %></legend>
-<% ['4.5', '4.0'].forEach((rating, i) => { %>
             <div class="radio">
-              <input class="radio__input" type="radio" id="rating-<%= rating.replace('.', '') %>" name="rating" value="<%= rating %>"<%= i === 0 ? ' checked' : '' %> />
+              <input class="radio__input" type="radio" id="rating-any" name="rating" value="" checked />
+              <label class="radio__label" for="rating-any" <%- i18n('filters.anyRating') %>><%= t('filters.anyRating') %></label>
+            </div>
+<% ['4.8', '4.5'].forEach((rating) => { %>
+            <div class="radio">
+              <input class="radio__input" type="radio" id="rating-<%= rating.replace('.', '') %>" name="rating" value="<%= rating %>" />
               <label class="radio__label" for="rating-<%= rating.replace('.', '') %>">
                 <%- icon('star', 'radio__star') %> <%= rating %> <span <%- i18n('filters.andUp') %>><%= t('filters.andUp') %></span>
               </label>
@@ -113,7 +103,7 @@
             <legend class="filters__legend" <%- i18n('filters.duration') %>><%= t('filters.duration') %></legend>
 <% ['short', 'medium', 'long'].forEach((d) => { %>
             <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="duration-<%= d %>" name="duration" value="<%= d %>"<%= d === 'medium' ? ' checked' : '' %> />
+              <input class="checkbox__input" type="checkbox" id="duration-<%= d %>" name="duration" value="<%= d %>" />
               <label class="checkbox__label" for="duration-<%= d %>" <%- i18n(`filters.durations.${d}`) %>><%= t(`filters.durations.${d}`) %></label>
             </div>
 <% }) %>
@@ -121,7 +111,7 @@
 
           <div class="filters__actions">
             <button class="filters__clear button button--secondary" type="reset" <%- i18n('filters.resetShort') %>><%= t('filters.resetShort') %></button>
-            <button class="filters__apply button button--primary" type="submit" <%- i18n('filters.apply') %>><%= t('filters.apply') %></button>
+            <button class="filters__apply button button--primary" type="submit" data-bind="apply"><%= t('filters.apply') %></button>
           </div>
         </form>
       </aside>
@@ -129,34 +119,13 @@
       <section class="catalog__results results" aria-labelledby="results-title">
         <h2 class="results__title visually-hidden" id="results-title" <%- i18n('courses.resultsTitle') %>><%= t('courses.resultsTitle') %></h2>
 
-        <ul class="results__list course-list course-list--catalog" role="list">
-<% courses.forEach((course) => { %>
-          <li class="course-list__item">
-            <%- include('../partials/course-card', { course, sizes: '(min-width: 1280px) 262px, (min-width: 768px) 45vw, calc(100vw - 48px)' }) %>
-          </li>
-<% }) %>
+        <ul class="results__list course-list" role="list" data-list="courses" aria-busy="true">
+<% for (let i = 0; i < 6; i++) { %>
+          <li class="course-list__item"><%- include('../partials/skeleton') %></li>
+<% } %>
         </ul>
 
-        <nav class="results__pagination pagination u-pt-md" aria-label="<%= t('pagination.label') %>" data-i18n-attr="aria-label:pagination.label">
-          <ul class="pagination__list">
-            <li class="pagination__item">
-              <span class="pagination__link pagination__link--arrow pagination__link--disabled" aria-disabled="true">
-                <%- icon('chevron-left') %><span class="visually-hidden" <%- i18n('pagination.prev') %>><%= t('pagination.prev') %></span>
-              </span>
-            </li>
-            <li class="pagination__item"><a class="pagination__link pagination__link--active" href="./courses.html?page=1" aria-current="page" aria-label="<%= t('pagination.page') %> 1">1</a></li>
-<% [2, 3, 4].forEach((n) => { %>
-            <li class="pagination__item"><a class="pagination__link" href="./courses.html?page=<%= n %>" aria-label="<%= t('pagination.page') %> <%= n %>"><%= n %></a></li>
-<% }) %>
-            <li class="pagination__item pagination__item--gap" aria-hidden="true">…</li>
-            <li class="pagination__item"><a class="pagination__link" href="./courses.html?page=8" aria-label="<%= t('pagination.page') %> 8">8</a></li>
-            <li class="pagination__item">
-              <a class="pagination__link pagination__link--arrow" href="./courses.html?page=2" rel="next">
-                <%- icon('chevron-right') %><span class="visually-hidden" <%- i18n('pagination.next') %>><%= t('pagination.next') %></span>
-              </a>
-            </li>
-          </ul>
-        </nav>
+        <nav class="results__pagination pagination u-pt-md" aria-label="<%= t('pagination.label') %>" data-i18n-attr="aria-label:pagination.label" data-bind="pagination" hidden></nav>
       </section>
      </div>
     </div>

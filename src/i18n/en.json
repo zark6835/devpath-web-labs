@@ -57,7 +57,8 @@
   },
   "common": {
     "free": "Free",
-    "courses": "courses"
+    "courses": "courses",
+    "noscript": "JavaScript is required to load courses from the API."
   },
   "card": {
     "coverAlt": "{label} course cover",
@@ -161,7 +162,8 @@
       "short": "Under 10 hours",
       "medium": "10–40 hours",
       "long": "40+ hours"
-    }
+    },
+    "anyRating": "Any rating"
   },
   "level": {
     "beginner": "Beginner",
@@ -226,7 +228,8 @@
     "module": "Module",
     "rating": "rating",
     "stars": "stars",
-    "relatedOverline": "Keep learning"
+    "relatedOverline": "Keep learning",
+    "loading": "Loading course…"
   },
   "enroll": {
     "crumb": "Enroll",
@@ -295,7 +298,10 @@
     "goalsPlaceholder": "E.g. switch to frontend development and build a portfolio",
     "news": "Send me course updates and tips",
     "demo": "Demo only — no payment",
-    "apply": "Apply"
+    "apply": "Apply",
+    "courseCrumb": "Course",
+    "titlePrefix": "Enroll in",
+    "hours": "Hours per week you can study"
   },
   "help": {
     "title": "Questions about enrollment?",
